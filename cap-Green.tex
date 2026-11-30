@@ -4,7 +4,7 @@
 
 Hasta ahora, hemos revisado métodos para resolver EDP's lineales y homogéneas. Sin embargo, en muchas situaciones físicas se requiere encontrar soluciones de EDP's lineales \textit{inhomogéneas}, típicamente cuando se toman en cuenta las ``fuentes" del campo en cuestion (una fuente de calor, una fuente de campo electromagnético, etc.).
 
-El \textbf{método de las funciones de Green}\footnote{George Green (1793-1841): matemático británico. Ver \url{http://es.wikipedia.org/wiki/George_Green}.} permite reducir el problema de encontrar una solución de una \textit{EDP lineal inhomogénea} a una forma estándar.
+El \textbf{método de las funciones de Green}\footnote{George Green (1793-1841): matemático británico. Ver \url{https://es.wikipedia.org/wiki/George_Green_(matem\%C3\%A1tico)}.} permite reducir el problema de encontrar una solución de una \textit{EDP lineal inhomogénea} a una forma estándar.
 
 Por ejemplo, en electrostática, el potencial $\phi(\vec{x})$ satisface la ecuación de Poisson (3D):
 \begin{equation}\label{Poisson}
@@ -30,7 +30,7 @@ de modo que
 \end{equation}
 La función \eqref{G1} satisface
 \begin{equation}\label{propG1}
-\nabla^2G(\vec{x}',\vec{x})=\delta^{(3)}(\vec{x}-\vec{x}').
+\nabla^2G(\vec{x},\vec{x}')=\delta^{(3)}(\vec{x}-\vec{x}').
 \end{equation}
 Como veremos a continuación, la propiedad \eqref{propG1} es la que permite encontrar soluciones de la ecuación inhomogénea \eqref{Poisson}. En efecto, podemos escribir
 \begin{align}
