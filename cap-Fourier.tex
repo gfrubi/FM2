@@ -2,15 +2,16 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
+En este capítulo revisamos la representación de funciones periódicas como superposición de senos y cosenos, sus propiedades de convergencia y su extensión a periodos arbitrarios.
 
-\section{Resumen: Series de Fourier}
+\section{Resumen: series de Fourier}
 
-\subsection{Propiedades Generales} Si $f(\theta)$ es una función (real o compleja) periódica, de periodo $2\pi$, su \textbf{serie de Fourier} es dada por
+\subsection{Propiedades generales} Si $f(\theta)$ es una función (real o compleja) periódica, de periodo $2\pi$, su \textbf{serie de Fourier} está dada por
 \begin{equation}\label{sf1}
  f(\theta) =\frac{a_0}{2}  +\sum_{n=1}^\infty 
 \big(a_n\cos(n\theta) + b_n\sin(n\theta)\big).
 \end{equation}
-Recuerde que las funciones $\left\lbrace\cos(n\theta),\sin(n\theta)\right\rbrace$, con $n=0,1,\cdots,\infty$, forman una base completa para el espacio de las funciones periódicas de periodo $2\pi$ \cite{Arfken}.
+Recordemos que las funciones $\cos(n\theta)$, con $n=0,1,2,\cdots$, y $\sin(n\theta)$, con $n=1,2,\cdots$, forman una base completa para el espacio de las funciones periódicas de periodo $2\pi$ \cite{Arfken}.
 
 %Si la serie de Fourier \textit{converge uniformemente} a $f$ entonces, 
 Usando las \textbf{relaciones de ortogonalidad}, 
@@ -20,16 +21,16 @@ Usando las \textbf{relaciones de ortogonalidad},
 \begin{equation}
 \int_{-\pi}^\pi\cos(m\theta)\sin(n\theta)\,d\theta=0, \qquad m,n = 1,2,\cdots,
 \end{equation}
-podemos encontrar las expresiones para los \textbf{coeficientes de Fourier} $a_n$ y $b_n$\footnote{Es conveniente definir $b_0:=0$, tal como se incluye en (\ref{cf2}).}:
+obtenemos los \textbf{coeficientes de Fourier} $a_n$ y $b_n$\footnote{Es conveniente definir $b_0:=0$, tal como se incluye en (\ref{cf2}).}:
 \begin{equation}\label{cf1}
 a_n =\frac{1}{\pi}\int_{-\pi}^\pi f(\theta)\cos(n\theta)\,d\theta, \qquad n= 0, 1, 2,\cdots .
 \end{equation}
 \begin{equation}\label{cf2}
-b_n =\frac{1}{\pi}\int_{-\pi}^\pi f(\theta)\sin(n\theta)\,d\theta  \qquad n= 0, 1, 2,\cdots .
+b_n =\frac{1}{\pi}\int_{-\pi}^\pi f(\theta)\sin(n\theta)\,d\theta,  \qquad n= 0, 1, 2,\cdots .
 \end{equation}
 
 \paragraph{Forma compleja:}
-Equivalentemente, $f(\theta)$ puede expandirse en términos proporcionales a las funciones $e^{i n\theta}$, con $n=0,\pm 1,\pm 2, \cdots$:
+Equivalentemente, $f(\theta)$ puede expandirse en términos de las funciones $e^{i n\theta}$, con $n=0,\pm 1,\pm 2, \cdots$:
 \begin{equation}\label{sf2}
 f(\theta)=\sum_{n=-\infty}^\infty c_n e^{i n\theta},
 \end{equation}
@@ -37,7 +38,7 @@ donde los coeficientes (complejos) $c_n$ están dados por
 \begin{equation}
 c_n =\frac{1}{2\pi}\int_{-\pi}^\pi f(\theta) e^{-in\theta}\,d\theta .
 \end{equation}
-Lo anterior puede ser verificado a partir de (\ref{sf1}), (\ref{cf1}) y (\ref{cf2}) usando la relación de Euler $e^{in\theta}\equiv\cos(n\theta)+i\sin(n\theta)$, o directamente a partir de la relación de ortogonalidad
+Esto puede verificarse a partir de (\ref{sf1}), (\ref{cf1}) y (\ref{cf2}) usando la relación de Euler $e^{in\theta}\equiv\cos(n\theta)+i\sin(n\theta)$, o directamente a partir de la relación de ortogonalidad
 \begin{equation}
 \int_{-\pi}^\pi e^{i n\theta} e^{-i m \theta}\,d\theta =2\pi\delta_{nm}.
 \end{equation}
@@ -54,23 +55,23 @@ o bien,
 a_n=c_n+c_{-n}, \qquad b_n=i(c_n-c_{-n}), \qquad n=0,1,2,\cdots .
 \end{equation}
 
-Si $f(\theta)$ es una función real entonces sus respectivos coeficientes complejos $c_n$ satisfacen la relación
+Si $f(\theta)$ es real, entonces sus coeficientes $c_n$ satisfacen la relación
 \begin{equation}
 c_n^\ast=\frac{1}{2\pi}\int_{-\pi}^\pi f(\theta)(e^{-in\theta})^\ast\,d\theta
 =\frac{1}{2\pi}\int_{-\pi}^\pi f(\theta) e^{in\theta}\,d\theta=c_{-n},
 \end{equation}
 donde $z^\ast$ representa el complejo conjugado de $z$.
 
-\subsubsection{Ejemplo: Función Signo}
+\subsubsection{Ejemplo: función signo}
 Sea la función signo (periódica) $f(\theta)$, definida por 
 \begin{align}
 f(\theta):=\left\{
 \begin{array}{rl}
 -1,& \theta \in [-\pi,0)\\
-1,& \theta \in [0,\pi]\\
+1,& \theta \in [0,\pi)\\
 \end{array}\right. .
 \end{align}
-Es directo ver que por tratarse de una función impar, $a_{n}=0$ para $n=0,1,2,\cdots$. Sin embargo,
+Como $f$ es impar (salvo en puntos aislados, que no afectan las integrales), $a_{n}=0$ para $n=0,1,2,\cdots$. Por otro lado,
 \begin{align}
 b_{n}&=\frac{1}{\pi}\int_{-\pi}^{0}f(\theta) \sin(n\theta)d\theta+\frac{1}{\pi}\int_{0}^{\pi}f(\theta) \sin(n\theta)d\theta\\
 &=\frac{1}{\pi}\int_{-\pi}^{0}(-1) \sin(n\theta)d\theta+\frac{1}{\pi}\int_{0}^{\pi} (1) \sin(n\theta)d\theta\\
@@ -98,28 +99,28 @@ f(\theta)=\sum_{n\text{ impar}}\frac{4}{n\pi}\sin(n\theta)=\sum_{k=0}^{\infty}\f
 \end{align}
 Definiendo el $k$-ésimo término de la serie como 
 \begin{align}
-T_{k}(\theta):=\frac{4}{\pi}\frac{\sin[(2k+1)\theta]}{(2k+1)},
+u_{k}(\theta):=\frac{4}{\pi}\frac{\sin[(2k+1)\theta]}{(2k+1)},
 \end{align}
 y la \textbf{serie de Fourier truncada} hasta el término $n$-ésimo en la forma
 \begin{align}
-S_n(\theta):=\sum_{k=0}^n T_{k}(\theta),
+S_n(\theta):=\sum_{k=0}^n u_{k}(\theta),
 \end{align}
-podemos graficar algunas funciones $S_n$ que, a medida que $n$ aumenta, se acercan más y más a la función original.
+podemos graficar $S_n$ para distintos valores de $n$. Al aumentar $n$, estas funciones se aproximan cada vez mejor a la original (ver figura \ref{im:signo}).
 \begin{figure}[h]
 \centering
 \includegraphics[scale=0.4]{figs/fig-Fourier-serie-signo.pdf}
-\caption{Serie de Fourier de la función Signo, truncada hasta $n=3$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-signo.py}{aquí}. Notebook interactivo \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplo-Serie-Fourier-Funcion-Signo.ipynb}{aquí}.}
+\caption{Serie de Fourier de la función signo, truncada hasta $n=3$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-signo.py}{aquí}. Notebook interactivo \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplo-Serie-Fourier-Funcion-Signo.ipynb}{aquí}.}
 \label{im:signo}
 \end{figure}
 
 \subsection{Convolución}
 
-La relación o ``Teorema'' de Convolución establece una relación entre los coeficientes $c_{n}^{(1\cdot 2)}$ de la expansión de Fourier de la función producto $f_1(\theta)f_2(\theta)$ y los respectivos coeficientes $c_{n}^{(1)}$ y $c_{n}^{(2)}$ de las funciones $f_1(\theta)$ y $f_2(\theta)$. El teorema establece que
+El \textbf{teorema de convolución} relaciona los coeficientes $c_{n}^{(1\cdot 2)}$ de la expansión de Fourier de la función producto $f_1(\theta)f_2(\theta)$ con los respectivos coeficientes $c_{n}^{(1)}$ y $c_{n}^{(2)}$ de las funciones $f_1(\theta)$ y $f_2(\theta)$. Específicamente,
 \begin{equation}\label{conv}
 \boxed{c_n^{(1\cdot 2)} = \sum_{m=-\infty}^{+\infty} c_m^{(2)}c_{n-m}^{(1)}.}
 \end{equation}
 
-Esto puede ser demostrado por medio del siguiente cálculo:
+En efecto,
 \begin{align}
 c_n^{(1\cdot 2)} &= \frac{1}{2\pi}\int_{-\pi}^\pi f_1(\theta)f_2(\theta)e^{-in\theta}\,d\theta \\
  &= \frac{1}{2\pi}\sum_m \int_{-\pi}^\pi f_1(\theta)c_m^{(2)}e^{im\theta}e^{-in\theta}\,d\theta \\
@@ -133,26 +134,26 @@ Si elegimos $f_1(\theta)=f^\ast (\theta)$, $f_2(\theta)=f(\theta)$ y $n=0$ en (\
 \begin{equation}
 \boxed{\int_{-\pi}^\pi |f(\theta)|^2\,d\theta 
 % &= \frac{\pi}{2} a_0^2 +\pi\sum_{n = 1}^\infty (a_n^2 + b_n^2) \\
-=  2\pi\sum_{m=-\infty}^\infty\left|C_m\right|^2.}
+=  2\pi\sum_{m=-\infty}^\infty\left|c_m\right|^2.}
  \end{equation}
 
 \subsection{Convergencia}
-Existen distintas nociones de convergencia de una función. Por ejemplo, es útil definir la \textbf{convergencia en media} y la \textbf{convergencia uniforme}, de la forma siguiente:
+Existen distintas nociones de convergencia de una sucesión de funciones. Por ejemplo, es útil definir la \textbf{convergencia en media} y la \textbf{convergencia uniforme}, de la forma siguiente:
 \begin{itemize}
 \item Una sucesión $S_n(\theta)$ de funciones definidas en el intervalo $\theta\in[-\pi,\pi]$ \textit{converge en media} a una función $f(\theta)$ si
 \begin{equation}
-\lim_{n\to\infty}\int_{-\pi}^{\pi}\left[f(\theta)-S_n(\theta)\right]^2d\theta=0.
+\lim_{n\to\infty}\int_{-\pi}^{\pi}\left|f(\theta)-S_n(\theta)\right|^2d\theta=0.
 \end{equation}
-Si esto ocurre se dice que ``La sucesión $S_n$ converge en media a $f(\theta)$'' lo cual significa que los valores de ambas funciones coinciden en el límite $n\to\infty$ excepto (a lo sumo) en un conjunto de medida cero.
+Esto significa que el error cuadrático medio tiende a cero. La convergencia en media no garantiza la convergencia en cada punto y determina a $f$ sólo salvo en un conjunto de medida cero.
 
 \item Una sucesión $S_n(\theta)$ de funciones \textit{converge uniformemente} a una función $f(\theta)$ si para todo $\epsilon>0$ existe un $N>0$ tal que
 \begin{equation}
 \left|f(\theta)-S_n(\theta)\right|<\epsilon, \qquad \forall n>N,
 \end{equation}
-para cada $\theta$ ($N$ independiente de $\theta$).
+para todo $\theta$, con $N$ independiente de $\theta$.
 \end{itemize}
 
-\textbf{Teorema 1} \cite{Butkov}: Si $f(\theta)$ es una función ``muy suave por tramos'' (es decir, si la función, su primera y segunda derivadas son continuas por tramos) en el intervalo $(-\pi,\pi)$ entonces su serie de Fourier converge a
+\textbf{Teorema 1} \cite{Butkov}: Si $f(\theta)$ es una función ``muy suave por tramos'' (es decir, si la función y sus derivadas primera y segunda son continuas por tramos) en el intervalo $(-\pi,\pi)$, entonces su serie de Fourier converge a
 \begin{equation}
 \frac{1}{2}\left[f(\theta-0)+f(\theta+0)\right], \qquad \theta\in (-\pi,\pi),
 \end{equation}
@@ -161,18 +162,18 @@ para cada $\theta$ ($N$ independiente de $\theta$).
 \end{equation}
 La convergencia es \textit{uniforme} en cada subintervalo cerrado donde $f(\theta)$ es \textit{continua}.
 
-\textbf{Teorema 2} \cite{Butkov}: Si una función definida en un intervalo cerrado $[a,b]$ satisface las condiciones de Dirichlet (es decir, si $f(\theta)$ es continua por tramos, y si el intervalo $(a,b)$ puede ser dividido en un número finito de subintervalos donde $f(\theta)$ es monótona) entonces también se satisfacen las propiedades de convergencia del Teorema 1.
+\textbf{Teorema 2} \cite{Butkov}: Si una función definida en un intervalo cerrado $[a,b]$ satisface las condiciones de Dirichlet (es decir, si $f(\theta)$ es continua por tramos, y si el intervalo $(a,b)$ puede ser dividido en un número finito de subintervalos donde $f(\theta)$ es monótona), entonces también se satisfacen las propiedades de convergencia del Teorema 1.
 
-\textbf{Teorema 3} \cite{Butkov}: Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\in {\cal L}^2(-\pi,\pi)$, es decir, si $\int_{-\pi}^\pi|f(\theta)|^2d\theta$ es finito) entonces su serie de Fourier \textit{converge en media} a $f(\theta)$.
+\textbf{Teorema 3} \cite{Butkov}: Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\in {\cal L}^2(-\pi,\pi)$, es decir, si $\int_{-\pi}^\pi|f(\theta)|^2d\theta$ es finito), entonces su serie de Fourier \textit{converge en media} a $f(\theta)$.
 
-\textbf{¡Ojo!:} ¡Esto no cubre todas las posibilidades de convergencia! Ej. $f(\theta)=\ln(\cos(\theta/2))$ (Ver \cite{Butkov}, pág.  168).
+\textbf{Observación:} Estos teoremas no cubren todos los casos de convergencia. Un ejemplo es $f(\theta)=\ln(\cos(\theta/2))$ (ver \cite{Butkov}, pág.~168).
 
 \subsection{Fenómeno de Gibbs}
 
-Si la función $f(\theta)$, continua por tramos, posee una \textit{discontinuidad} en un punto $\theta_0$, si bien la serie truncada converge uniformemente en puntos en la vecindad de $\theta_0$, ésta siempre sobreestima/subestima el valor de la función en puntos cercanos a $\theta_0$. La región donde ocurre esta sobreestimación/subestimación es cada vez más pequeña a medida que se agregan términos a la serie truncada, \textit{pero el monto de la sobreestimación/subestimación es siempre finito}. De hecho, se puede mostrar\footnote{Ver por ejemplo \cite{Arfken}, capítulo 14.} que la serie de Fourier sobreestima el ``salto'' de la función en la discontinuidad por aproximadamente $17.9\%$.
+Si $f(\theta)$ es continua por tramos y tiene una \textit{discontinuidad} en $\theta_0$, la serie truncada oscila cerca de ese punto y sobreestima o subestima el valor de la función. Al agregar términos, la región donde esto ocurre se hace cada vez más pequeña, \textit{pero la magnitud máxima de la desviación no tiende a cero}. De hecho, se puede mostrar\footnote{Ver por ejemplo \cite{Arfken}, capítulo 14.} que, en el límite, el salto de la serie truncada supera al ``salto'' de la función en aproximadamente un $17.9\%$ (cerca de $8.9\%$ a cada lado).
 
-\section{Cambio de Intervalo}
-Es simple extender los resultados anteriores al caso de funciones periódicas de periodo arbitrario. Si $f(t)$ es una función de periodo $T=b-a$ entonces
+\section{Cambio de intervalo}
+Los resultados anteriores se extienden fácilmente al caso de funciones periódicas de periodo arbitrario. Si $f(t)$ es una función de periodo $T=b-a$, entonces
 \begin{equation}\label{defgt}
 g(\theta):=f(a+\frac{T}{2\pi}\theta)
 \end{equation}
@@ -185,8 +186,10 @@ Usando (\ref{defgt}), y realizando el cambio de variable de integración a $t:=a
 c_n =& \frac{1}{2\pi}\int_{-\pi}^\pi g(\theta) e^{-in\theta}\,d\theta  \\
 =& \frac{1}{2\pi}\int_{-\pi}^\pi f(a+\frac{T}{2\pi}\theta) e^{-in\theta}\,d\theta \\
 =& \frac{1}{2\pi}\int_{a-T/2}^{b-T/2} f(t) e^{-in\frac{2\pi}{T}(t-a)}\frac{2\pi}{T}dt \\
-=& \frac{1}{T}e^{\frac{2\pi ina}{T}}\int_a^b f(t) e^{-\frac{2\pi i n}{T}t}\,dt.
+=& \frac{1}{T}e^{\frac{2\pi ina}{T}}\int_a^b f(t) e^{-\frac{2\pi i n}{T}t}\,dt,
 \end{align}
+donde en el último paso usamos que el integrando es periódico, de periodo $T$, por lo que puede integrarse en cualquier intervalo de ese largo.
+
 Definimos la \textbf{frecuencia fundamental} $\omega_1:=2\pi/T$ y las \textbf{frecuencias armónicas} $\omega_n:=n\omega_1$, $n=0,\pm 1, \pm 2, \cdots$. Entonces, la función original $f(t)=g(2\pi(t-a)/T)$ puede escribirse como
 \begin{equation}\label{ftpT}
 \boxed{f(t)=\sum_n f_n\, e^{i\omega_n t},}
@@ -195,9 +198,10 @@ donde
 \begin{equation}\label{fnpT}
 \boxed{f_n:=\frac{1}{T}\int_a^b f(t) e^{-i\omega_n t}\,dt.}
 \end{equation}
+Los coeficientes $f_n$ y $c_n$ están relacionados por $f_n=c_n e^{-2\pi i n a/T}$.
 
 \subsection{Delta de Dirac}
-Podemos encontrar una representación de la (extensión periódica de la) delta de Dirac $\delta(t)$ (ver apéndice \ref{app:Dirac} para más detalles) en términos de una serie de Fourier. En este caso, los coeficientes $f_n$ se reducen a:
+Podemos encontrar una representación de la (extensión periódica de la) delta de Dirac $\delta(t)$ (ver apéndice \ref{app:Dirac} para más detalles) en términos de una serie de Fourier. Suponiendo que $0\in(a,b)$, los coeficientes $f_n$ se reducen a:
 \begin{align}
 f_n &= \frac{1}{T}\int_a^b \delta(t) e^{-i\omega_n t}\,dt \\
 &= \frac{1}{T}.
@@ -205,27 +209,28 @@ f_n &= \frac{1}{T}\int_a^b \delta(t) e^{-i\omega_n t}\,dt \\
 
 Por lo tanto,
 \begin{equation}
-\delta(t)=\frac{1}{T}\sum_n \, e^{i\omega_n t}=\frac{1}{T}\left[1+2\sum_{n=1}^\infty\cos\left(\frac{2\pi n t}{T}\right)\right].
+\sum_{m=-\infty}^\infty\delta(t-mT)=\frac{1}{T}\sum_n \, e^{i\omega_n t}=\frac{1}{T}\left[1+2\sum_{n=1}^\infty\cos\left(\frac{2\pi n t}{T}\right)\right].
 \end{equation}
+El lado izquierdo es la \textit{extensión periódica} (de periodo $T$) de la delta de Dirac, que coincide con $\delta(t)$ en el intervalo $(a,b)$.
 
 Definimos el $k$-ésimo término de la serie como 
 \begin{align}
-T_{k}(t):=\left\{
+u_{k}(t):=\left\{
 \begin{array}{cl}
 \frac{1}{T}, &\text{si } k=0\\
-\frac{2}{T}\sum_{k=1}^{\infty}\cos\left(\frac{2\pi k t}{T}\right), &\text{si } k=1,2,\ldots
+\frac{2}{T}\cos\left(\frac{2\pi k t}{T}\right), &\text{si } k=1,2,\ldots
 \end{array} \right. ,
 \end{align}
 y la serie de Fourier truncada hasta el término $n$-ésimo en la forma:
 \begin{align}
-S_n(t):=\sum_{k=0}^n T_{k}(t).
+S_n(t):=\sum_{k=0}^n u_{k}(t).
 \end{align}
 
-Es importante notar, como puede comprobarse al graficar la serie, que lo que se obtiene es en realidad la \textit{extensión periódica} (de periodo $T$) de la delta de Dirac.
+La figura \ref{im:delta} muestra algunas de estas funciones.
 \begin{figure}[H]
 \centering
 \includegraphics[scale=0.4]{figs/fig-Fourier-serie-Dirac}
-\caption{Serie de Fourier de la delta de Dirac con período $T=2\pi$, truncada hasta $n=4$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-Dirac.py}{aquí}.}
+\caption{Serie de Fourier de la delta de Dirac con periodo $T=2\pi$, truncada hasta $n=4$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-Dirac.py}{aquí}.}
 \label{im:delta}
 \end{figure}
 
