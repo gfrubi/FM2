@@ -1,7 +1,7 @@
 \chapter{Tensores}
 \section{Tensores Cartesianos}
 
-En muchas áreas de la Física es útil, y frecuentemente necesario, definir \textit{objetos con múltiples componentes} respecto a un sistema de coordenadas (SC). En general, los valores de las componentes de estos objetos cambian al ser calculados respecto de otro SC. En particular, es posible \textit{clasificar} este tipo de objetos de acuerdo a cómo cambian sus componentes bajo una transformación de coordenadas (TC). Esta clasificación permite en particular definir \textbf{tensores} como conjunto de cantidades (las ``componentes del tensor") tales que su relación al cambiar de SC es sencilla (en particular, lineal y homogénea). En este tipo de análisis es importante recordar que \textit{la definición de vectores y tensores depende del tipo de transformación} (en general, de coordenadas) bajo consideración. Esto se debe a que, \textit{algunas cantidades pueden formar tensores respecto a un tipo de transformación, pero no serlo respecto a otro tipo de transformaciones}. En otras palabras, la definición de tensores es relativa a la transformación considerada. En distintos contextos y teorías físicas es conveniente considerar transformaciones de distinto tipo (que en general están relacionadas con la invariancia de las leyes físicas respectivas bajo ese tipo de transformación). Por ejemplo, en mecánica de Newton (y en general, en teorías no-relativistas) es conveniente asegurar que las leyes físicas consideradas sean válidas independientemente de la orientación de los ejes cartesianos elegidos para un determinado cálculo. En otras palabras, es necesario considerar cómo cambian las diversas cantidades bajo \textbf{rotaciones}. Para esto, es útil definir cantidades que sean vectores y tensores respecto a transformaciones ortogonales de coordenadas (TOC, es decir, rotaciones). Por otro lado, en la teoría de Relatividad Especial se considera que $(ct,x,y,z)$ son las cuatro coordenadas asociadas a un evento dado, respecto a un Sistema de Referencia Inercial (SRI). Las transformaciones de las coordenadas del mismo evento entre dos SRI's son en ese caso las \textbf{transformaciones de Lorentz}, que pueden expresarse como una transformación lineal de las coordenadas $(ct,x,y,z)$. En este contexto es útil entonces considerar (definir) cantidades que transformen como ``cuadri"-tensores bajo transformaciones de Lorentz. Note, sin embargo, que un vector respecto a TOC no define necesariamente un vector bajo transformaciones de Lorentz. 
+En muchas áreas de la Física es útil, y frecuentemente necesario, definir \textit{objetos con múltiples componentes} respecto a un sistema de coordenadas (SC). En general, los valores de las componentes de estos objetos cambian al ser calculados respecto de otro SC. En particular, es posible \textit{clasificar} este tipo de objetos de acuerdo a cómo cambian sus componentes bajo una transformación de coordenadas (TC). Esta clasificación permite en particular definir \textbf{tensores} como conjunto de cantidades (las ``componentes del tensor") tales que su relación al cambiar de SC es sencilla (en particular, lineal y homogénea). En este tipo de análisis es importante recordar que \textit{la definición de vectores y tensores depende del tipo de transformación} (en general, de coordenadas) bajo consideración. Esto se debe a que \textit{algunas cantidades pueden formar tensores respecto a un tipo de transformación, pero no serlo respecto a otro tipo de transformaciones}. En otras palabras, la definición de tensores es relativa a la transformación considerada. En distintos contextos y teorías físicas es conveniente considerar transformaciones de distinto tipo (que en general están relacionadas con la invariancia de las leyes físicas respectivas bajo ese tipo de transformación). Por ejemplo, en mecánica de Newton (y en general, en teorías no-relativistas) es conveniente asegurar que las leyes físicas consideradas sean válidas independientemente de la orientación de los ejes cartesianos elegidos para un determinado cálculo. En otras palabras, es necesario considerar cómo cambian las diversas cantidades bajo \textbf{rotaciones}. Para esto, es útil definir cantidades que sean vectores y tensores respecto a transformaciones ortogonales de coordenadas (TOC, es decir, rotaciones). Por otro lado, en la teoría de Relatividad Especial se considera que $(ct,x,y,z)$ son las cuatro coordenadas asociadas a un evento dado, respecto a un Sistema de Referencia Inercial (SRI). Las transformaciones de las coordenadas del mismo evento entre dos SRI's son en ese caso las \textbf{transformaciones de Lorentz}, que pueden expresarse como una transformación lineal de las coordenadas $(ct,x,y,z)$. En este contexto es útil entonces considerar (definir) cantidades que transformen como ``cuadri"-tensores bajo transformaciones de Lorentz. Note, sin embargo, que un vector respecto a TOC no define necesariamente un vector bajo transformaciones de Lorentz. 
 
 Analizaremos primero la definición, las propiedades básicas y la utilidad práctica de los tensores respecto a TOC.
 
@@ -19,7 +19,7 @@ donde $\delta_{ij}$ denota la \textbf{Delta de Kronecker}, definida como los $n^
 \end{equation}
 Note que esta Delta de Kronecker puede ser representada matricialmente por la matriz identidad $n\times n$. 
 
-En el espacio euclideano $E_n$ es posible definir (consistentemente) el \textbf{vector posición} $\vec{x}$, que une el origen del SCO con un punto con coordenadas $x_i$, por
+En el espacio euclideano $E_n$ es posible definir (consistentemente) el \textbf{vector posición} $\vec{x}$, que une el origen del SOC con un punto con coordenadas $x_i$, por
 \begin{equation}
 \vec{x}=\sum_{i=1}^n x_i\hat{e}_i.
 \end{equation}
@@ -58,7 +58,7 @@ Es posible relacionar las bases $\lbrace\hat{e}_i\rbrace$  y $\lbrace\hat{e}'_i\
 \hat{e}'_i=\sum_{j=1}^n a_{ij}\hat{e}_j.
 \end{equation}
 
-La condición que la transformación \eqref{epe0} sea efectivamente una TO, es decir, que transforme una BON en una nueva BON impone ($n(n+1)/2$) condiciones sobres los ($n^2$) coeficientes (la ``matriz'') de transformación $a_{ij}$. En efecto,
+La condición que la transformación \eqref{epe0} sea efectivamente una TO, es decir, que transforme una BON en una nueva BON impone ($n(n+1)/2$) condiciones sobre los ($n^2$) coeficientes (la ``matriz'') de transformación $a_{ij}$. En efecto,
 \begin{align}
 \delta_{ij} &= \hat{e}'_i\cdot \hat{e}'_j \\
 &= \left(\sum_{k=1}^na_{ik}\hat{e}_k\right)\cdot \left(\sum_{l=1}^na_{jl}\hat{e}_l\right) \\
@@ -91,9 +91,9 @@ o, en notación de índices,
 \boxed{\sum_{k=1}^n a_{ki}a_{kj}=\delta_{ij}.}
 \end{equation}
 
-Puede verificarse a partir de estas propiedades básicas que el conjunto de \textit{todas} las transformaciones ortogonales en un espacio Euclideano $n$-dimensional forman un \textbf{grupo}\footnote{Ver, por ejemplo, \url{http://es.wikipedia.org/wiki/Grupo_(matematica)}.}: el grupo ortogonal\footnote{Ver, por ejemplo, \url{http://es.wikipedia.org/wiki/Grupo_ortogonal}.} $n$-dimensional, $O(n)$.
+Puede verificarse a partir de estas propiedades básicas que el conjunto de \textit{todas} las transformaciones ortogonales en un espacio Euclideano $n$-dimensional forma un \textbf{grupo}\footnote{Ver, por ejemplo, \url{http://es.wikipedia.org/wiki/Grupo_(matematica)}.}: el grupo ortogonal\footnote{Ver, por ejemplo, \url{http://es.wikipedia.org/wiki/Grupo_ortogonal}.} $n$-dimensional, $O(n)$.
 
-Usando \eqref{x2} y \eqref{epe0} podemos relacionar las coordenadas $x_i$ (asociadas a un mismo vector posición $\vec{x}$) en respecto a los dos SOC:
+Usando \eqref{x2} y \eqref{epe0} podemos relacionar las coordenadas $x_i$ (asociadas a un mismo vector posición $\vec{x}$) respecto a los dos SOC:
 \begin{equation}
 \boxed{x'_i=\sum_{j=1}^na_{ij}x_j,} \label{xpax0}
 \end{equation}
@@ -128,7 +128,7 @@ v'_i=a_{ij}v_j.
 \end{equation}
 Esta propiedad puede ser considerada como la \textit{definición} de (las componentes de) un vector: 
 \begin{quotation}
-\textbf{Definición:} Diremos que el conjunto de $n$ números $\lbrace v_1, v_2,\cdots, v_n\rbrace$, definidos en cada BO (SOC), son las componentes de un vector (cartesiano) si y sólo si bajo toda TO's (e.d., definidas por una matriz $\mathbb{A}$ que satisface (\ref{corto})), sus valores están relacionados por 
+\textbf{Definición:} Diremos que el conjunto de $n$ números $\lbrace v_1, v_2,\cdots, v_n\rbrace$, definidos en cada BO (SOC), son las componentes de un vector (cartesiano) si y sólo si bajo toda TO (e.d., definidas por una matriz $\mathbb{A}$ que satisface (\ref{corto})), sus valores están relacionados por 
 \begin{equation}\label{dv}
 \boxed{v'_i=a_{ij}v_j.}
 \end{equation}
@@ -142,7 +142,7 @@ v'_i:=\frac{dx'_i}{dt}=\frac{d\ }{dt}(a_{ij}x_j)=a_{ij}\frac{dx_j}{dt}=a_{ij}v_j
 \end{equation}
 Aquí hemos asumido que los coeficientes $a_{ij}$ son independientes del tiempo (constantes). De forma análoga, la aceleración es también un vector bajo TO's.
 
-Note que \textit{no toda colección de $n$-valores definidos en cada SOC pueden considerarse componentes de un vector}. Por ejemplo, la densidad de masa $\rho$ de un cuerpo, su temperatura $T$, y la componente $z$ de su momentum $p_z$, son cantidades que pueden definirse en cada SOC, sin embargo, el conjunto de 3 cantidades $(\rho,T,p_z)$ no forman las componentes de un vector, simplemente porque sus valores no están relacionados bajo TO's de la forma (\ref{dv}).
+Note que \textit{no toda colección de $n$-valores definidos en cada SOC puede considerarse componentes de un vector}. Por ejemplo, la densidad de masa $\rho$ de un cuerpo, su temperatura $T$, y la componente $z$ de su momentum $p_z$, son cantidades que pueden definirse en cada SOC, sin embargo, el conjunto de 3 cantidades $(\rho,T,p_z)$ no forma las componentes de un vector, simplemente porque sus valores no están relacionados bajo TO's de la forma (\ref{dv}).
 
 %En general, si un índice está repetido en una expresión, es decir, si hay una suma implícita, es irrelevante la elección particular del índice repetido (puede ser $i$, $j$, $k$, etc.), el valor de la expresión es el mismo independiente de la letra empleada para denotar el índice de suma. Por esta razón, los indices de suma (es decir, repetidos) son también llamados \textit{índices mudos}, siendo posible entonces cambiar a voluntad la letra particular usada.
 
@@ -192,7 +192,7 @@ con
 \end{equation}
 Note que este resultado expresa el hecho que, en general, \textit{el momentum angular de un cuerpo en rotación no es necesariamente paralelo al eje de rotación}. Puede encontrar algunos ejemplos de tensores momento de inercia para distintos cuerpos respecto a SOC particulares \href{http://en.wikipedia.org/wiki/List_of_moment_of_inertia_tensors}{aquí}.
 
-Analizemos ahora cómo cambian las componentes $I_{ij}$ cuando ellas son calculadas en otro SOC. Si analizamos el movimiento respecto a un SOC rotado respecto al primero, de modo que las coordenadas de cada punto son ahora dadas por (\ref{xpax}), entonces tendremos que las componentes $I'_{ij}$ estarán dadas por
+Analicemos ahora cómo cambian las componentes $I_{ij}$ cuando ellas son calculadas en otro SOC. Si analizamos el movimiento respecto a un SOC rotado respecto al primero, de modo que las coordenadas de cada punto son ahora dadas por (\ref{xpax}), entonces tendremos que las componentes $I'_{ij}$ estarán dadas por
 \begin{align}
 I'_{ij} &:= \int_V\rho'(x')\left[\delta_{ij}(x'_kx'_k)-x'_i x'_j\right]dV'  \\
 &= \int_V\rho(x)\left[\delta_{ij}(x_kx_k)-(a_{il}x_l)(a_{jm}x_m)\right]dV \label{trI1}\\
@@ -201,7 +201,7 @@ I'_{ij} &:= \int_V\rho'(x')\left[\delta_{ij}(x'_kx'_k)-x'_i x'_j\right]dV'  \\
 &= a_{il}a_{jm}\int_V\rho(x)\left[\delta_{lm}(x_kx_k)-x_lx_m\right]dV \\
 &= a_{il}a_{jm}\,I_{lm}.
 \end{align}
-Note que aquí hemos usado el hecho que la masa se considera un escalar, de modo que $dm=\rho(x)dV=\rho'(x')dV'$. Además, la condición \eqref{aatdel} fue usada en para reescribir el primer término de \eqref{trI1} en la forma que aparece en la expresión \eqref{trI2}.
+Note que aquí hemos usado el hecho que la masa se considera un escalar, de modo que $dm=\rho(x)dV=\rho'(x')dV'$. Además, la condición \eqref{aatdel} fue usada para reescribir el primer término de \eqref{trI1} en la forma que aparece en la expresión \eqref{trI2}.
 
 En resumen,
 \begin{equation}\label{IpI}
@@ -238,11 +238,11 @@ es decir,
 \boxed{K=\frac{1}{2}I_{ij}\,\omega_i\omega_j.}
 \end{equation}
 
-Podemos verificar, como es de esperar, que la ley de transformación del tensor de inercia y del vector velocidad angular bajo TO's aseguran que la energía cinética es un escalar.
+Podemos verificar, como es de esperar, que la ley de transformación del tensor de inercia y del vector velocidad angular bajo TO's asegura que la energía cinética es un escalar.
 
-Note que si definimos las $n^2$ cantidades $\Omega_{ij}:=\omega_i\omega_j$ (en cada SOC), entonces $\Omega_{ij}$ forman las componentes de un tensor de rango 2. En términos de este tensor, la energía cinética puede escribirse como $K=I_{ij}\Omega_{ij}/2$. Vemos entonces que ``contracciones'' (es decir, sumas de productos de componentes) entre tensores de rango 2 y dos vectores, así como entre dos tensores de segundo rango pueden definir cantidades escalares. Además, como ya vimos, la contracción $I_{ij}\omega_j$ transforma como un vector. Estas propiedades corresponden a operaciones generales posibles entre tensores: la \textbf{multiplicación de tensores} define nuevos tensores (de rango superior), la \textbf{contracción de tensores} con vectores puede definir nuevos vectores o escalares. Por otro lado, dado un tensor de rango 2, $A_{ij}$, y un vector, $B_i$, podemos definir las nuevas $n^3$ cantidades, $C_{ijk}:=A_{ij}B_k$, que transformará de la forma siguiente: $C'_{ijk}:=a_{il}a_{jm}a_{kp}C_{lmp}$. Cantidades que transforman de esta manera bajo TO's son llamados \textbf{tensores de rango 3}. Claramente, este tipo de construcción puede ser generalizada a objetos con más índices (componentes). 
+Note que si definimos las $n^2$ cantidades $\Omega_{ij}:=\omega_i\omega_j$ (en cada SOC), entonces $\Omega_{ij}$ forman las componentes de un tensor de rango 2. En términos de este tensor, la energía cinética puede escribirse como $K=I_{ij}\Omega_{ij}/2$. Vemos entonces que ``contracciones'' (es decir, sumas de productos de componentes) entre tensores de rango 2 y dos vectores, así como entre dos tensores de segundo rango pueden definir cantidades escalares. Además, como ya vimos, la contracción $I_{ij}\omega_j$ transforma como un vector. Estas propiedades corresponden a operaciones generales posibles entre tensores: la \textbf{multiplicación de tensores} define nuevos tensores (de rango superior), la \textbf{contracción de tensores} con vectores puede definir nuevos vectores o escalares. Por otro lado, dado un tensor de rango 2, $A_{ij}$, y un vector, $B_i$, podemos definir las nuevas $n^3$ cantidades, $C_{ijk}:=A_{ij}B_k$, que transformarán de la forma siguiente: $C'_{ijk}:=a_{il}a_{jm}a_{kp}C_{lmp}$. Cantidades que transforman de esta manera bajo TO's son llamadas \textbf{tensores de rango 3}. Claramente, este tipo de construcción puede ser generalizada a objetos con más índices (componentes). 
 
- Note, sin embargo, que \textit{no toda operación definida a partir de las componentes de tensores definirá nuevos tensores vectores o escalares}. Por ejemplo, la contracción $I_{ii}\omega_i:=I_{11}\omega_1+I_{22}\omega_2+\cdots I_{nn}\omega_n$ \textit{no es un escalar}.
+ Note, sin embargo, que \textit{no toda operación definida a partir de las componentes de tensores definirá nuevos tensores, vectores o escalares}. Por ejemplo, la contracción $I_{ii}\omega_i:=I_{11}\omega_1+I_{22}\omega_2+\cdots I_{nn}\omega_n$ \textit{no es un escalar}.
 
 Generalizando los casos anteriores podemos definir un \textbf{tensor cartesiano de rango $r$}, de la forma siguiente:
 \begin{quotation}
@@ -263,7 +263,7 @@ Algunas observaciones:
 
 Algunos tensores de rango 3 útiles en Física son: el \textbf{tensor piezoeléctrico} $d_{ijk}$ (que relaciona el vector de polarización $P_i$ con el tensor de tensiones $t_{ij}$ en un material piezoeléctrico: $P_i=d_{ijk}t_{jk}$), el \textbf{tensor de susceptibilidad eléctrica} de segundo orden $\chi_{ijk}$ (que relaciona la contribución de segundo orden a la polarización de un material dieléctrico no-lineal con el campo eléctrico $P_i^{(2)}=\varepsilon_0\chi_{ijk}E_jE_k$).
 
-Un ejemplo de tensor de rango 4 es el \textbf{tensor de electroestricción} $\mu_{ijkl}$ (que relaciona el tensor de deformación de un material que presenta electroestricción con el campo eléctrico: $\varepsilon_{ij}=\mu_{ijkl}E_jE_l$. Ver \href{http://oldwww.iucr.org/iucr-top/comm/cteach/pamphlets/18/node2.html}{esta} página para otros ejemplos.
+Un ejemplo de tensor de rango 4 es el \textbf{tensor de electroestricción} $\mu_{ijkl}$ (que relaciona el tensor de deformación de un material que presenta electroestricción con el campo eléctrico: $\varepsilon_{ij}=\mu_{ijkl}E_jE_l$). Ver \href{http://oldwww.iucr.org/iucr-top/comm/cteach/pamphlets/18/node2.html}{esta} página para otros ejemplos.
 
 \section{Operaciones tensoriales}
 \subsection{Multiplicación por escalar}
@@ -380,7 +380,7 @@ T_{[ijk]} &:= \frac{1}{6}\left(T_{ijk}-T_{jik}+T_{jki}-T_{kji}+T_{kij}-T_{ikj}\r
 
 Un tensor \textbf{completamente simétrico} de rango $r$, $S_{i_1\cdots i_r}=S_{(i_1\cdots i_r)}$, tiene $(n+r-1)!/(n-1)!r!$ componentes linealmente independientes.
 
-Similarmente, un tensor \textbf{completamente antisimétrico} de rango $r$, $A_{i_1\cdots i_r}=A_{[i_1\cdots i_r]}$, tiene $n!/(n-r)!r!$ componentes linealmente independientes. En particular, un tensor totalmente antisimétrico de rango $r=n$, es decir de ``rango máximo'', tiene \textit{sólo una componente linealmente indepdendiente}. Por ejemplo, en $E_3$, podemos expresar todas las componentes de cualquier tensor de rango 3 totalmente antisimétrico $A_{ijk}$ en términos (por ejemplo) sólo de su componente $A_{123}$:
+Similarmente, un tensor \textbf{completamente antisimétrico} de rango $r$, $A_{i_1\cdots i_r}=A_{[i_1\cdots i_r]}$, tiene $n!/(n-r)!r!$ componentes linealmente independientes. En particular, un tensor totalmente antisimétrico de rango $r=n$, es decir de ``rango máximo'', tiene \textit{sólo una componente linealmente independiente}. Por ejemplo, en $E_3$, podemos expresar todas las componentes de cualquier tensor de rango 3 totalmente antisimétrico $A_{ijk}$ en términos (por ejemplo) sólo de su componente $A_{123}$:
 \begin{equation}
 A_{213}=-A_{123}, \qquad A_{231}=A_{123}, \qquad A_{112}=0, 
 \end{equation}
@@ -571,7 +571,7 @@ Usando la identidad \eqref{epdet} podemos calcular el producto de dos símbolos 
 %\delta_{kl} & \delta_{km} & \delta_{kp}
 %\end{array} \right| .
 %\end{align}
-Note que, en (\ref{truco}) hemos reemplazado, en el segundo factor, el determinante de la matriz por el de la correspondiente matriz transpuesta. 
+Note que en (\ref{truco}) hemos reemplazado, en el segundo factor, el determinante de la matriz por el de la correspondiente matriz transpuesta. 
 
 En el caso tridimensional ($n=3$), desarrollando el determinante podemos escribir el resultado anterior como
 \begin{align}
@@ -608,7 +608,7 @@ La relación inversa a (\ref{dd}) es
 \begin{equation}\label{id}
 A_{i_1\cdots i_r}:=\frac{1}{(n-r)!}\epsilon_{i_1\cdots i_rj_1\cdots j_{n-r}}{\cal A}_{j_1\cdots j_{n-r}}.
 \end{equation}
-En particular, en un espacio euclideano 3-dimensional, tenemos que a cada tensor de rango 3 totalmente antisimétrico, $A_{ijk}$, puede asociase un pseudo-escalar dual ${\cal A}$ tal que
+En particular, en un espacio euclideano 3-dimensional, tenemos que a cada tensor de rango 3 totalmente antisimétrico, $A_{ijk}$, puede asociarse un pseudo-escalar dual ${\cal A}$ tal que
 \begin{equation}
 {\cal A}:=\frac{1}{3!}\varepsilon_{ijk}A_{ijk}, \qquad A_{ijk}:=\varepsilon_{ijk}{\cal A}.
 \end{equation}
@@ -624,7 +624,7 @@ Finalmente, a cada escalar $A$ puede asociarse un pseudo-tensor totalmente antis
 \begin{equation}
 {\cal A}_{ijk}:=\varepsilon_{ijk}A, \qquad A:=\frac{1}{3}\varepsilon_{ijk}{\cal A}_{ijk}.
 \end{equation}
-Como estas relaciones son uno a uno, un tensor antisimétrico dado contiene la misma información que su pseudo-tensor dual asociado, de modo que es posible elegir representar una cantidad física descrita por (pseuso-)tensores totalmente antisimétricos por el mismo tensor o por su dual. Un ejemplo de esto es el \textbf{momento multipolar magnético de rango $1$}, $M_{ij}=-M_{ji}$ que puede representarse alternativamente usando el (pseudo-)vector \textbf{momento magnético} $\mu_i=\varepsilon_{ijk}M_{jk}/2$.
+Como estas relaciones son uno a uno, un tensor antisimétrico dado contiene la misma información que su pseudo-tensor dual asociado, de modo que es posible elegir representar una cantidad física descrita por (pseudo-)tensores totalmente antisimétricos por el mismo tensor o por su dual. Un ejemplo de esto es el \textbf{momento multipolar magnético de rango $1$}, $M_{ij}=-M_{ji}$ que puede representarse alternativamente usando el (pseudo-)vector \textbf{momento magnético} $\mu_i=\varepsilon_{ijk}M_{jk}/2$.
 
 \section{Análisis tensorial cartesiano}
 \subsection{Campo tensorial}
@@ -644,7 +644,7 @@ En general, adoptaremos la notación
 \begin{equation}
 \partial_jT_{i_1\cdots i_n}:= \frac{\partial T_{i_1\cdots i_r}}{\partial x_j}.
 \end{equation}
-Ahora probaremos que las $n^{r+1}$ derivaras $\partial_jT_{i_1\cdots i_r}$ forman un tensor cartesiano de rango $r+1$ bajo TO's.
+Ahora probaremos que las $n^{r+1}$ derivadas $\partial_jT_{i_1\cdots i_r}$ forman un tensor cartesiano de rango $r+1$ bajo TO's.
 
 En efecto, si denotamos $A_{ji_1\cdots i_r}:=\partial_jT_{i_1\cdots i_r}$, entonces en otro SOC ($x'_i=a_{ij}x_j$) tendremos que
 \begin{align}
@@ -652,7 +652,7 @@ A'_{ji_1\cdots i_r} &= \frac{\partial T'_{i_1\cdots i_r}}{\partial x'_j} \\
 &= \frac{\partial\ }{\partial x'_j}\left(a_{i_1j_1}\cdots a_{i_rj_r}T_{j_1\cdots j_r}\right) \\
 &= a_{i_1j_1}\cdots a_{i_rj_r}\frac{\partial\ }{\partial x'_j}\left(T_{j_1\cdots j_r}\right) . \label{apdt}
 \end{align}
-Usamos ahora la regla de la cadena para expresar las derivadas de $T_{j_1\cdots j_r}$ respecto a las ``nuevas'' coodenadas $x'_i$ en función de sus derivadas respecto a las coordenadas ``antiguas'' $x_i$. Usando la convención de suma de Einstein tenemos que, para cualquier función $\Psi$, se satisface
+Usamos ahora la regla de la cadena para expresar las derivadas de $T_{j_1\cdots j_r}$ respecto a las ``nuevas'' coordenadas $x'_i$ en función de sus derivadas respecto a las coordenadas ``antiguas'' $x_i$. Usando la convención de suma de Einstein tenemos que, para cualquier función $\Psi$, se satisface
 \begin{equation}\label{rc}
 \frac{\partial\Psi(x')}{\partial x'_j}=\frac{\partial\Psi(x)}{\partial x_k}\frac{\partial x_k}{\partial x'_j}.
 \end{equation}
@@ -669,7 +669,7 @@ A'_{ji_1\cdots i_r} &= a_{i_1j_1}\cdots a_{i_rj_r} \frac{\partial T_{j_1\cdots j
 q.e.d.
 
 \subsection{Divergencia, rotor, Laplaciano}
-A partir del hecho que la derivación de un tensor cartesiano de rango $r$ suministra un nuevo tensor cartesiano de rango $r+1$ es posible operar sobre este nuevo tensor con las operaciones disponibles (addición, multiplicación por escalar, contracción, permutación de índices, etc.). 
+A partir del hecho que la derivación de un tensor cartesiano de rango $r$ suministra un nuevo tensor cartesiano de rango $r+1$ es posible operar sobre este nuevo tensor con las operaciones disponibles (adición, multiplicación por escalar, contracción, permutación de índices, etc.). 
 
 Por ejemplo, dado un campo vectorial con componentes $A_i$, podemos calcular $\partial_iA_j$ que es un tensor de rango 2, y luego la contracción $\partial_iA_i$ que será entonces un escalar bajo TO's. Es fácil verificar que el escalar $\partial_iA_i$ corresponde a la divergencia del vector $A_i$, ya que
 \begin{equation}
@@ -740,7 +740,7 @@ C'_{i_1\cdots i_r} &= \int_V T'_{i_1\cdots i_r}(x)\,d^nx' \\
 &= a_{i_1j_1}\cdots a_{i_rj_r}\,C_{j_1\cdots j_r}.
 \end{align} 
 
-\subsubsection{Teorema de Gauss y Stokes}
+\subsubsection{Teoremas de Gauss y Stokes}
 El teorema fundamental del cálculo (en varias variables) adopta, en notación tensorial, la forma
 \begin{equation}
 \boxed{\int_{{\cal C},A}^B (\partial_k T_{i_1\cdots i_r})\,dx_k=T_{i_1\cdots i_r}(B)-T_{i_1\cdots i_r}(A),}
@@ -757,7 +757,7 @@ Es simple verificar que este teorema puede generalizarse a
 \end{equation}
 es decir, al caso en que no existe necesariamente una contracción de índices a ambos lados de la igualdad.
 
-Por otro lado, el teorema de Stokes, adopta la forma
+Por otro lado, el teorema de Stokes adopta la forma
 \begin{equation}
 \int_{S}\varepsilon_{ijk}\partial_jT_{i_1\cdots k\cdots i_r}\,dS_i 
 =\oint_{\partial S}T_{i_1\cdots k\cdots i_r}\,dx_k .

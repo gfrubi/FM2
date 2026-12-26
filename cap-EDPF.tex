@@ -22,7 +22,7 @@ frecuentes destacan las siguientes:
 \begin{equation}
 \nabla^2\Psi=g(\vec{x}),
 \end{equation}
-donde $g(\vec{x})$ es una función ``fuente'' conocida. Esta EDP es \textit{inhomogénea}, y por lo tanto sus soluciones generales pueden escribirse como $\Psi=\Psi_\text{h}+\Psi_\text{p}$, donde $\Psi_\text{h}$ es solución de la ecuación homogenea correspondiente (en este caso, la ec. de Laplace), y $\Psi_\text{p}$ una \textbf{solución particular} de la ec. de Poisson.
+donde $g(\vec{x})$ es una función ``fuente'' conocida. Esta EDP es \textit{inhomogénea}, y por lo tanto sus soluciones generales pueden escribirse como $\Psi=\Psi_\text{h}+\Psi_\text{p}$, donde $\Psi_\text{h}$ es solución de la ecuación homogénea correspondiente (en este caso, la ec. de Laplace), y $\Psi_\text{p}$ una \textbf{solución particular} de la ec. de Poisson.
 
 Por ejemplo, el potencial electrostático $\phi(\vec{x})$ satisface
 \begin{equation}
@@ -33,7 +33,7 @@ donde $\varepsilon_0$ es la \textbf{permeabilidad del vacío} y $\rho(\vec{x})$ 
 \begin{equation}
 \nabla^2\Psi\pm k^2\Psi=0.
 \end{equation}
-Esta ecuación, conocida también como la ecuación de difusión independiente de tiempo, aparece en el estudio de
+Esta ecuación, conocida también como la ecuación de difusión independiente del tiempo, aparece en el estudio de
 	\begin{itemize}
 	\item Ondas elásticas en sólidos.
 	\item Acústica.
@@ -99,7 +99,7 @@ o que pueda reducirse a (\ref{EDP2O}) por medio de algún cambio de variables, p
 \item \textbf{Parabólica en $\vec{x}_0$:} si en el punto $\vec{x}_0$ al menos uno de los coeficientes $a_j(\vec{x}_0)$ se anula. Ejemplo clásico: Ec. de difusión del calor.
 \end{itemize}
 
-Si una E.D.P. de segundo orden es de un tipo dado en todos los puntos de su dominio, se dice simplemente que es de ese tipo (es decir, el tipo no cambia de punto a punto). Esto ocurre, en particular con las E.D.P.'s de segundo orden con coeficientes constantes.
+Si una E.D.P. de segundo orden es de un tipo dado en todos los puntos de su dominio, se dice simplemente que es de ese tipo (es decir, el tipo no cambia de punto a punto). Esto ocurre, en particular, con las E.D.P.'s de segundo orden con coeficientes constantes.
 
 \subsection{Condiciones de Borde y condiciones suficientes para determinar soluciones}
 La solución de una EDP en un dominio dado ($\Omega$) requiere especificar información adicional a la ecuación, en la frontera del dominio ($\partial\Omega$). Esta información recibe el nombre de \textbf{Condiciones de Borde} (C. de B.), o \textbf{condiciones de Frontera}, o bien \textbf{condiciones iniciales} y generalizan las condiciones necesarias para resolver una EDO.
@@ -107,12 +107,12 @@ La solución de una EDP en un dominio dado ($\Omega$) requiere especificar infor
 En el caso de EDP's de segundo orden, existen tres tipos principales de C. de B.:
 
 \begin{itemize}
-\item C. de B. \textbf{tipo Dirichlet}: donde el valor de la función ($\Psi$) es especificada en (partes de) la frontera ($\partial\Omega$) de la región considerada.
-\item C. de B. \textbf{tipo Neumann}: donde el valor de la \textbf{derivada normal de función en la frontera} ($\partial\Psi/\partial t:=\hat{n}\cdot\vec\nabla\Psi$) es especificada en (partes de) la frontera ($\partial\Omega$).
-\item C. de B. \textbf{tipo Cauchy}: donde se especifican \textit{simultaneamente} C. de B. tipo Dirichlet y Neumann en (partes de) la frontera ($\partial\Omega$).
+\item C. de B. \textbf{tipo Dirichlet}: donde el valor de la función ($\Psi$) es especificado en (partes de) la frontera ($\partial\Omega$) de la región considerada.
+\item C. de B. \textbf{tipo Neumann}: donde el valor de la \textbf{derivada normal de la función en la frontera} ($\partial\Psi/\partial t:=\hat{n}\cdot\vec\nabla\Psi$) es especificado en (partes de) la frontera ($\partial\Omega$).
+\item C. de B. \textbf{tipo Cauchy}: donde se especifican \textit{simultáneamente} C. de B. tipo Dirichlet y Neumann en (partes de) la frontera ($\partial\Omega$).
 \end{itemize}
 
-Por ejemplo, en electroestática (donde el potencial electrostático $\phi$ satisface la ecuación de Poisson), una C. de B. tipo Dirichlet asociada a un dominio espacial $V$ significa especificar un valor del potencial en la frontera $\partial V$, mientras que una C. de B. tipo Neumann equivale a especificar el valor de la componente del campo eléctrico normal a la frontera. 
+Por ejemplo, en electrostática (donde el potencial electrostático $\phi$ satisface la ecuación de Poisson), una C. de B. tipo Dirichlet asociada a un dominio espacial $V$ significa especificar un valor del potencial en la frontera $\partial V$, mientras que una C. de B. tipo Neumann equivale a especificar el valor de la componente del campo eléctrico normal a la frontera. 
 
 Existen teoremas de existencia y unicidad de soluciones de EDP's de segundo orden, dependiendo de si la ecuación es parabólica, hiperbólica o elíptica (ver \cite{Riley}, y el capítulo 6 de \cite{MF53} para mayores detalles).
 
@@ -137,7 +137,7 @@ en el dominio $-\infty<x<\infty$, $t\ge 0$, y sujeta a las siguientes condicione
 \psi(x,0)=\phi(x).\label{eq:bc2}
 \end{align}
 
-Aplicando la tranformada de Fourier espacial a la ecuación \eqref{ec1dej1}, se obtiene
+Aplicando la transformada de Fourier espacial a la ecuación \eqref{ec1dej1}, se obtiene
 \begin{align}
 \alpha {\cal F}_{x}[\frac{\partial^2 \psi}{\partial^2 x}]-{\cal F}_{x}[\frac{\partial \psi}{\partial t}]=0.
 \end{align}

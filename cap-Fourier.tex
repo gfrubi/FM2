@@ -137,7 +137,7 @@ Si elegimos $f_1(\theta)=f^\ast (\theta)$, $f_2(\theta)=f(\theta)$ y $n=0$ en (\
  \end{equation}
 
 \subsection{Convergencia}
-Existen distintas nociones de convergencia de una función. Por ejemplo, es útil definir la \textbf{convergencia en media} y la \textbf{convergencia uniformemente}, de la forma siguiente:
+Existen distintas nociones de convergencia de una función. Por ejemplo, es útil definir la \textbf{convergencia en media} y la \textbf{convergencia uniforme}, de la forma siguiente:
 \begin{itemize}
 \item Una sucesión $S_n(\theta)$ de funciones definidas en el intervalo $\theta\in[-\pi,\pi]$ \textit{converge en media} a una función $f(\theta)$ si
 \begin{equation}
@@ -161,11 +161,11 @@ para cada $\theta$ ($N$ independiente de $\theta$).
 \end{equation}
 La convergencia es \textit{uniforme} en cada subintervalo cerrado donde $f(\theta)$ es \textit{continua}.
 
-\textbf{Teorema 2} \cite{Butkov}: Si una función definida en un intervalo cerrado $[a,b]$ satisface las condiciones de Dirichlet (es decir, si $f(\theta)$ es continua por tramos, y si el intervalo $(a,b)$ puede ser dividido en un número finito de subinteralos donde $f(\theta)$ es monotona) entonces también se satisfacen las propiedades de convergencia del Teorema 1.
+\textbf{Teorema 2} \cite{Butkov}: Si una función definida en un intervalo cerrado $[a,b]$ satisface las condiciones de Dirichlet (es decir, si $f(\theta)$ es continua por tramos, y si el intervalo $(a,b)$ puede ser dividido en un número finito de subintervalos donde $f(\theta)$ es monótona) entonces también se satisfacen las propiedades de convergencia del Teorema 1.
 
 \textbf{Teorema 3} \cite{Butkov}: Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\in {\cal L}^2(-\pi,\pi)$, es decir, si $\int_{-\pi}^\pi|f(\theta)|^2d\theta$ es finito) entonces su serie de Fourier \textit{converge en media} a $f(\theta)$.
 
-\textbf{Ojo!:} Esto no cubre todas las posibilidades de convergencia! Ej. $f(\theta)=\ln(\cos(\theta/2))$ (Ver \cite{Butkov}, pag.  168).
+\textbf{¡Ojo!:} ¡Esto no cubre todas las posibilidades de convergencia! Ej. $f(\theta)=\ln(\cos(\theta/2))$ (Ver \cite{Butkov}, pág.  168).
 
 \subsection{Fenómeno de Gibbs}
 
@@ -187,7 +187,7 @@ c_n =& \frac{1}{2\pi}\int_{-\pi}^\pi g(\theta) e^{-in\theta}\,d\theta  \\
 =& \frac{1}{2\pi}\int_{a-T/2}^{b-T/2} f(t) e^{-in\frac{2\pi}{T}(t-a)}\frac{2\pi}{T}dt \\
 =& \frac{1}{T}e^{\frac{2\pi ina}{T}}\int_a^b f(t) e^{-\frac{2\pi i n}{T}t}\,dt.
 \end{align}
-Definimos la \textbf{frecuencia fundamenal} $\omega_1:=2\pi/T$ y las \textbf{frecuencias armónicas} $\omega_n:=n\omega_1$, $n=0,\pm 1, \pm 2, \cdots$. Entonces, la función original $f(t)=g(2\pi(t-a)/T)$ puede escribirse como
+Definimos la \textbf{frecuencia fundamental} $\omega_1:=2\pi/T$ y las \textbf{frecuencias armónicas} $\omega_n:=n\omega_1$, $n=0,\pm 1, \pm 2, \cdots$. Entonces, la función original $f(t)=g(2\pi(t-a)/T)$ puede escribirse como
 \begin{equation}\label{ftpT}
 \boxed{f(t)=\sum_n f_n\, e^{i\omega_n t},}
 \end{equation}
@@ -232,13 +232,13 @@ Es importante notar, como puede comprobarse al graficar la serie, que lo que se 
 
 \chapter{La transformada de Fourier}
 
-Las series de Fourier permiten representar una función \textit{periódica} como superposición de funciones seno y coseno (o exponenciales de argumento imaginario). Es posible extender el método de expansión de Fourier al caso de funciones no-periódicas, resultando las llamadas \textbf{integrales de Fourier}. Podemos entender estas integrales de Fourier como el \textit{límite contínuo} de las series de Fourier.
+Las series de Fourier permiten representar una función \textit{periódica} como superposición de funciones seno y coseno (o exponenciales de argumento imaginario). Es posible extender el método de expansión de Fourier al caso de funciones no-periódicas, resultando las llamadas \textbf{integrales de Fourier}. Podemos entender estas integrales de Fourier como el \textit{límite continuo} de las series de Fourier.
 
 Consideremos una función $f(t)$ de periodo $T$, y como intervalo fundamental a $(-T/2,T/2)$. Entonces, usando (\ref{ftpT}) y (\ref{fnpT}) podemos escribir
 \begin{equation}\label{fcont1}
 f(t) =\sum_{n = -\infty}^\infty\left[\frac{1}{T}\int_{-T/2}^{T/2} f(\xi) e^{-i\omega_n\xi}\, d\xi\right] e^{i\omega_nt}.
 \end{equation}
-Equivalentemente, podemos expresar la suma en (\ref{fcont1}) en términos de la frecuencias $\omega_n$ y la diferencia (en este caso, constante) entre ellas $\Delta\omega:=\omega_{n+1}-\omega_n=2\pi/T$:
+Equivalentemente, podemos expresar la suma en (\ref{fcont1}) en términos de las frecuencias $\omega_n$ y la diferencia (en este caso, constante) entre ellas $\Delta\omega:=\omega_{n+1}-\omega_n=2\pi/T$:
 \begin{equation}
 f(t) =\sum_{\omega_n = -\infty}^\infty\left[\frac{1}{2\pi}
 \int_{-T/2}^{T/2} f(\xi) e^{-i\omega_n\xi}\,d\xi\right] e^{i\omega_n t}\Delta\omega.
@@ -262,12 +262,12 @@ de modo que la ``transformada inversa'' resulta ser
 Observaciones:
 
 \begin{itemize}
-\item Cuidado! La derivación anterior es ``heurística'' (e.d. no rigurosa). 
+\item ¡Cuidado! La derivación anterior es ``heurística'' (e.d. no rigurosa). 
 \item Otras notaciones: $\tilde{f}(\omega)=g(\omega)={\cal F}(f)(\omega)$.
 \item El factor $1/2\pi$ en la definición (\ref{TFIf}) es hasta cierto punto convencional (usado, por ejemplo, por el módulo \texttt{Sympy} de Python). Lo importante es la identidad (\ref{idfnp}). Por ejemplo, en lugar de estos factores, podría introducirse $\alpha$ en (\ref{TFf}) y $1/2\pi\alpha$ en (\ref{TFIf}), con una constante $\alpha$ arbitraria. Otras elecciones populares son $\alpha=1$ y $\alpha=1/\sqrt{2\pi}$ (Arfken \cite{Arfken}; Hassani \cite{Hassani}; Riley, Hobson \& Bence \cite{Riley}).
 \item Note que en (\ref{TFIf}) la integral se extiende sobre ``frecuencias positivas y negativas''.
 \item Compare (\ref{TFf}) con la definición de la \textbf{transformada de Laplace}: $F(s):=\int_0^\infty f(t)e^{-st}dt$.
-\item En Física es costumbre denotar, en el caso en que se considere una función de la posición, $f(t)\to f(x)$ y usar el \textit{número de onda} $k$ en lugar de la frecuecia $\omega$, de modo que la expansión adopta la forma $f(x)=(1/{2\pi})\int_{-\infty}^\infty\tilde{f}(k) e^{ikx} \,dk.$
+\item En Física es costumbre denotar, en el caso en que se considere una función de la posición, $f(t)\to f(x)$ y usar el \textit{número de onda} $k$ en lugar de la frecuencia $\omega$, de modo que la expansión adopta la forma $f(x)=(1/{2\pi})\int_{-\infty}^\infty\tilde{f}(k) e^{ikx} \,dk.$
 \end{itemize}
 
 \subsection{Ejemplo: Pulso cuadrado}
@@ -419,7 +419,7 @@ y debido a que
 no existe (el límite no tiende a un valor único), entonces se concluye que la transformada de Fourier de la función escalón tampoco. Sin embargo, la relación  completa \eqref{eq:trans-fourier-derivada-gen} sigue siendo válida y suministra una expresión equivalente a \eqref{TFH}.
 %
 \subsection{Teorema de Convolución}
-El teorema de convolución suministra una útil relación entre la transformada de Fourier de un producto de funciones y las transformadas de Fourier de cada una de las funcioes.
+El teorema de convolución suministra una útil relación entre la transformada de Fourier de un producto de funciones y las transformadas de Fourier de cada una de las funciones.
 \begin{align}
 {\cal F}[f_1(t)f_2(t)]
  &=\int_{-\infty}^\infty f_1(t)f_2(t) e^{-i\omega t}\,dt \\

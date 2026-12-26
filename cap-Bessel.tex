@@ -1,6 +1,6 @@
 \chapter{Funciones de Bessel}\label{capBessel}
 \section{Ecuación de Bessel}
-Consideraremos aquí la ecuación diferencial de Bessel con argumento complejo, $z\in\mathbb{C}$, ya que sus soluciones suminitrarán funciones que satisfacen la EDO de Bessel con variables reales y la EDO modificada de Bessel. Finalmente, buscaremos soluciones de la ecuación con un coeficiente $\nu^ 2$ real y positivo, pero no necesariamente entero.
+Consideraremos aquí la ecuación diferencial de Bessel con argumento complejo, $z\in\mathbb{C}$, ya que sus soluciones suministrarán funciones que satisfacen la EDO de Bessel con variables reales y la EDO modificada de Bessel. Finalmente, buscaremos soluciones de la ecuación con un coeficiente $\nu^ 2$ real y positivo, pero no necesariamente entero.
 
 En resumen, buscamos soluciones de la ecuación
 \begin{equation}\label{Besselec1}
@@ -13,7 +13,7 @@ y'' + \frac{1}{z} y' + \left( 1 - \frac{\nu^2}{z^2} \right)y = 0.
 
 
 \section{Solución en serie en torno a $z = 0$}\label{secsolBess}
-Buscaremos soluciones en serie de potencias de \eqref{Besselec1}. Es conveniente encontrar una serie en torno a $z=0$ (el ``punto más simétrico de la ecuación''). Sin embargo, este punto es un punto singular de la ecuación, por lo que en general no es posible expresar la solución como una serie de la forma $y(z) = \sum_{n=0}^\infty a_n z^n$. Para entender esto más claramente, recuerde que los coeficientes $a_n$ serían entonces proporcionales a la $n-$ésima derivada de la solución $y(z)$, evaluada en $z=0$. Por lo tanto, encontrar la solución de esta forma es equivalente a requerir que cada una de las derivadas de la solución sean finitas en $z=0$. Como la EDO es de segundo orden, se requieren dos condiciones iniciales, que pueden elegirse como $y(0)$ e $y'(0)$. Las derivadas superiores quedan determinadas por la EDO. Sin embargo, vemos de \eqref{EDOBessel} que $y''(0)$ (y las derivadas superiores) será en general divergente, aún en el caso en que se elija $y'(0)$, debido al término $({\nu^2}/{z^2})y(z)$. 
+Buscaremos soluciones en serie de potencias de \eqref{Besselec1}. Es conveniente encontrar una serie en torno a $z=0$ (el ``punto más simétrico de la ecuación''). Sin embargo, este punto es un punto singular de la ecuación, por lo que en general no es posible expresar la solución como una serie de la forma $y(z) = \sum_{n=0}^\infty a_n z^n$. Para entender esto más claramente, recuerde que los coeficientes $a_n$ serían entonces proporcionales a la $n-$ésima derivada de la solución $y(z)$, evaluada en $z=0$. Por lo tanto, encontrar la solución de esta forma es equivalente a requerir que cada una de las derivadas de la solución sea finita en $z=0$. Como la EDO es de segundo orden, se requieren dos condiciones iniciales, que pueden elegirse como $y(0)$ e $y'(0)$. Las derivadas superiores quedan determinadas por la EDO. Sin embargo, vemos de \eqref{EDOBessel} que $y''(0)$ (y las derivadas superiores) será en general divergente, aun en el caso en que se elija $y'(0)$, debido al término $({\nu^2}/{z^2})y(z)$. 
 
 Afortunadamente, sí es posible encontrar soluciones de la forma\footnote{Una forma alternativa de verificar que éste es el caso es realizar el cambio de variable $y(z):=z^\alpha f(z)$ y ajustar la constante $\alpha$ de modo que la EDO resultante para la función $f(z)$ sí pueda expresarse como una serie de potencias de la forma $f(z) = \sum_{n=0}^\infty a_n z^n$.}
 \begin{equation}\label{yzasum}
@@ -118,7 +118,7 @@ Por lo tanto, la solución general de la EDO de Bessel con $\nu^2=1/4$ es de la 
 \boxed{y(z)= z^{-1/2}\left(a_0\cos(z)+a_1\sin(z) \right).}
 \end{equation}
 
-Podemos verificar que estas soluciones no son independientes, sino que combinaciones lineales de $J_{1/2}(z)$ y $J_{-1/2}(z)$, ya que
+Podemos verificar que estas soluciones no son independientes, sino combinaciones lineales de $J_{1/2}(z)$ y $J_{-1/2}(z)$, ya que
 \begin{align}
 J_{1/2}(z) &= \sum_{k=0}^\infty\frac{(-1)^k}{k!\Gamma(k+1/2+1)}
 \left(\frac{z}{2}\right)^{2k+1/2} \\
@@ -156,7 +156,7 @@ ya que
 &= \frac{\sqrt{\pi}}{2^{2k}}\frac{(2k)!}{k!}.
 \end{align}
 \subsubsection{Caso en que $\alpha^2\neq\nu^2$}
-Suponemos ahora que $\alpha^2\neq\nu^2$, entonces $a_0=0$ con lo cual $a_{2k}= 0$ y además  $a_1\neq 0$. Luego, $(\alpha+1)^2-\nu^2=0$. Reemplazando esto útlimo en \eqref{rrBess}, se obtiene que
+Suponemos ahora que $\alpha^2\neq\nu^2$, entonces $a_0=0$ con lo cual $a_{2k}= 0$ y además  $a_1\neq 0$. Luego, $(\alpha+1)^2-\nu^2=0$. Reemplazando esto último en \eqref{rrBess}, se obtiene que
 \begin{equation} \label{rrBEssimpar}
 a_n=-\frac{a_{n-2}}{(n-1)(n+1+2\alpha)}.
 \end{equation}
@@ -257,13 +257,13 @@ Entonces, integrando esta relación sobre $\cal C$, encontramos
 \begin{align}
 \int_{\cal C}e^{(x/2)(t-t^{-1})}t^{-\nu-1}dt &= \sum_{k=0}^\infty\frac{(-1)^k}{k!}\left(\frac{x}{2}\right)^k\int_{\cal C}e^{xt/2}t^{-k-\nu-1}dt .
 \end{align}
-Finalmente, realizando el cambio de variable $x':=xt/2$ y usando \eqref{1sGint} reescribimos al última integral como
+Finalmente, realizando el cambio de variable $x':=xt/2$ y usando \eqref{1sGint} reescribimos la última integral como
 \begin{align}
 \int_{\cal C}e^{xt/2}t^{-k-\nu-1}dt &= \frac{2}{x}\int_{\cal C}e^{t'}\left(\frac{2t'}{x}\right)^{-k-\nu-1}dt' \\
 &= \left(\frac{2}{x}\right)^{-k-\nu}\int_{\cal C}e^{t'}t'^{-k-\nu-1}dt' \\
 &= \left(\frac{2}{x}\right)^{-k-\nu}\frac{2\pi i}{\Gamma(k+\nu+1)}. \label{intCG2}
 \end{align}
-Sustituyendo \eqref{intCG2} en \eqref{exttsum} llegamos directamente al resultado deseado, luego de indentificar la expansión en serie de potencias \eqref{Besselnu} de la función $J_\nu(x)$.
+Sustituyendo \eqref{intCG2} en \eqref{exttsum} llegamos directamente al resultado deseado, luego de identificar la expansión en serie de potencias \eqref{Besselnu} de la función $J_\nu(x)$.
 
 A partir de \eqref{RIJnu} podemos encontrar la expresión alternativa:
 \begin{equation}
@@ -278,7 +278,7 @@ J_\nu(x)\approx \sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\nu\pi}{2}-\frac{\pi}{4}
 \end{equation}
 
 \subsection{Ceros de las funciones de Bessel}
-Frecuentemente, es necesario evaluar las raíces, o ceros, de las funciones de Bessel. La función de Bessel $J_\nu(x)$ tiene infinitas raíces (ver, por ejemplo, figura \ref{fig-Jn}). Denotaremos $\alpha_{\nu,n}$ a la $n$-ésima raiz de la función $J_\nu(x)$, es decir, tal que $J_\nu(\alpha_{\nu,n})=0$ y $\alpha_{\nu,n+1}<\alpha_{\nu,n}$, $n=1,2,\cdots$. Los valores de estas raíces son calculadas numéricamente a partir, por ejemplo, de la expresión en serie \eqref{Besselnu} para las funciones de Bessel. En la tabla \ref{tabla:alphanun} se muestran algunos de estos ceros.:
+Frecuentemente, es necesario evaluar las raíces, o ceros, de las funciones de Bessel. La función de Bessel $J_\nu(x)$ tiene infinitas raíces (ver, por ejemplo, figura \ref{fig-Jn}). Denotaremos $\alpha_{\nu,n}$ a la $n$-ésima raíz de la función $J_\nu(x)$, es decir, tal que $J_\nu(\alpha_{\nu,n})=0$ y $\alpha_{\nu,n+1}<\alpha_{\nu,n}$, $n=1,2,\cdots$. Los valores de estas raíces son calculados numéricamente a partir, por ejemplo, de la expresión en serie \eqref{Besselnu} para las funciones de Bessel. En la tabla \ref{tabla:alphanun} se muestran algunos de estos ceros.:
 \begin{table}
 \begin{center}
 \begin{tabular}{ccccccc}
@@ -365,7 +365,7 @@ Restamos ahora dos copias de esta relación, intercambiando $n \leftrightarrow m
 \frac{d}{d\rho} \Big[\frac{\alpha_{\nu,n}}{a} J_\nu\left(\frac{\alpha_{\nu,m} \rho}{a}\right) \rho\, J'_\nu\left(\frac{\alpha_{\nu,n} \rho}{a}\right) &- \frac{\alpha_{\nu,m}}{a}J_\nu\left(\frac{\alpha_{\nu,n}\rho}{a}\right) \rho\, J'_\nu\left(\frac{\alpha_{\nu,m}\rho}{a}\right) \Big] \\
 &+ \left( \alpha_{\nu,n}^2 - \alpha_{\nu,m}^2 \right) \frac{\rho}{a^2} J_\nu\left(\alpha_{\nu,n} \frac{\rho}{a}\right) J_\nu\left(\alpha_{\nu,m} \frac{\rho}{a}\right) = 0.
 \end{align}
-Integramos esta expresión respecto a $\rho$ en el intervalor $(0,a)$, entonces
+Integramos esta expresión respecto a $\rho$ en el intervalo $(0,a)$, entonces
 \begin{align}
 \left[ \frac{\alpha_{\nu,n}}{a}J_\nu\left(\alpha_{\nu,m} \frac{\rho}{a}\right) \rho J'_\nu \left(\alpha_{\nu,n} \frac{\rho}{a}\right) - \frac{\alpha_{\nu,m}}{a}J_\nu\left(\alpha_{\nu,n} \frac{\rho}{a}\right) \rho J'_\nu\left(\alpha_{\nu,m} \frac{\rho}{a}\right) \right] \Bigg|_0^a \nonumber \\
 + \left(\alpha_{\nu,n}^2 - \alpha_{\nu,m}^2\right) \frac{1}{a^2} \int_0^a J_\nu\left(\alpha_{\nu,m} \frac{\rho}{a}\right) J_\nu\left(\alpha_{\nu,n} \frac{\rho}{a}\right) \rho\, d\rho = 0. \label{intJJ}
@@ -574,7 +574,7 @@ Note que los coeficientes de la combinación lineal \eqref{defNnu} son tales que
 \begin{equation}\label{Nnder}
 Y_n(z)=\frac{1}{\pi}\left[\frac{\partial J_\nu(z)}{\partial\nu}-(-1)^n\frac{\partial J_{-\nu}(z)}{\partial\nu}\right]_{\nu=n}.
 \end{equation}
-Puede verificarse (hágalo!) que la función definida por \eqref{Nnder}, efectivamente satisface la ecuación de Bessel \eqref{Besselec1}. Además, de \eqref{Nnder} se sigue, usando $(\partial J_\nu/\partial\nu)_{\nu=-n}=-(\partial J_{-\nu}/\partial\nu)_{\nu=n}$, que
+Puede verificarse (¡hágalo!) que la función definida por \eqref{Nnder} efectivamente satisface la ecuación de Bessel \eqref{Besselec1}. Además, de \eqref{Nnder} se sigue, usando $(\partial J_\nu/\partial\nu)_{\nu=-n}=-(\partial J_{-\nu}/\partial\nu)_{\nu=n}$, que
 \begin{equation}
 \boxed{Y_{-n}(z)=(-1)^nY_n(z).}
 \end{equation}
@@ -582,7 +582,7 @@ Por otro lado, de la expansión \eqref{J-nu} obtenemos que cerca de $z=0$, y par
 \begin{equation}
 Y_\nu(z)\approx -\frac{1}{\sin(\nu\pi)}\frac{1}{\Gamma(1-\nu)}\left(\frac{2}{z}\right)^\nu=-\frac{1}{\pi}\Gamma{(\nu)}\left(\frac{2}{z}\right)^\nu.
 \end{equation}
-Aquí hemos usamos la identidad \eqref{GzG1-z}. Por lo tanto, para $\nu\to n$, obtenemos
+Aquí hemos usado la identidad \eqref{GzG1-z}. Por lo tanto, para $\nu\to n$, obtenemos
 \begin{equation}
 Y_n(z)\approx -\frac{1}{\pi}(n-1)!\left(\frac{2}{z}\right)^n, \qquad z\approx 0, \qquad n>0,
 \end{equation}
@@ -715,7 +715,7 @@ K_n(x)=\frac{(-1)^n}{2}\left[\frac{\partial I_{-\nu}(x)}{\partial\nu}-\frac{\par
 \begin{figure}[H]
 \centering
 \includegraphics[angle=0,width=0.7\textwidth]{figs/fig-Bessel-K.pdf}
-\caption{Primeras cinco funciones modificadas de Bessel de segunda primera especie y orden entero. Código Python \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Bessel.py}{aquí}.}
+\caption{Primeras cinco funciones modificadas de Bessel de segunda especie y orden entero. Código Python \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Bessel.py}{aquí}.}
 \label{fig-Kn}
 \end{figure}
 Las funciones $K_\nu(x)$ satisfacen las siguientes relaciones de recurrencia
@@ -846,7 +846,7 @@ x}{x}-\left( \frac{15}{x^{2}}-1\right) \frac{\sin x}{x}.
 \begin{figure}[H]
 \centering
 \includegraphics[angle=0,width=0.7\textwidth]{figs/fig-Bessel-Esferica-y.pdf}
-\caption{Primeras cinco funciones esféricas de Bessel de segunda especie (funciones de Newmann) de orden entero. Código Python \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Bessel.py}{aquí}.}
+\caption{Primeras cinco funciones esféricas de Bessel de segunda especie (funciones de Neumann) de orden entero. Código Python \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Bessel.py}{aquí}.}
 \label{fig-nn}
 \end{figure}
 
@@ -857,7 +857,7 @@ Nuevamente, podemos encontrar relaciones válidas para las funciones esféricas 
 \boxed{\int_0^a j_n\left(\frac{\bar{\alpha}_{n,m}}{a}r\right)j_n\left(\frac{\bar{\alpha}_{n,m'}}{a}r\right)r^2\,dr
 =\delta_{m,m'}\frac{a^3}{2}\left[j_{n+1}(\bar{\alpha}_{n,m})\right]^2,}
 \end{equation}
-donde $\bar{\alpha}_{n,m}$ denota la $m$-ésima raiz de la la función esférica $j_n(x)$. Ya que $j_n$ es proporcional a $J_{n+1/2}$, entonces $\bar{\alpha}_{n,m}=\alpha_{n+1/2,m}$.
+donde $\bar{\alpha}_{n,m}$ denota la $m$-ésima raíz de la función esférica $j_n(x)$. Ya que $j_n$ es proporcional a $J_{n+1/2}$, entonces $\bar{\alpha}_{n,m}=\alpha_{n+1/2,m}$.
 
 
 \subsection{Funciones esféricas de Hankel} 
@@ -884,7 +884,7 @@ h^{(2)}_n(x) &\approx \frac{i}{x}e^{-i(x-{n\pi}/{2})}=(i)^{n+1}\frac{e^{-ix}}{x}
 \end{align}
 
 \subsection{Funciones modificadas esféricas de Bessel}
-Análogamente, la solución de le ecuación modificada esférica de Bessel,
+Análogamente, la solución de la ecuación modificada esférica de Bessel,
 \begin{equation}
 \boxed{\frac{d}{dx}\left(x^2\frac{dy}{dx}\right)+[-x^2-n(n+1)]y(x)=0,}
 \end{equation}
@@ -946,6 +946,6 @@ k_4(x) &= \frac{{e}^{-x}}{x}+\frac{10\,{e}^{-x}}{{x}^{2}}+\frac{45\,{e}^{-x}}{{x
 \begin{figure}[H]
 \centering
 \includegraphics[angle=0,width=0.7\textwidth]{figs/fig-Bessel-Esferica-k.pdf}
-\caption{Primeras cinco funciones esféricas modificadas de Bessel de segunda especie (funciones de Newmann) de orden entero. Código Python \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Bessel.py}{aquí}.}
+\caption{Primeras cinco funciones esféricas modificadas de Bessel de segunda especie (funciones de Neumann) de orden entero. Código Python \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Bessel.py}{aquí}.}
 \label{fig-kn}
 \end{figure}

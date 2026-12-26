@@ -44,7 +44,7 @@ Al reemplazar en \eqref{ejLap2D} y dividir por $\Psi_\text{sep}$ encontramos
 \begin{equation}
     \frac{1}{X(x)}\frac{d^2X}{dx^2}+\frac{1}{Y(y)}\frac{d^2Y}{dy^2} = 0,
 \end{equation}
-lo que implica que término debe ser igual a una constante, es decir
+lo que implica que cada término debe ser igual a una constante, es decir
 \begin{equation}
     \frac{1}{X(x)}\frac{d^2X}{dx^2} = \lambda, \qquad \frac{d^2X}{dx^2}-\lambda X(x)=0,
 \end{equation}
@@ -85,7 +85,7 @@ Procedemos ahora a imponer las condiciones de borde a la solución. Los cálculo
     \Psi(0,y) = \sum_{\lambda}\Psi_\lambda^\text{sep}(0,y) = \sum_{\lambda}X_\lambda(0)Y_\lambda(y) = 0.
 \end{equation}
 
-La última expresión es una combinación lineal de los coeficientes (constantes) $X_\lambda(0)$ y las funciones $Y_\lambda(y)$. Ya que las funciones $Y_\lambda(y)$ son l.i. en esta combinación será nula sólo si $X_\lambda(0)=0$. Análogamente, la condición
+La última expresión es una combinación lineal de los coeficientes (constantes) $X_\lambda(0)$ y las funciones $Y_\lambda(y)$. Ya que las funciones $Y_\lambda(y)$ son l.i., esta combinación será nula sólo si $X_\lambda(0)=0$. Análogamente, la condición
 $\Psi(1,y)=0$, $\forall y\in[0,2]$ requiere $X_\lambda(1)=0$. Estas dos condiciones sobre las funciones $X_\lambda(x)$ restringen fuertemente los valores posibles de $\lambda$. En nuestro caso particular, sólo valores negativos de esta constante de separación son permitidos. Esto ocurre si $\lambda = -n^2\pi^2$, $n=1,2,\dots$, y entonces
 \begin{equation}
     X_n(x)=c_n\sin\left(n\pi x\right), \qquad \lambda = -n^2\pi^2, \qquad n=1,2,\dots.
@@ -131,7 +131,7 @@ En el ejemplo particular en que $f(x)=x(1-x)$, luego de calcular la integral cor
         0 ,                                         & \text{para } n \text{ par}\end{cases}.
 \end{equation}
 
-Con todo esto, y denotanto $n=2k-1$, con $k=1,2,3,\dots$, encontramos que nuestra solución es dada por la siguiente serie:
+Con todo esto, y denotando $n=2k-1$, con $k=1,2,3,\dots$, encontramos que nuestra solución es dada por la siguiente serie:
 \begin{equation}
     \Psi(x,y)=\frac{8}{\pi^3}\sum_{k=1}^{\infty}\frac{\sin[(2k-1) \pi x]}{(2k-1)^3}\frac{\sinh[(2k-1)\pi y]}{\sinh[2\pi (2k-1)]}.
 \end{equation}
@@ -201,7 +201,7 @@ Por lo tanto, los valores permitidos para la constante de separación, también 
     \lambda_{n}=-\frac{n^2 \pi^2}{L^2},\qquad n=1,2,\hdots.
 \end{align}
 
-Mientrás que las ``autofunciones'' correspondientes están dadas por
+Mientras que las ``autofunciones'' correspondientes están dadas por
 \begin{align}
     X_{n}(x)=B_n\sin\left(\frac{n \pi x}{L}\right),\qquad n=1,2,\hdots.
 \end{align}
@@ -224,9 +224,9 @@ Redefiniendo el valor de las constantes como $a_{n}:=C_{n}B_{n}$ y $b_{n}:=D_{n}
     \psi^\text{sep}_{n}(x,t)=\left[a_{n}\cos\left(\frac{n \pi v}{L}t\right)+b_{n}\sin\left(\frac{n \pi v}{L}t\right)\right] \sin\left(\frac{n\pi x}{L}\right), \qquad n=1,2,\dots.
 \end{align}
 
-Es directo verificar que cada una de estas soluciones satisface las condiciones de borde homogéneas \eqref{eq:cond-borde}. Sin embargo, ninguna de ellas, por separado satisface las condiciones iniciales \eqref{eq:cond-inicial}. Podemos encontrar la solución al problema usando el hecho que la \eqref{eq:ec-onda} es lineal y homogénea. Debido a esto, una superposición de soluciones $\psi_{n}(x,t)$, con distintos $n$, será también solución de la EDP. Además, esta superposición seguirá satisfaciendo las condiciones de borde homogéneas (para cualquier valor de los coeficientes que determinan la combinación lineal).
+Es directo verificar que cada una de estas soluciones satisface las condiciones de borde homogéneas \eqref{eq:cond-borde}. Sin embargo, ninguna de ellas, por separado, satisface las condiciones iniciales \eqref{eq:cond-inicial}. Podemos encontrar la solución al problema usando el hecho que la ecuación \eqref{eq:ec-onda} es lineal y homogénea. Debido a esto, una superposición de soluciones $\psi_{n}(x,t)$, con distintos $n$, será también solución de la EDP. Además, esta superposición seguirá satisfaciendo las condiciones de borde homogéneas (para cualquier valor de los coeficientes que determinan la combinación lineal).
 
-Consideremos por tanto, una superposición general de todas las soluciones separables $\psi^\text{sep}_{n}(x,t)$ disponibles:
+Consideremos, por tanto, una superposición general de todas las soluciones separables $\psi^\text{sep}_{n}(x,t)$ disponibles:
 \begin{align}
     \psi(x,t)= & \sum_{n=1}^{\infty}\psi^\text{sep}_{n}(x,t)                                                                                                           \\
     =          & \sum_{n=1}^{\infty}\left[a_{n}\cos\left(\frac{n \pi v}{L}t\right)+b_{n}\sin\left(\frac{n \pi v}{L}t\right)\right] \sin\left(\frac{n\pi x}{L}\right).
@@ -255,7 +255,7 @@ Las soluciones separables de la ecuación son de la forma
     \Psi_\text{sep}(r,\varphi)=R(r)\Phi(\varphi), \qquad 0<r<\infty, \quad 0<\varphi<2\pi,
 \end{equation}
 
-La condición de periodidad $\Psi(r,\varphi)=\Psi(r,\varphi+2\pi)$ y restringe los valores de la constante de saparación.
+La condición de periodicidad $\Psi(r,\varphi)=\Psi(r,\varphi+2\pi)$ restringe los valores de la constante de separación.
 
 \begin{equation}
     \Psi(r,\varphi)=c_0+c_1\ln(r)+\sum_{n=1}^\infty\left(A_n\cos(n\varphi)+B_n\sin(n\varphi)\right)
@@ -333,7 +333,7 @@ Introduciendo \eqref{produkt1} en \eqref{est20}, multiplicando por $r^2\sin^2\th
 De esta forma, podemos realizar la primera separación, ya que necesariamente
 \begin{eqnarray}
     \frac{1}{\Phi} \frac{d^2\Phi}{d\varphi^2} = \text{const.} = -m^2. \end{eqnarray}\label{loes1}
-Las soluciones univaluadas, e.d. que satisfacen la condición de borde períodica $\Phi(\varphi+2\pi)=\Phi(\varphi)$, son
+Las soluciones univaluadas, e.d. que satisfacen la condición de borde periódica $\Phi(\varphi+2\pi)=\Phi(\varphi)$, son
 \begin{equation}\label{Phim}
     \Phi (\varphi) = e^{im\varphi}, \qquad m=0,\pm 1,\pm 2, \cdots .
 \end{equation}
@@ -372,7 +372,7 @@ donde $A$ y $B$ son constantes arbitrarias y $l_+$ y $l_-$ son las soluciones de
     l_\pm = \frac{1}{2}\left(-1\pm\sqrt{1+4Q}\right).
 \end{equation}
 
-Note que si $Q>-1/4$ tanto $l_+$ como $l_-$ son reales y distintos. Si $Q=-1/4$ entonces $l_+=l_-=-1/2$ y la solución es degenerada. En ese caso la segunda solución independiente es de la forma $R(r) = r^{-1/2}\ln r$. En el caso $Q<-1/4$ la soluciones son de la forma $r^{-1/2}\cos(y\ln r)$ y $r^{-1/2}\sin(y\ln r)$, donde $y=\Im(l_+)=\sqrt{-1-4Q}/2$.
+Note que si $Q>-1/4$ tanto $l_+$ como $l_-$ son reales y distintos. Si $Q=-1/4$ entonces $l_+=l_-=-1/2$ y la solución es degenerada. En ese caso la segunda solución independiente es de la forma $R(r) = r^{-1/2}\ln r$. En el caso $Q<-1/4$ las soluciones son de la forma $r^{-1/2}\cos(y\ln r)$ y $r^{-1/2}\sin(y\ln r)$, donde $y=\Im(l_+)=\sqrt{-1-4Q}/2$.
 
 
 \subsubsection{Caso de simetría axial}
@@ -416,7 +416,7 @@ Nuevamente, cada lado de la ecuación depende de una variable independiente dist
 \begin{equation}
 \frac{d^2 \Phi}{d \varphi^2} = \lambda_\varphi \Phi(\varphi).
 \end{equation}
-Dado que la coordenada $\varphi$ es periódica, de modo que $\varphi+2\pi$ es equivalente a $\varphi$, la solución debe satisfacer $\Phi(\varphi) = \Phi(\varphi + 2\pi)$. Esto requiere que la constante de saparación $\lambda_\varphi$ sólo puede adoptar los valores $\lambda_\varphi = -m^2$, con $m = 0,\pm 1, \pm 2, \cdots$. En este caso podemos escribir las soluciones como
+Dado que la coordenada $\varphi$ es periódica, de modo que $\varphi+2\pi$ es equivalente a $\varphi$, la solución debe satisfacer $\Phi(\varphi) = \Phi(\varphi + 2\pi)$. Esto requiere que la constante de separación $\lambda_\varphi$ sólo puede adoptar los valores $\lambda_\varphi = -m^2$, con $m = 0,\pm 1, \pm 2, \cdots$. En este caso podemos escribir las soluciones como
 \begin{equation}
 \Phi(\varphi) = c_m e^{im\varphi}, \qquad m = 0,\pm 1, \pm 2, \cdots.
 \end{equation}
@@ -430,7 +430,7 @@ Definiendo una constante radial efectiva $\lambda_\rho := \alpha + \lambda_z$, l
 \rho\frac{d}{d \rho}\left(\rho \frac{dR}{d \rho}\right) + \left(\lambda_\rho\rho^2 - m^2\right)R = 0.
 \end{equation}
 
-Si definimos la variable adimensional (no confundir con la coordenada!) $z:= \rho \sqrt{\alpha + \lambda_z}$ y la nueva función $y(z)$ de tal que $R(\rho)=y(z(\rho))$, obtenemos la ``forma estándar'' de la Ecuación de Bessel:
+Si definimos la variable adimensional (¡no confundir con la coordenada!) $z:= \rho \sqrt{\alpha + \lambda_z}$ y la nueva función $y(z)$ tal que $R(\rho)=y(z(\rho))$, obtenemos la ``forma estándar'' de la Ecuación de Bessel:
 \begin{equation}
 z\frac{d}{dz}\left(z\frac{dy}{dz}\right) + \left(z^2 - m^2\right)y(z) = 0.
 \end{equation}
