@@ -1,0 +1,37 @@
+% Fenómeno de Gibbs: series truncadas S_4, S_9 y S_24 de la función signo cerca de theta=0.
+% Las sumas se acumulan punto por punto en las macros \S-i (theta = 0.45 i - 12 grados).
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-Fourier-Gibbs.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\normalsize,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+\def\sx{0.13}\def\sy{3.2}
+\draw[eje] (-2.2,0) -- (8.3,0) node[below] {$\theta$};
+\draw[eje] (0,-1.1) -- (0,4.5);
+\draw[fmgris,line width=1.2pt] (0,\sy) -- (7.8,\sy);
+\node[right] at (7.85,{\sy-0.25}) {$f(\theta)=1$};
+\draw[guia,fmambar,line width=0.7pt] (0,{1.179*\sy}) -- (7.8,{1.179*\sy});
+\foreach \N/\c in {5/fmteal!55,10/fmteal,25/fmazul}{
+  \foreach \i in {0,...,160}{\expandafter\gdef\csname S-\i\endcsname{0}}
+  \foreach \k in {1,...,\N}{\pgfmathtruncatemacro{\m}{2*\k-1}
+    \foreach \i in {0,...,160}{\pgfmathsetmacro{\v}{\csname S-\i\endcsname+1.27324*sin(\m*(\i*0.45-12))/\m}\expandafter\xdef\csname S-\i\endcsname{\v}}}
+  \begin{scope}\clip (-1.6,-1) rectangle (7.8,4.4);
+  \draw[\c,line width=1pt] ({-12*\sx},{\sy*\csname S-0\endcsname}) \foreach \i in {1,...,160}{ -- ({(\i*0.45-12)*\sx},{\sy*\csname S-\i\endcsname})};\end{scope}
+}
+\draw[<->,fmambar] (7.95,\sy) -- (7.95,{1.179*\sy}) node[midway,right] {$\approx 8{,}9\,\%$ del salto};
+\draw[guia,fmambar] (7.8,{1.179*\sy}) -- (8.1,{1.179*\sy});
+\foreach \c/\t [count=\j] in {fmteal!55/{$n=4$},fmteal/{$n=9$},fmazul/{$n=24$}}
+  {\draw[\c,line width=1.4pt] (4.2,{2.5-0.45*\j}) -- ++(0.6,0) node[right,black] {\t};}
+\node[left] at (0,\sy) {$1$};
+\end{tikzpicture}
+\end{document}

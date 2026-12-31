@@ -1,0 +1,36 @@
+% Armónicos de la serie de Fourier de la función signo (n=1,3,5,7), sus coeficientes b_n
+% y la suma truncada S_3.
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-Fourier-armonicos.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+% proyección: (theta en grados, profundidad n, altura)
+\def\px#1#2{(#1)/75+0.55*(#2)}
+\def\py#1#2{0.8*(#1)+0.6*(#2)}
+\foreach \n/\c in {7/20,5/45,3/70,1/100}{
+  \draw[fmgris!45] ({\px{0}{\n}},{\py{0}{\n}}) -- ({\px{720}{\n}},{\py{0}{\n}});
+  \draw[fmteal!\c!fmambar,line width=1pt] plot[domain=0:720,samples=181] ({\px{\x}{\n}},{\py{1.2732*sin(\n*\x)/\n}{\n}});
+  % espectro
+  \draw[fmteal!\c!fmambar,line width=3pt] ({\px{800}{\n}},{\py{0}{\n}}) -- ({\px{800}{\n}},{\py{1.2732/\n}{\n}});
+  \node[right,fmgris] at ({\px{800}{\n}+0.05},{\py{0}{\n}-0.02}) {$n=\n$};
+}
+\draw[eje] ({\px{800}{-1}},{\py{0}{-1}}) -- ({\px{800}{8.6}},{\py{0}{8.6}}) node[above right] {$n$};
+\node[right,fmgris] at ({\px{800}{0}+0.4},{\py{0}{0}-0.15}) {altura: $b_n=\dfrac{4}{n\pi}$};
+\draw[eje] ({\px{0}{-1}},{\py{0}{-1}}) -- ({\px{745}{-1}},{\py{0}{-1}}) node[below] {$\theta$};
+\foreach \a in {0,360}
+ \draw[fmazul!45,line width=1.6pt] ({\px{\a}{-1}},{\py{0}{-1}}) -- ({\px{\a}{-1}},{\py{1}{-1}}) -- ({\px{\a+180}{-1}},{\py{1}{-1}}) -- ({\px{\a+180}{-1}},{\py{-1}{-1}}) -- ({\px{\a+360}{-1}},{\py{-1}{-1}}) -- ({\px{\a+360}{-1}},{\py{0}{-1}});
+\draw[fmazul,line width=1.1pt] plot[domain=0:720,samples=241] ({\px{\x}{-1}},{\py{1.2732*(sin(\x)+sin(3*\x)/3+sin(5*\x)/5+sin(7*\x)/7)}{-1}});
+\node[left,fmazul,align=right] at ({\px{0}{-1}-0.1},{\py{0}{-1}}) {$f(\theta)$ y $S_3(\theta)$};
+\end{tikzpicture}
+\end{document}

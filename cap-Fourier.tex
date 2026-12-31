@@ -105,12 +105,18 @@ y la \textbf{serie de Fourier truncada} hasta el término $n$-ésimo en la forma
 \begin{align}
 S_n(\theta):=\sum_{k=0}^n u_{k}(\theta),
 \end{align}
-podemos graficar $S_n$ para distintos valores de $n$. Al aumentar $n$, estas funciones se aproximan cada vez mejor a la original (ver figura \ref{im:signo}).
+podemos graficar $S_n$ para distintos valores de $n$. Al aumentar $n$, estas funciones se aproximan cada vez mejor a la original (ver figura \ref{im:signo}). La figura \ref{im:armonicos} muestra los términos que componen $S_3$.
 \begin{figure}[h]
 \centering
 \includegraphics[scale=0.4]{figs/fig-Fourier-serie-signo.pdf}
 \caption{Serie de Fourier de la función signo, truncada hasta $n=3$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-signo.py}{aquí}. Notebook interactivo \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplo-Serie-Fourier-Funcion-Signo.ipynb}{aquí}.}
 \label{im:signo}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig-Fourier-armonicos.pdf}
+\caption{Función signo, su serie de Fourier truncada $S_3$ y los armónicos que la componen. Código TikZ disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-armonicos.tex}{aquí}.}
+\label{im:armonicos}
 \end{figure}
 
 \subsection{Convolución}
@@ -156,6 +162,13 @@ Esto significa que el error cuadrático medio tiende a cero. La convergencia en 
 \end{equation}
 para todo $\theta$, con $N$ independiente de $\theta$.
 \end{itemize}
+La figura \ref{im:convergencia} ilustra la convergencia uniforme y un caso en que ésta no se cumple.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/fig-Fourier-convergencia.pdf}
+\caption{Series truncadas de una función continua (izquierda) y de una con discontinuidades (derecha), con una banda de semiancho $\epsilon$ en torno a $f(\theta)$. Código TikZ disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-convergencia.tex}{aquí}.}
+\label{im:convergencia}
+\end{figure}
 
 \begin{teorema*}{1 \cite{Butkov}}
 Si $f(\theta)$ es una función ``muy suave por tramos'' (es decir, si la función y sus derivadas primera y segunda son continuas por tramos) en el intervalo $(-\pi,\pi)$, entonces su serie de Fourier converge a
@@ -180,7 +193,13 @@ Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\i
 
 \subsection{Fenómeno de Gibbs}
 
-Si $f(\theta)$ es continua por tramos y tiene una \textit{discontinuidad} en $\theta_0$, la serie truncada oscila cerca de ese punto y sobreestima o subestima el valor de la función. Al agregar términos, la región donde esto ocurre se hace cada vez más pequeña, \textit{pero la magnitud máxima de la desviación no tiende a cero}. De hecho, se puede mostrar\footnote{Ver por ejemplo \cite{Arfken}, capítulo 14.} que, en el límite, el salto de la serie truncada supera al ``salto'' de la función en aproximadamente un $17.9\%$ (cerca de $8.9\%$ a cada lado).
+Si $f(\theta)$ es continua por tramos y tiene una \textit{discontinuidad} en $\theta_0$, la serie truncada oscila cerca de ese punto y sobreestima o subestima el valor de la función. Al agregar términos, la región donde esto ocurre se hace cada vez más pequeña, \textit{pero la magnitud máxima de la desviación no tiende a cero}. De hecho, se puede mostrar\footnote{Ver por ejemplo \cite{Arfken}, capítulo 14.} que, en el límite, el salto de la serie truncada supera al ``salto'' de la función en aproximadamente un $17.9\%$ (cerca de $8.9\%$ a cada lado). La figura \ref{im:gibbs} muestra este efecto para la función signo.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/fig-Fourier-Gibbs.pdf}
+\caption{Fenómeno de Gibbs en la serie truncada $S_n(\theta)$ de la función signo. Código TikZ disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-Gibbs.tex}{aquí}.}
+\label{im:gibbs}
+\end{figure}
 
 \section{Cambio de intervalo}
 Los resultados anteriores se extienden fácilmente al caso de funciones periódicas de periodo arbitrario. Si $f(t)$ es una función de periodo $T=b-a$, entonces
