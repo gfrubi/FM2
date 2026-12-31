@@ -42,6 +42,8 @@ Esto puede verificarse a partir de (\ref{sf1}), (\ref{cf1}) y (\ref{cf2}) usando
 \begin{equation}
 \int_{-\pi}^\pi e^{i n\theta} e^{-i m \theta}\,d\theta =2\pi\delta_{nm}.
 \end{equation}
+La serie (\ref{sf2}) puede interpretarse como una suma de rotaciones en el plano complejo, es decir, de ``epiciclos''. Notebook con ejemplos y animaciones \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplo-Serie-Fourier-Epiciclos.ipynb}{aquí}.
+
 Los coeficientes de las series (\ref{sf1}) y (\ref{sf2}) están relacionados por
 \begin{equation}c_n = 
 \begin{cases}
@@ -110,7 +112,7 @@ S_n(\theta):=\sum_{k=0}^n u_{k}(\theta),
 podemos graficar $S_n$ para distintos valores de $n$. Al aumentar $n$, estas funciones se aproximan cada vez mejor a la original (ver figura \ref{im:signo}). La figura \ref{im:armonicos} muestra los términos que componen $S_3$.
 \begin{figure}[h]
 \centering
-\includegraphics[scale=0.4]{figs/fig-Fourier-serie-signo.pdf}
+\includegraphics[width=0.9\textwidth]{figs/fig-Fourier-serie-signo.pdf}
 \caption{Serie de Fourier de la función signo, truncada hasta $n=3$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-signo.py}{aquí}. Notebook interactivo \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplo-Serie-Fourier-Funcion-Signo.ipynb}{aquí}.}
 \label{im:signo}
 \end{figure}
@@ -143,27 +145,31 @@ c_n^{(1\cdot 2)} &= \frac{1}{2\pi}\int_{-\pi}^\pi f_1(\theta)f_2(\theta)e^{-in\t
 
 \subsection{Relación de Parseval}
 Si elegimos $f_1(\theta)=f^\ast (\theta)$, $f_2(\theta)=f(\theta)$ y $n=0$ en (\ref{conv}), encontramos
+\begin{resultado}[relación de Parseval]
 \begin{equation}
-\boxed{\int_{-\pi}^\pi |f(\theta)|^2\,d\theta 
+\int_{-\pi}^\pi |f(\theta)|^2\,d\theta 
 % &= \frac{\pi}{2} a_0^2 +\pi\sum_{n = 1}^\infty (a_n^2 + b_n^2) \\
-=  2\pi\sum_{m=-\infty}^\infty\left|c_m\right|^2.}
- \end{equation}
+=  2\pi\sum_{m=-\infty}^\infty\left|c_m\right|^2.
+\end{equation}
+\end{resultado}
 
 \subsection{Convergencia}
 Existen distintas nociones de convergencia de una sucesión de funciones. Por ejemplo, es útil definir la \textbf{convergencia en media} y la \textbf{convergencia uniforme}, de la forma siguiente:
-\begin{itemize}
-\item Una sucesión $S_n(\theta)$ de funciones definidas en el intervalo $\theta\in[-\pi,\pi]$ \textit{converge en media} a una función $f(\theta)$ si
+\begin{definicion}[convergencia en media]
+Una sucesión $S_n(\theta)$ de funciones definidas en el intervalo $\theta\in[-\pi,\pi]$ \textit{converge en media} a una función $f(\theta)$ si
 \begin{equation}
 \lim_{n\to\infty}\int_{-\pi}^{\pi}\left|f(\theta)-S_n(\theta)\right|^2d\theta=0.
 \end{equation}
+\end{definicion}
 Esto significa que el error cuadrático medio tiende a cero. La convergencia en media no garantiza la convergencia en cada punto y determina a $f$ sólo salvo en un conjunto de medida cero.
 
-\item Una sucesión $S_n(\theta)$ de funciones \textit{converge uniformemente} a una función $f(\theta)$ si para todo $\epsilon>0$ existe un $N>0$ tal que
+\begin{definicion}[convergencia uniforme]
+Una sucesión $S_n(\theta)$ de funciones \textit{converge uniformemente} a una función $f(\theta)$ si para todo $\epsilon>0$ existe un $N>0$ tal que
 \begin{equation}
 \left|f(\theta)-S_n(\theta)\right|<\epsilon, \qquad \forall n>N,
 \end{equation}
 para todo $\theta$, con $N$ independiente de $\theta$.
-\end{itemize}
+\end{definicion}
 La figura \ref{im:convergencia} ilustra la convergencia uniforme y un caso en que ésta no se cumple.
 \begin{figure}[h]
 \centering
@@ -214,21 +220,23 @@ g(\theta)=\sum_{n=-\infty}^\infty c_n e^{i n\theta}, \qquad c_n =\frac{1}{2\pi}\
 \end{equation}
 Usando (\ref{defgt}), y realizando el cambio de variable de integración a $t:=a+T\theta/2\pi$,  podemos expresar los coeficientes $c_n$ como
 \begin{align}
-c_n =& \frac{1}{2\pi}\int_{-\pi}^\pi g(\theta) e^{-in\theta}\,d\theta  \\
-=& \frac{1}{2\pi}\int_{-\pi}^\pi f(a+\frac{T}{2\pi}\theta) e^{-in\theta}\,d\theta \\
-=& \frac{1}{2\pi}\int_{a-T/2}^{b-T/2} f(t) e^{-in\frac{2\pi}{T}(t-a)}\frac{2\pi}{T}dt \\
-=& \frac{1}{T}e^{\frac{2\pi ina}{T}}\int_a^b f(t) e^{-\frac{2\pi i n}{T}t}\,dt,
+c_n &= \frac{1}{2\pi}\int_{-\pi}^\pi g(\theta) e^{-in\theta}\,d\theta  \\
+&= \frac{1}{2\pi}\int_{-\pi}^\pi f(a+\frac{T}{2\pi}\theta) e^{-in\theta}\,d\theta \\
+&= \frac{1}{2\pi}\int_{a-T/2}^{b-T/2} f(t) e^{-in\frac{2\pi}{T}(t-a)}\frac{2\pi}{T}dt \\
+&= \frac{1}{T}e^{\frac{2\pi ina}{T}}\int_a^b f(t) e^{-\frac{2\pi i n}{T}t}\,dt,
 \end{align}
 donde en el último paso usamos que el integrando es periódico, de periodo $T$, por lo que puede integrarse en cualquier intervalo de ese largo.
 
 Definimos la \textbf{frecuencia fundamental} $\omega_1:=2\pi/T$ y las \textbf{frecuencias armónicas} $\omega_n:=n\omega_1$, $n=0,\pm 1, \pm 2, \cdots$. Entonces, la función original $f(t)=g(2\pi(t-a)/T)$ puede escribirse como
+\begin{resultado}[serie de Fourier de periodo $T$]
 \begin{equation}\label{ftpT}
-\boxed{f(t)=\sum_n f_n\, e^{i\omega_n t},}
+f(t)=\sum_n f_n\, e^{i\omega_n t},
 \end{equation}
 donde
 \begin{equation}\label{fnpT}
-\boxed{f_n:=\frac{1}{T}\int_a^b f(t) e^{-i\omega_n t}\,dt.}
+f_n:=\frac{1}{T}\int_a^b f(t) e^{-i\omega_n t}\,dt.
 \end{equation}
+\end{resultado}
 Los coeficientes $f_n$ y $c_n$ están relacionados por $f_n=c_n e^{-2\pi i n a/T}$.
 
 \subsection{Delta de Dirac}
@@ -260,7 +268,7 @@ S_n(t):=\sum_{k=0}^n u_{k}(t).
 La figura \ref{im:delta} muestra algunas de estas funciones.
 \begin{figure}[H]
 \centering
-\includegraphics[scale=0.4]{figs/fig-Fourier-serie-Dirac}
+\includegraphics[width=0.9\textwidth]{figs/fig-Fourier-serie-Dirac.pdf}
 \caption{Serie de Fourier de la delta de Dirac con periodo $T=2\pi$, truncada hasta $n=3$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-Dirac.py}{aquí}.}
 \label{im:delta}
 \end{figure}
