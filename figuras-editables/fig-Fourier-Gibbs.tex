@@ -1,5 +1,5 @@
 % Fenómeno de Gibbs: series truncadas S_4, S_9 y S_24 de la función signo cerca de theta=0.
-% Las sumas se acumulan punto por punto en las macros \S-i (theta = 0.45 i - 12 grados).
+% Las sumas se acumulan punto por punto en las macros \S-i (theta = \paso i - 12 grados).
 % Compilar con pdflatex y copiar el resultado a ../figs/fig-Fourier-Gibbs.pdf
 \documentclass[border=5pt]{standalone}
 \usepackage[utf8]{inputenc}
@@ -16,17 +16,18 @@
 \begin{tikzpicture}[>=stealth',font=\normalsize,line join=round,
   eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
 \def\sx{0.13}\def\sy{3.2}
+\def\M{720}\def\paso{0.1}  % número de segmentos por curva y paso en grados (\M*\paso = 72)
 \draw[eje] (-2.2,0) -- (8.3,0) node[below] {$\theta$};
 \draw[eje] (0,-1.1) -- (0,4.5);
 \draw[fmgris,line width=1.2pt] (0,\sy) -- (7.8,\sy);
 \node[right] at (7.85,{\sy-0.25}) {$f(\theta)=1$};
 \draw[guia,fmambar,line width=0.7pt] (0,{1.179*\sy}) -- (7.8,{1.179*\sy});
 \foreach \N/\c in {5/fmteal!55,10/fmteal,25/fmazul}{
-  \foreach \i in {0,...,160}{\expandafter\gdef\csname S-\i\endcsname{0}}
+  \foreach \i in {0,...,\M}{\expandafter\gdef\csname S-\i\endcsname{0}}
   \foreach \k in {1,...,\N}{\pgfmathtruncatemacro{\m}{2*\k-1}
-    \foreach \i in {0,...,160}{\pgfmathsetmacro{\v}{\csname S-\i\endcsname+1.27324*sin(\m*(\i*0.45-12))/\m}\expandafter\xdef\csname S-\i\endcsname{\v}}}
+    \foreach \i in {0,...,\M}{\pgfmathsetmacro{\v}{\csname S-\i\endcsname+1.27324*sin(\m*(\i*\paso-12))/\m}\expandafter\xdef\csname S-\i\endcsname{\v}}}
   \begin{scope}\clip (-1.6,-1) rectangle (7.8,4.4);
-  \draw[\c,line width=1pt] ({-12*\sx},{\sy*\csname S-0\endcsname}) \foreach \i in {1,...,160}{ -- ({(\i*0.45-12)*\sx},{\sy*\csname S-\i\endcsname})};\end{scope}
+  \draw[\c,line width=1pt,line join=round] ({-12*\sx},{\sy*\csname S-0\endcsname}) \foreach \i in {1,...,\M}{ -- ({(\i*\paso-12)*\sx},{\sy*\csname S-\i\endcsname})};\end{scope}
 }
 \draw[<->,fmambar] (7.95,\sy) -- (7.95,{1.179*\sy}) node[midway,right] {$\approx 8{,}9\,\%$ del salto};
 \draw[guia,fmambar] (7.8,{1.179*\sy}) -- (8.1,{1.179*\sy});
