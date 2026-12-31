@@ -63,6 +63,7 @@ La utilidad de introducir la función de Green es que, conociendo una solución 
 \end{equation}
 Aquí $V$ denota el dominio en el que la solución $\Psi$ es válida (es decir, $\vec{x}\in V$) y  $\partial V$ su frontera.
 
+\begin{demostracion}
 Para probar \eqref{solLG} partimos desde la integral sobre $\partial V$ en el lado derecho de \eqref{solLG}, que luego podemos escribir como una integral de volumen, por medio del teorema de la divergencia:
 \begin{align}
 I &= \oint_{\partial V}p(\vec{x}')\left[\Psi(\vec{x}')\vec\nabla'G(\vec{x},\vec{x}')
@@ -78,6 +79,7 @@ I &= \oint_{\partial V}p(\vec{x}')\left[\Psi(\vec{x}')\vec\nabla'G(\vec{x},\vec{
 &= \Psi(\vec{x})- \int_VG(\vec{x},\vec{x}')f(\vec{x}')dV'. \label{I2}
 \end{align}
 En el último paso, hemos asumido que el punto $\vec{x}\in V$  para evaluar la integral que involucra la delta de Dirac. El resultado \eqref{solLG} se sigue de igualar \eqref{I1} y \eqref{I2}.
+\end{demostracion}
 
 La solución de la ecuación \eqref{EDPG} queda determinada por, además de la función fuente $f(\vec{x})$, las condiciones de borde del problema. Típicamente, estas condiciones de borde se expresan como condiciones que la solución debe satisfacer en la frontera $\partial V$. Esta información modifica la solución a través de los términos de borde en \eqref{solLG}. Sin embargo, la integral sobre $\partial V$ en \eqref{solLG} depende tanto del valor de la incógnita como de su derivada normal, y usualmente no se conocen simultáneamente estos dos valores. Más aún, en general puede ser inconsistente imponer simultáneamente el valor de $\Psi$ y de su derivada normal en $\partial V$.
 

@@ -5,13 +5,83 @@
 \usepackage[activeacute,spanish]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[colorlinks]{hyperref}
-\usepackage[right=4.5cm,left=2cm,top=2cm,bottom=2cm,headsep=0.7cm,footskip=0.5cm]{geometry}
+
+% --- Recuadros y demostraciones (definidos igual en FM2.tex y FM2-slides.tex) ---
+%   \begin{definicion}[nombre] ... \end{definicion}   (igual: teorema, resultado)
+%   \begin{teorema*}{1 \cite{...}} ... \end{teorema*}  teorema con número propio
+%   \begin{demostracion} ... \end{demostracion}        agrega el cuadrado final
+\usepackage{xcolor}
 \usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{fmazul}{HTML}{1F4E79}   % títulos y definiciones
+\definecolor{fmteal}{HTML}{0F766E}   % teoremas
+\definecolor{fmambar}{HTML}{B45309}  % resultados
+\definecolor{fmgris}{HTML}{5B6470}   % textos secundarios
+
+% Los recuadros no se parten entre páginas; las demostraciones sí.
+\tcbset{
+  fmcaja/.style={enhanced, colback=#1!5, colframe=#1,
+    boxrule=0pt, leftrule=3pt, arc=0pt, outer arc=0pt,
+    left=10pt, right=10pt, top=6pt, bottom=6pt,
+    before skip=1em, after skip=1em,
+    fontupper=\setlength{\parskip}{0.4em},
+    coltitle=#1, fonttitle=\sffamily\bfseries, attach title to upper=\par\smallskip}}
+
+\newcommand{\fmnombre}[1]{\ifx\relax#1\relax\else\ \textmd{(#1)}\fi}
+\newtcolorbox{definicion}[1][]{fmcaja=fmazul, title={Definición\fmnombre{#1}}}
+\newtcolorbox{teorema}[1][]{fmcaja=fmteal, title={Teorema\fmnombre{#1}}}
+\newtcolorbox{teorema*}[1]{fmcaja=fmteal, title={Teorema #1}}
+\newtcolorbox{resultado}[1][]{fmcaja=fmambar, title={Resultado\fmnombre{#1}}}
+
+\newtcolorbox{demostracion}{blanker, breakable, left=10pt,
+  borderline west={1.2pt}{0pt}{black!22},
+  before skip=1em, after skip=1em,
+  before upper={\textsf{\textbf{\color{fmgris}Demostración.}}\ },
+  after upper={\hfill$\square$}}
+
+% --- Tipografía ---
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{microtype}
+\linespread{1.06}
+\setlength{\emergencystretch}{2em}
+
+% --- Página y párrafos ---
+\usepackage[letterpaper,textwidth=15.8cm,top=2.4cm,bottom=2.6cm,headsep=0.8cm,
+  footskip=1.1cm,headheight=14pt,hcentering]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+
+% --- Enlaces ---
+\hypersetup{colorlinks,linkcolor=fmazul,citecolor=fmteal,urlcolor=fmteal}
+
+% --- Títulos ---
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{fmazul}}
+  {\large\color{fmgris}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {0.4em}{\Huge\raggedright}
+  [\vspace{0.5em}{\color{fmazul}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{1.8em}
+\titleformat{\section}{\sffamily\bfseries\Large\color{fmazul}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{black!85}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{fmgris}}{\thesubsubsection}{0.7em}{}
+
+% --- Leyendas ---
+\usepackage[font={small,sf},labelfont={bf,color=fmazul},labelsep=period]{caption}
+
+% --- Encabezado ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{fmgris}\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\small\color{fmgris}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
 %\usepackage[notref]{showkeys} % muestra los labels de las referencias.
 
 \begin{document}
-
-\sffamily
 
 \thispagestyle{empty}
 \begin{center}
@@ -44,7 +114,6 @@ Versión del \today
 \setcounter{page}{1}
 \pagenumbering{roman}
 
-\pagestyle{plain}
 \chapter*{Prefacio}
 \addcontentsline{toc}{chapter}{Prefacio}
 \bigskip

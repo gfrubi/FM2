@@ -127,12 +127,12 @@ Como vimos, un vector $\vec{V}$ puede ser descompuesto tanto en una base ortonor
 v'_i=a_{ij}v_j.
 \end{equation}
 Esta propiedad puede ser considerada como la \textit{definición} de (las componentes de) un vector: 
-\begin{quotation}
-\textbf{Definición:} Diremos que el conjunto de $n$ números $\lbrace v_1, v_2,\cdots, v_n\rbrace$, definidos en cada BO (SOC), son las componentes de un vector (cartesiano) si y sólo si bajo toda TO (e.d., definidas por una matriz $\mathbb{A}$ que satisface (\ref{corto})), sus valores están relacionados por 
+\begin{definicion}[vector cartesiano]
+Diremos que el conjunto de $n$ números $\lbrace v_1, v_2,\cdots, v_n\rbrace$, definidos en cada BO (SOC), son las componentes de un vector (cartesiano) si y sólo si bajo toda TO (e.d., definidas por una matriz $\mathbb{A}$ que satisface (\ref{corto})), sus valores están relacionados por 
 \begin{equation}\label{dv}
-\boxed{v'_i=a_{ij}v_j.}
+v'_i=a_{ij}v_j.
 \end{equation}
-\end{quotation}
+\end{definicion}
 Note que en un espacio Euclideano las coordenadas $x_i$ de un punto de $E_n$ transforman de acuerdo a \eqref{xpax} bajo TO's y pueden por lo tanto ser consideradas como las componentes de un vector (del ``vector posición'' $\vec{x}$)\footnote{El hecho que las coordenadas transformen como componentes de un vector \textit{no es} un resultado general. Al considerar la definición de vectores y tensores respecto a transformaciones generales de coordenadas, o en particular bajo transformaciones no-lineales, no es posible considerar las coordenadas de los puntos del espacio como componentes de un vector, simplemente porque su ley de transformación difiere de la ley válida para los objetos definidos como vectores. En estos casos se define un vector por la ley de transformación $v'_i=({\partial x'_i}/{\partial x_j})v_j$, que en el caso de transformaciones lineales coincide con (\ref{dv}), ya que ${\partial x'_i}/{\partial x_j}=a_{ij}$.}. 
 
 
@@ -212,12 +212,13 @@ Es simple verificar usando (\ref{IpI}) y el hecho que $\omega_i$ son componentes
 
 Vemos que las $n^2$ cantidades\footnote{De las cuales sólo $n(n+1)/2$ son linealmente independientes, debido a que $I_{ij}=I_{ji}$.} $I_{ij}$ cambian los valores de sus componentes al ser calculadas en distintos SOC, pero estos valores están relacionados de una forma (relativamente) simple. Las cantidades cuyas componentes transforman de la forma (\ref{IpI}) son llamadas \textbf{tensores de rango 2}\footnote{Otros ejemplos de tensores de rango 2 útiles en Física son: el tensor dieléctrico de un medio polarizable $\kappa_{ij}$, el tensor de tensiones de un fluido $t_{ij}$, el tensor de conductividad de un material conductor $\sigma_{ij}$, el tensor de deformación de un medio elástico $\varepsilon_{ij}:=(\partial_i u_j+\partial_j u_i)/2$ ($u_i$ es el vector desplazamiento).}.
 
-\begin{quotation}
-\textbf{Definición:} Diremos que el conjunto de $n^2$ cantidades $T_{ij}$ ($i,j=1,\dots, n$) definidas en cada SOC, son las componentes de un \textbf{tensor cartesiano de rango 2} si y sólo si, bajo cada TO (de la forma \eqref{xpax}, con la condición \eqref{aatdel}) sus valores están relacionados por\footnote{En notación matricial, $\mathbb{T}'=\mathbb{A}\mathbb{T}\mathbb{A}^T$.} 
-\end{quotation}
+\begin{definicion}[tensor cartesiano de rango 2]
+Diremos que el conjunto de $n^2$ cantidades $T_{ij}$ ($i,j=1,\dots, n$) definidas en cada SOC, son las componentes de un \textbf{tensor cartesiano de rango 2} si y sólo si, bajo cada TO (de la forma \eqref{xpax}, con la condición \eqref{aatdel}) sus valores están relacionados por\footnotemark
 \begin{equation}\label{dT2}
-\boxed{T'_{ij}=a_{ik}a_{jl}\,T_{kl}.}
+T'_{ij}=a_{ik}a_{jl}\,T_{kl}.
 \end{equation}
+\end{definicion}
+\footnotetext{En notación matricial, $\mathbb{T}'=\mathbb{A}\mathbb{T}\mathbb{A}^T$.}
 Note que la relación inversa es dada por
 \begin{equation}
 T_{ij}=a_{ki}a_{lj}T'_{kl}.
@@ -245,12 +246,12 @@ Note que si definimos las $n^2$ cantidades $\Omega_{ij}:=\omega_i\omega_j$ (en c
  Note, sin embargo, que \textit{no toda operación definida a partir de las componentes de tensores definirá nuevos tensores, vectores o escalares}. Por ejemplo, la contracción $I_{ii}\omega_i:=I_{11}\omega_1+I_{22}\omega_2+\cdots I_{nn}\omega_n$ \textit{no es un escalar}.
 
 Generalizando los casos anteriores podemos definir un \textbf{tensor cartesiano de rango $r$}, de la forma siguiente:
-\begin{quotation}
-\textbf{Definición:} Diremos que el conjunto de $n^r$ cantidades $T_{i_1\cdots\i_r}$, definidas en cada SOC, son las componentes de un tensor cartesiano de rango $r$ si, bajo TO's (de la forma \eqref{xpax}, con la condición \eqref{aatdel}) sus valores están relacionados por 
+\begin{definicion}[tensor cartesiano de rango $r$]
+Diremos que el conjunto de $n^r$ cantidades $T_{i_1\cdots\i_r}$, definidas en cada SOC, son las componentes de un tensor cartesiano de rango $r$ si, bajo TO's (de la forma \eqref{xpax}, con la condición \eqref{aatdel}) sus valores están relacionados por 
 \begin{equation}\label{dTr}
-\boxed{T'_{i_1i_2\cdots i_r}=a_{i_1j_1}a_{i_2j_2}\cdots a_{i_rj_r}\,T_{j_1j_2\cdots j_r}.}
+T'_{i_1i_2\cdots i_r}=a_{i_1j_1}a_{i_2j_2}\cdots a_{i_rj_r}\,T_{j_1j_2\cdots j_r}.
 \end{equation}
-\end{quotation}
+\end{definicion}
 Algunas observaciones:
 \begin{itemize}
 \item Si $r=2$ recuperamos la definición de tensores de rango 2. 
@@ -460,12 +461,12 @@ mientras que para transformaciones propias la ley será la misma que para tensor
 
 La existencia de pseudo-vectores motiva (y en cierto sentido hace inevitable) definir otro tipo de objetos bajo TO's, los \textbf{pseudo-tensores}.
 
-\begin{quotation}
-\textbf{Definición:} El conjunto de $n^r$ números ${\cal T}_{i_1\cdots\i_r}$, definidos en cada SOC, son componentes de un \textit{pseudo}-tensor (cartesiano) de rango $r$ si y sólo si bajo una TO arbitraria, sus valores están relacionados por 
+\begin{definicion}[pseudo-tensor cartesiano de rango $r$]
+El conjunto de $n^r$ números ${\cal T}_{i_1\cdots\i_r}$, definidos en cada SOC, son componentes de un \textit{pseudo}-tensor (cartesiano) de rango $r$ si y sólo si bajo una TO arbitraria, sus valores están relacionados por 
 \begin{equation}\label{dcalTr}
-\boxed{{\cal T}'_{i_1i_2\cdots i_r}=a\,a_{i_1j_1}a_{i_2j_2}\cdots a_{i_nj_n}\,{\cal T}_{j_1j_2\cdots j_r}.}
+{\cal T}'_{i_1i_2\cdots i_r}=a\,a_{i_1j_1}a_{i_2j_2}\cdots a_{i_nj_n}\,{\cal T}_{j_1j_2\cdots j_r}.
 \end{equation}
-\end{quotation}
+\end{definicion}
 Observaciones:
 \begin{itemize}
 \item La suma (diferencia) de pseudo-tensores del mismo rango es un pseudo-tensor del mismo rango.
@@ -646,6 +647,7 @@ En general, adoptaremos la notación
 \end{equation}
 Ahora probaremos que las $n^{r+1}$ derivadas $\partial_jT_{i_1\cdots i_r}$ forman un tensor cartesiano de rango $r+1$ bajo TO's.
 
+\begin{demostracion}
 En efecto, si denotamos $A_{ji_1\cdots i_r}:=\partial_jT_{i_1\cdots i_r}$, entonces en otro SOC ($x'_i=a_{ij}x_j$) tendremos que
 \begin{align}
 A'_{ji_1\cdots i_r} &= \frac{\partial T'_{i_1\cdots i_r}}{\partial x'_j} \\
@@ -664,9 +666,9 @@ Con esto, al substituir (\ref{rc}) en (\ref{apdt}) obtenemos
 \begin{align}
 A'_{ji_1\cdots i_r} &= a_{i_1j_1}\cdots a_{i_rj_r} \frac{\partial T_{j_1\cdots j_r}}{\partial x_k}\frac{\partial x_k}{\partial x'_j}  \\
 &= a_{jk}a_{i_1j_1}\cdots a_{i_rj_r} \frac{\partial T_{j_1\cdots j_r}}{\partial x_k} \\
-&= a_{jk}a_{i_1j_1}\cdots a_{i_rj_r} A_{kj_1\cdots j_r},
+&= a_{jk}a_{i_1j_1}\cdots a_{i_rj_r} A_{kj_1\cdots j_r}.
 \end{align}
-q.e.d.
+\end{demostracion}
 
 \subsection{Divergencia, rotor, Laplaciano}
 A partir del hecho que la derivación de un tensor cartesiano de rango $r$ suministra un nuevo tensor cartesiano de rango $r+1$ es posible operar sobre este nuevo tensor con las operaciones disponibles (adición, multiplicación por escalar, contracción, permutación de índices, etc.). 

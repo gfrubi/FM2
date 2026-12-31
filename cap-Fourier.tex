@@ -115,11 +115,14 @@ podemos graficar $S_n$ para distintos valores de $n$. Al aumentar $n$, estas fun
 
 \subsection{Convolución}
 
+\begin{teorema}[convolución]
 El \textbf{teorema de convolución} relaciona los coeficientes $c_{n}^{(1\cdot 2)}$ de la expansión de Fourier de la función producto $f_1(\theta)f_2(\theta)$ con los respectivos coeficientes $c_{n}^{(1)}$ y $c_{n}^{(2)}$ de las funciones $f_1(\theta)$ y $f_2(\theta)$. Específicamente,
 \begin{equation}\label{conv}
-\boxed{c_n^{(1\cdot 2)} = \sum_{m=-\infty}^{+\infty} c_m^{(2)}c_{n-m}^{(1)}.}
+c_n^{(1\cdot 2)} = \sum_{m=-\infty}^{+\infty} c_m^{(2)}c_{n-m}^{(1)}.
 \end{equation}
+\end{teorema}
 
+\begin{demostracion}
 En efecto,
 \begin{align}
 c_n^{(1\cdot 2)} &= \frac{1}{2\pi}\int_{-\pi}^\pi f_1(\theta)f_2(\theta)e^{-in\theta}\,d\theta \\
@@ -127,6 +130,7 @@ c_n^{(1\cdot 2)} &= \frac{1}{2\pi}\int_{-\pi}^\pi f_1(\theta)f_2(\theta)e^{-in\t
  &= \frac{1}{2\pi}\sum_m c_m^{(2)}\int_{-\pi}^\pi f_1(\theta)e^{-i(n-m)\theta}\,d\theta \\
  &= \sum_m c_m^{(2)}c_{n-m}^{(1)}.
 \end{align}
+\end{demostracion}
 
 
 \subsection{Relación de Parseval}
@@ -153,7 +157,8 @@ Esto significa que el error cuadrático medio tiende a cero. La convergencia en 
 para todo $\theta$, con $N$ independiente de $\theta$.
 \end{itemize}
 
-\textbf{Teorema 1} \cite{Butkov}: Si $f(\theta)$ es una función ``muy suave por tramos'' (es decir, si la función y sus derivadas primera y segunda son continuas por tramos) en el intervalo $(-\pi,\pi)$, entonces su serie de Fourier converge a
+\begin{teorema*}{1 \cite{Butkov}}
+Si $f(\theta)$ es una función ``muy suave por tramos'' (es decir, si la función y sus derivadas primera y segunda son continuas por tramos) en el intervalo $(-\pi,\pi)$, entonces su serie de Fourier converge a
 \begin{equation}
 \frac{1}{2}\left[f(\theta-0)+f(\theta+0)\right], \qquad \theta\in (-\pi,\pi),
 \end{equation}
@@ -161,10 +166,15 @@ para todo $\theta$, con $N$ independiente de $\theta$.
 \frac{1}{2}\left[f(-\pi+0)+f(\pi-0)\right], \qquad \theta=\pm\pi .
 \end{equation}
 La convergencia es \textit{uniforme} en cada subintervalo cerrado donde $f(\theta)$ es \textit{continua}.
+\end{teorema*}
 
-\textbf{Teorema 2} \cite{Butkov}: Si una función definida en un intervalo cerrado $[a,b]$ satisface las condiciones de Dirichlet (es decir, si $f(\theta)$ es continua por tramos, y si el intervalo $(a,b)$ puede ser dividido en un número finito de subintervalos donde $f(\theta)$ es monótona), entonces también se satisfacen las propiedades de convergencia del Teorema 1.
+\begin{teorema*}{2 \cite{Butkov}}
+Si una función definida en un intervalo cerrado $[a,b]$ satisface las condiciones de Dirichlet (es decir, si $f(\theta)$ es continua por tramos, y si el intervalo $(a,b)$ puede ser dividido en un número finito de subintervalos donde $f(\theta)$ es monótona), entonces también se satisfacen las propiedades de convergencia del Teorema 1.
+\end{teorema*}
 
-\textbf{Teorema 3} \cite{Butkov}: Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\in {\cal L}^2(-\pi,\pi)$, es decir, si $\int_{-\pi}^\pi|f(\theta)|^2d\theta$ es finito), entonces su serie de Fourier \textit{converge en media} a $f(\theta)$.
+\begin{teorema*}{3 \cite{Butkov}}
+Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\in {\cal L}^2(-\pi,\pi)$, es decir, si $\int_{-\pi}^\pi|f(\theta)|^2d\theta$ es finito), entonces su serie de Fourier \textit{converge en media} a $f(\theta)$.
+\end{teorema*}
 
 \textbf{Observación:} Estos teoremas no cubren todos los casos de convergencia. Un ejemplo es $f(\theta)=\ln(\cos(\theta/2))$ (ver \cite{Butkov}, pág.~168).
 
@@ -253,14 +263,18 @@ En el límite $T\to\infty$, (y por lo tanto $\Delta\omega\to 0$), la función $f
 f(t) =\int_{-\infty}^\infty\left[\frac{1}{2\pi}\int_{-\infty}^\infty
  f(\xi) e^{-i\omega\xi}\,d\xi\right] e^{i\omega t}\,d\omega,
 \end{equation}
-a partir de la cual podemos definir la \textbf{transformada de Fourier} de la función $f(t)$ como
+a partir de la cual podemos definir la transformada de Fourier y su inversa.
+
+\begin{definicion}[transformada de Fourier]
+La \textbf{transformada de Fourier} de la función $f(t)$ es
 \begin{equation}\label{TFf}
-\boxed{\tilde{f}(\omega) :=\int_{-\infty}^\infty f(t) e^{-i\omega t}\,dt,}
+\tilde{f}(\omega) :=\int_{-\infty}^\infty f(t) e^{-i\omega t}\,dt,
 \end{equation}
 de modo que la ``transformada inversa'' resulta ser
 \begin{equation}\label{TFIf}
-\boxed{f(t)=\frac{1}{2\pi}\int_{-\infty}^\infty\tilde{f}(\omega) e^{i\omega t} \,d\omega.}
+f(t)=\frac{1}{2\pi}\int_{-\infty}^\infty\tilde{f}(\omega) e^{i\omega t} \,d\omega.
 \end{equation}
+\end{definicion}
 
 
 
@@ -435,10 +449,11 @@ El teorema de convolución suministra una útil relación entre la transformada 
  &=\frac{1}{2\pi} \int_{-\infty}^\infty\tilde{f}_1(\omega-\omega')\tilde{f}_2(\omega')\,d\omega'.
 \end{align}
 Por lo tanto, 
+\begin{teorema}[convolución]
 \begin{equation}\label{TeocovTF}
-\boxed{{\cal F}[f_1(t)f_2(t)] = \tilde{f}_{1\cdot 2}(\omega)=\frac{1}{2\pi} \int_{-\infty}^\infty\tilde{f}_1(\omega-\omega')\tilde{f}_2(\omega')\,d\omega' .
- } 
-\end{equation}   
+{\cal F}[f_1(t)f_2(t)] = \tilde{f}_{1\cdot 2}(\omega)=\frac{1}{2\pi} \int_{-\infty}^\infty\tilde{f}_1(\omega-\omega')\tilde{f}_2(\omega')\,d\omega' .
+\end{equation}
+\end{teorema}   
 Análogamente, la relación entre las transformadas inversas es
 \begin{equation}
 {\cal F}^{-1}[\tilde{f}_1(\omega)\tilde{f}_2(\omega)]
@@ -505,11 +520,11 @@ f(t) =\frac{1}{3}\frac{1}{t^2 + 1} -\frac{1}{3}\frac{1}{t^2 + 4},
 \end{align}        
 
 \subsection{Teorema de Parseval}
+\begin{teorema}[Parseval]
 \begin{equation}
-\boxed{
 \int_{-\infty}^\infty |f(t)|^2\,dt=\frac{1}{2\pi}\int_{-\infty}^\infty |\tilde{f}(\omega)|^2\,d\omega.
- }
 \end{equation}
+\end{teorema}
 En forma análoga al caso de la relación de Parseval para una serie de Fourier, el resultado anterior puede ser encontrado como caso particular del Teorema de Convolución \eqref{TeocovTF}, eligiendo $f_1(t)=f(t)$, $f_2(t)=f^\ast(t)$ y $\omega=0$.
 \subsection{Ancho de la función y su transformada}
 

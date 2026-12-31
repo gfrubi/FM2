@@ -16,13 +16,13 @@ diferencial de Legendre}:
 \end{equation}
 
  En la sección \ref{sec:FrobLeg} estudiaremos la solución general de esta ecuación, para valores arbitrarios de la constante $Q$. Ahí verificaremos que 
-\begin{tcolorbox}
-\textbf{Teorema:} La ecuación \eqref{ecLeg} posee soluciones \textit{finitas en los puntos extremos} ($x=\pm 1$) si y sólo si
+\begin{teorema}
+La ecuación \eqref{ecLeg} posee soluciones \textit{finitas en los puntos extremos} ($x=\pm 1$) si y sólo si
 \begin{equation}
 Q=n(n+1),\qquad n=0, 1,2, \cdots,
 \end{equation} 
 es decir, sólo si $Q=0,2,6,12,20,30,\dots$. En este caso las soluciones finitas son los \textbf{Polinomios de Legendre} de orden $n$. 
-\end{tcolorbox}
+\end{teorema}
 
 \subsection{Polinomios de Legendre y función generadora}
 Antes de abordar el problema más general, introduciremos los polinomios de Legendre por medio de su \textbf{función generadora}. Para esto, consideramos el siguiente argumento:
@@ -42,12 +42,12 @@ Expandiendo \eqref{PsisolLap} en potencias de $t:=a/r$, para $r>a$, obtenemos
 \end{align}
 donde hemos introducido nuevamente $x:=\cos\theta$. De esta forma, tenemos una solución finita para todo $t<1$ que consiste en una superposición de soluciones separables $P_n(x)$ y $t^{n+1}$. Comparando esta solución con \eqref{loes2} vemos que \eqref{solPntn+1} corresponde a una suma de soluciones proporcionales a $r^{-(n+1)}$, es decir, a $l=-(n+1)$, que implica a su vez que $Q=l(l+1)=n(n+1)$. Por lo tanto, esperamos que las funciones $P_n(x)$ satisfagan la ecuación \eqref{ecLeg} en este caso.  
 
-\begin{tcolorbox}
+\begin{definicion}[funciones de Legendre]
 Con esta motivación, podemos definir las funciones de Legendre de orden $n$, $P_n(x)$, como los \textit{coeficientes de la expansión en serie de Taylor de la ``función generadora''}  $g(t,x):=(1-2xt+t^2)^{-1/2}$, tal que
 \begin{equation}
 g(t,x):=\frac{1}{\sqrt{1-2xt+t^2}}=\sum_{n=0}^{\infty}P_{n}(x)t^{n}.
 \end{equation}
-\end{tcolorbox}
+\end{definicion}
 Equivalentemente, tenemos entonces que
 \begin{equation}
 P_n(x)=\frac{1}{n!}\left.\left[\frac{\partial^ng(t,x)}{\partial t^n}\right]\right|_{t=0}.
@@ -126,8 +126,7 @@ completo de funciones definidas en $[-1,1]$.
 P_{n}(x)=\frac{1}{2^{n}n!}\frac{d^{n}}{dx^{n}}(x^2-1)^{n}
 \end{equation}
 
-\begin{scriptsize}
-\paragraph{Demostración:}
+\begin{demostracion}
 Si usamos la relación
 \begin{equation}
     x^{l-2k} = \frac{(l-2k)!}{(2l-2k)!} \frac{d^l}{dx^l} (x^{2l-2k}),
@@ -143,8 +142,8 @@ donde $n-k = n, n-1, \cdots, n-[n/2]$. Haciendo $m = n-k$, podemos escribir
     &= \frac{(-1)^n}{n! 2^n} \frac{d^n}{dx^n} \left( \sum_{m=0}^{n} \frac{l!}{m! (l-m)!} (-x^2)^m \right) \\
     &= \frac{(-1)^n}{l! 2^n} \frac{d^n}{dx^n} (1-x^2)^n.
 \end{align}
-Note que agregamos $\sum_{m=0}^{n-[n/2]-1} (-1)^{n-m} x^{2m}$ que se anula por las derivadas ${d^n}/{dx^n}$. $\blacksquare$
-\end{scriptsize}
+Note que agregamos $\sum_{m=0}^{n-[n/2]-1} (-1)^{n-m} x^{2m}$ que se anula por las derivadas ${d^n}/{dx^n}$.
+\end{demostracion}
 
 \item \textbf{Relaciones de recurrencia}:
 \begin{equation}\label{xPn}
@@ -273,8 +272,7 @@ Nota que la rel. de ortonormalidad $\Rightarrow$ que los $P_n$ son l.i. en $[-1,
     [\sum a_n P_n(x) = 0 \Rightarrow \sum a_n \int P_n P_m dx = 0 \Rightarrow \sum \frac{2 a_n}{2n+1} \delta_{nm} = 0 \Rightarrow a_m = 0]
 \end{equation}
 
-Demo:
-
+\begin{demostracion}
 Considere 2 soluciones $P_m$ y $P_n$:
 \begin{equation}
     \frac{d}{dx}[(1-x^2) \frac{dP_n}{dx}] + n(n+1) P_n = 0 \quad \text{y} \quad \frac{d}{dx}[(1-x^2) \frac{dP_m}{dx}] + m(m+1) P_m = 0
@@ -352,6 +350,7 @@ Para el lado izq. sustituimos $y = 1-2tx+t^2$, $dy = -2t \cdot dx$
 \begin{equation}
     \Rightarrow \int_{-1}^{1} [P_n(x)]^2 dx = \frac{2}{2n+1}
 \end{equation}
+\end{demostracion}
 
 
 \begin{figure}[H]
@@ -502,9 +501,9 @@ Por lo tanto, $h=1$ y entonces $y_1(x)$ es una serie divergente en $x=\pm 1$.
 
 Análogamente, puede verificarse que las mismas conclusiones son válidas para $y_2(x)$. En resumen, 
 
-\begin{tcolorbox}
-si $Q\neq n(n+1)$ las soluciones de la ec. de Legendre son divergentes en los extremos del intervalo considerado, e.d. en $x=\pm 1$.
-\end{tcolorbox}
+\begin{resultado}
+Si $Q\neq n(n+1)$ las soluciones de la ec. de Legendre son divergentes en los extremos del intervalo considerado, e.d. en $x=\pm 1$.
+\end{resultado}
 
 \subsubsection{Caso $Q=n(n+1)$}
 Analicemos ahora con más detalle el caso en que $Q=n(n+1)$, puesto que aquí obtendremos series truncadas (es decir, polinomios) que naturalmente son funciones finitas en todo el intervalo considerado, incluyendo los extremos. De (\ref{recLeg}) vemos que $a_{n+2}=0$, y por consiguiente todos los coeficientes de orden superior de la forma $a_{n+2p}$ serán nulos, con $p=1,2,\cdots$. Por lo tanto, si $n$ es par entonces será la serie $y_1(x)$ la que se truncará, mientras que $y_2(x)$ continuará siendo una serie infinita. Por otro lado, si $n$ es impar $y_1(x)$ tendrá infinitos términos, mientras que $y_2(x)$ se reduce a un polinomio. El orden del correspondiente polinomio truncado es $n$ en ambos casos ($a_n$ es el último término no nulo). Esperamos por lo tanto que estos polinomios sean proporcionales a los polinomios de Legendre de orden $n$. A partir de (\ref{y1}) y (\ref{y2}), y usando $l(l+1)-n(n+1)=(l-n)(l+n+1)$ encontramos que
@@ -572,9 +571,9 @@ Q_n(x):=
 
 \subsubsection{Relaciones de Recurrencia}
 A partir de las definiciones \eqref{Q_n} es posible verificar la siguiente importante propiedad: 
-\begin{tcolorbox}
+\begin{resultado}
 \textit{Las funciones de Legendre de segunda especie satisfacen las mismas relaciones de recurrencia que los polinomios de Legendre}.
-\end{tcolorbox}
+\end{resultado}
 
 Como consecuencia, \textit{todas} las relaciones de recurrencia que derivamos para los polinomios de Legendre son válidas para las correspondientes funciones de segunda especie. Podemos verificar nuevamente a partir de estas identidades que cada $Q_n(x)$ satisface la EDO de Legendre.
 
@@ -903,18 +902,16 @@ Q_n(0)=
 \section{Funciones asociadas de Legendre}
 
 Podemos construir soluciones para la ecuación \eqref{est22} a partir del siguiente teorema:
-\begin{tcolorbox}
+\begin{teorema}
 Si $P_Q^m(x)$ es una solución de \eqref{est22} para un valor de $Q$ y $m$ dados, entonces 
 \begin{equation}\label{defux}
 u(x):=(1-x^2)^{(m+1)/2}\frac{d\ }{dx}\left[(1-x^2)^{-m/2}P_Q^m(x)\right]
 \end{equation}
 es también solución de \eqref{est22}, pero con $m+1$ en lugar de $m$.
-\end{tcolorbox}
+\end{teorema}
 Este resultado permite entonces generar nuevas soluciones, con distintos valores de $m$, a partir de una solución conocida, y en particular a partir de $P_n^0$ que definimos como los polinomios de Legendre, $P_n^0(x):=P_n(x)$. 
 
-\begin{scriptsize}
-\paragraph{Demostración:}
-
+\begin{demostracion}
 Por hipótesis, la función $y(x) = P_Q^m(x)$ satisface la ecuación diferencial asociada de Legendre de orden $m$:
 \begin{equation}
     \frac{d}{dx}\left((1-x^2)y'\right) + \left[Q-\frac{m^2}{1-x^2}\right]y = 0 .\label{eq:legendre_m}
@@ -971,16 +968,16 @@ Reemplazando \eqref{mp1sqrt} en \eqref{ddx1mx2up} obtenemos, luego de simplifica
 \begin{equation}
     \frac{d}{dx}\left((1-x^2)u'\right) = - \left[Q-\frac{(m+1)^2}{1-x^2}\right]u,
 \end{equation}
-que es equivalente a \eqref{eq:objetivo}. $\blacksquare$
-\end{scriptsize}
+que es equivalente a \eqref{eq:objetivo}.
+\end{demostracion}
 
 \subsection{Definición de las funciones asociadas de Legendre}
-\begin{tcolorbox}
+\begin{definicion}[funciones asociadas de Legendre]
 A partir de la propiedad \eqref{defux}, podemos definir las funciones asociadas de Legendre $P_n^m$ de modo que
 \begin{equation}\label{Pnm+1}
 P_n^{m+1}(x)=(1-x^2)^{(m+1)/2}\frac{d\ }{dx}\left[(1-x^2)^{-m/2}P_n^m(x)\right].
 \end{equation}
-\end{tcolorbox}
+\end{definicion}
 Iterando la relación \eqref{Pnm+1} obtenemos, para $m=0,1,2,\cdots$, 
 \begin{eqnarray}\label{Pnm}
 P_n^m(x) =(1-x^2)^{m/2}\frac{d^m}{dx^m} P_n(x).
@@ -1046,7 +1043,7 @@ P_{n}^{m}(x)=\frac{1}{2^{n}n!}(1-x^2)^{m/2}\frac{d^{m+n}}{dx^{m+n}}(x^2-1)^{n}.
 \begin{equation}
 \frac{(2m)! \, (1-x^2)^{m/2}}{2^{m}\, m! \, (1-2tx+t^2)^{m+1/2}} = \sum_{n=0}^{\infty} P_{n+m}^{m}(x) \, t^n
 \end{equation}
-\paragraph{Demostración:}
+\begin{demostracion}
 Sabemos que
 \begin{equation}
 g(x,t) = (1-2xt+t^2)^{-1/2} = \sum_{n=0}^\infty P_n(x)\,t^n.
@@ -1079,6 +1076,7 @@ donde la suma comienza en $n=m$ ya que $P_n^m=0$ si $m>n$. Dividiendo por $t^m$,
 \begin{equation}
 \frac{(2m)!}{2^m\, m!}(1-x^2)^{m/2}(1-2xt+t^2)^{-(m+1/2)} = \sum_{n=m}^\infty P_n^m(x)\,t^{n-m} = \sum_{n=0}^\infty P_{n+m}^m(x)\,t^n.
 \end{equation}
+\end{demostracion}
 
 Es útil definir los \textit{polinomios}
 \begin{equation}
@@ -1116,7 +1114,7 @@ P_n^m(\pm 1)=\left\{\begin{array}{cl}
 \begin{equation}
 \int_{-1}^{1}P_{n}^m(x)P_{n'}^m(x)\,dx=\frac{2}{2n+1}\frac{(n+m)!}{(n-m)!}\,\delta_{n,n'}.
 \end{equation}
-\paragraph{Demostración:}
+\begin{demostracion}
 Podemos demostrar que
 \begin{equation}
 \int_{-1}^1 P_n^m(x)P_p^m(x)\,dx = 0, \qquad \text{si } n\neq p,
@@ -1161,6 +1159,7 @@ Si $p=n$, podemos determinar $\int_{-1}^1P_n^mP_n^m\,dx$ de manera similar a com
 \begin{equation}
 \int_{-1}^1P_n^mP_p^m\,dx = \frac{2}{2n+1}\frac{(n+m)!}{(n-m)!}\,\delta_{np}.
 \end{equation}
+\end{demostracion}
 
 También es posible probar (aunque es más difícil) que
 \begin{equation}
@@ -1181,14 +1180,14 @@ de Laplace. Usando (\ref{produkt1}), (\ref{Phim}) y el hecho que las funciones a
  \begin{equation}
 \Psi(r,\theta,\varphi)\propto R(r)P_l^m(\cos\theta)e^{im\varphi}.\label{est30}
  \end{equation}
-\begin{tcolorbox}
+\begin{definicion}[funciones armónicas esféricas]
 Es por esto muy útil y común definir las \textit{funciones armónicas
 esféricas} $Y_l^m (\theta,\varphi)$ que, incorporando una normalización conveniente, son definidas por:
  \begin{eqnarray}
   Y_l^m (\theta,\varphi) := (-1)^m\sqrt\frac{2l+1}{4\pi}\cdot\sqrt\frac
    {(l-m)!}{(l+m)!}\cdot P_l^m(\cos\theta)\cdot e^{im\varphi}.\label{kugel1}
  \end{eqnarray}
-\end{tcolorbox}
+\end{definicion}
   En la tabla \ref{tabelle1} se presentan los casos más usados.
 \begin{table}[htbp]
 \begin{tabular}{cc|c||cc|c}
@@ -1277,6 +1276,7 @@ escribir el operador de Laplace como:
 \end{figure}
 
 \subsubsection{Teorema de adición de armónicos esféricos}
+\begin{teorema}[adición]
 \begin{equation}
 P_n(\cos\gamma) = \frac{4\pi}{2n+1} \sum_{m=-n}^n Y_n^m(\theta_1,\varphi_1)(Y_n^{m})^\ast(\theta_2,\varphi_2),\label{teoadicion}
 \end{equation}
@@ -1288,6 +1288,7 @@ donde $\gamma$ es el ángulo entre las direcciones definidas por los pares $(\th
 \begin{equation}
 \cos\gamma = \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\cos(\varphi_1-\varphi_2).\label{cosgamma}
 \end{equation}
+\end{teorema}
 
 \begin{figure}[H]
 \centering
@@ -1311,7 +1312,7 @@ de modo que
 
 El teorema de adición puede probarse de manera conveniente usando resultados de la teoría de grupos (ver Hassani \cite{Hassani}, p. 865). A continuación presentamos una demostración alternativa, más directa.
 
-\paragraph{Demostración:}
+\begin{demostracion}
 Para probar \eqref{teoadicion} podemos usar el hecho que el operador de Laplace $\nabla^2$ es \textit{invariante bajo rotaciones}, es decir, si $\vec{x}$ y $\vec{x}'$ son coordenadas con respecto a dos sistemas de coordenadas $K$ y $K'$ relacionados por una rotación (general), entonces
 \begin{equation}
 \nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} = \nabla'^2 = \frac{\partial^2}{\partial x'^2} + \frac{\partial^2}{\partial y'^2} + \frac{\partial^2}{\partial z'^2}.
@@ -1411,6 +1412,7 @@ Finalmente, reemplazando en \eqref{teoad4} encontramos
 P_n(\cos\gamma) = \frac{4\pi}{2n+1}\sum_{m=-n}^{n}(Y_n^m)^*(\theta_2,\varphi_2)\,Y_n^m(\theta,\varphi),
 \end{equation}
 que es el resultado \eqref{teoadicion}.
+\end{demostracion}
 
 Un caso particular interesante de esta identidad se encuentra cuando ambas direcciones son iguales, de modo que  $\theta_1=\theta_2=\theta$ y $\varphi_1=\varphi_2=\varphi$, de modo que $\gamma=0$ y entonces
 \begin{equation}

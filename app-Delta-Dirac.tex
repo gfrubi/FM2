@@ -84,6 +84,7 @@ Por ejemplo,
 \begin{equation}
 \boxed{\delta(a x) = \frac{1}{\mid a \mid} \delta(x).}\label{deltaax}
 \end{equation}
+\begin{demostracion}
 Esto puede probarse de la forma siguiente: Si $a > 0$ el cambio de variable de
 integración $y = a x$ conduce a
 \begin{equation}
@@ -98,6 +99,7 @@ Si $a < 0$, entonces el mismo cambio de variable conduce a
 - \int_{- \infty}^{\infty} \frac{1}{a} \delta(x) f(x)\,dx.
 \end{equation}
 Estos dos resultados son equivalentes a la identidad (\ref{deltaax}).
+\end{demostracion}
 
 Como caso particular, si $a=-1$ (\ref{deltaax}), encontramos
 \begin{equation}
@@ -170,6 +172,7 @@ de modo que
   \boxed{\nabla^2\frac 1{|\vec x-\vec x'|} = -4\pi\,\delta^3(\vec x-\vec x').}
 \label{dreid1}
 \end{equation}
+\begin{demostracion}
 Para probar esta identidad, debe mostrarse que: a) $\nabla^2\frac 1{|\vec x-\vec
 x'|}=0$, $\forall\ \vec x\not= \vec x'$, lo que puede ser directamente
 comprobado calculando las derivadas respectivas, y b)  $\int_V
@@ -210,3 +213,4 @@ este modo, obtenemos
 drd\Omega \right]\\
 &=& -4\pi f(\vec x')+0.
 \end{eqnarray}
+\end{demostracion}
