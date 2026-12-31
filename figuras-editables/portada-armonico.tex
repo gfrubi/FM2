@@ -1,0 +1,57 @@
+% Fondo de la portada de los apuntes: armónico esférico Re(Y_6^4) sobre la esfera,
+%   Y_6^4 ~ sen^4(theta) (11 cos^2(theta) - 1) cos(4 phi).
+% Dorado: valores positivos; turquesa: valores negativos.
+% El título y los demás textos de la portada están en ../FM2.tex.
+% Compilar con pdflatex (tarda cerca de medio minuto) y copiar el resultado
+% a ../figs/portada-armonico.pdf
+\documentclass[border=0pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+
+\definecolor{noche}{HTML}{0E2238}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{claro}{HTML}{5CC8BE}
+\definecolor{oro}{HTML}{F2A541}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% Página tamaño carta
+\useasboundingbox (0,0) rectangle (21.59,27.94);
+\clip (0,0) rectangle (21.59,27.94);
+\shade[top color=noche,bottom color=black!45!noche] (0,0) rectangle (21.59,27.94);
+
+\def\R{7.6}    % radio de la esfera
+\def\inc{28}   % inclinación del eje hacia el observador (grados)
+\def\fase{30}  % fase en phi (grados)
+
+\begin{scope}[shift={(14.1,10.4)}]
+\foreach \t in {0,4,...,176}{    % theta
+ \foreach \p in {0,4,...,356}{   % phi
+  \pgfmathsetmacro{\tm}{\t+2}
+  \pgfmathsetmacro{\pm}{\p+2}
+  % Coseno del ángulo entre la normal y el observador: sólo se dibuja la cara visible
+  \pgfmathsetmacro{\vis}{sin(\tm)*cos(\pm)*cos(\inc)+cos(\tm)*sin(\inc)}
+  \ifdim\vis pt>-0.03pt
+   % Valor del armónico (normalizado) en el centro de la celda
+   \pgfmathsetmacro{\h}{0.79*sin(\tm)^4*(11*cos(\tm)^2-1)*cos(4*\pm+\fase)}
+   \pgfmathtruncatemacro{\c}{min(100,100*abs(\h))}
+   \pgfmathtruncatemacro{\l}{max(0,min(100,38+62*\vis))}  % sombreado
+   \ifdim\h pt>0pt
+     \colorlet{cel}{oro!\c!fmazul}
+   \else
+     \colorlet{cel}{claro!\c!fmazul}
+   \fi
+   \path[fill=cel!\l!noche,draw=cel!\l!noche,line width=0.3pt,line join=round]
+        ({\R*sin(\t)*sin(\p)},{\R*(cos(\t)*cos(\inc)-sin(\t)*cos(\p)*sin(\inc))})
+     -- ({\R*sin(\t+4)*sin(\p)},{\R*(cos(\t+4)*cos(\inc)-sin(\t+4)*cos(\p)*sin(\inc))})
+     -- ({\R*sin(\t+4)*sin(\p+4)},{\R*(cos(\t+4)*cos(\inc)-sin(\t+4)*cos(\p+4)*sin(\inc))})
+     -- ({\R*sin(\t)*sin(\p+4)},{\R*(cos(\t)*cos(\inc)-sin(\t)*cos(\p+4)*sin(\inc))})
+     -- cycle;
+  \fi
+ }}
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

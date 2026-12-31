@@ -11,6 +11,7 @@
 %   \begin{teorema*}{1 \cite{...}} ... \end{teorema*}  teorema con número propio
 %   \begin{demostracion} ... \end{demostracion}        agrega el cuadrado final
 \usepackage{xcolor}
+\usepackage{tikz}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
 
@@ -18,6 +19,7 @@
 \definecolor{fmteal}{HTML}{0F766E}   % teoremas
 \definecolor{fmambar}{HTML}{B45309}  % resultados
 \definecolor{fmgris}{HTML}{5B6470}   % textos secundarios
+\definecolor{fmoro}{HTML}{F2A541}    % detalle de la portada
 
 % Los recuadros no se parten entre páginas; las demostraciones sí.
 \tcbset{
@@ -83,28 +85,26 @@
 
 \begin{document}
 
-\thispagestyle{empty}
-\begin{center}
-
-\ 
-
-\vspace{6.5cm}
-
-\rule{15cm}{0.1cm}
-
-\vspace{1.5cm}
-
-{\huge \textsc{\textbf{FÍSICA MATEMÁTICA II}}}
-
-\vspace{1.5cm}
-
-\rule{15cm}{0.1cm}
-
-\vspace{1.5cm}
-
-Versión del \today
-
-\end{center}
+% --- Portada ---
+% Fondo: figs/portada-armonico.pdf (fuente en figuras-editables/portada-armonico.tex)
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm,
+    texto/.style={anchor=base west,inner sep=0pt,text=white!75!fmazul}]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics{figs/portada-armonico.pdf}};
+  \begin{scope}[shift={(current page.south west)}]
+    \node[texto,font=\fontsize{15}{18}\selectfont] at (2.3,24.9) {Apuntes de};
+    \node[texto,text=white,font=\bfseries\fontsize{50}{54}\selectfont] at (2.3,22.7) {Física};
+    \node[texto,text=white,font=\bfseries\fontsize{50}{54}\selectfont] at (2.3,20.8) {Matemática II};
+    \fill[fmoro] (2.3,19.85) rectangle ++(2.6,0.09);
+    \node[texto,font=\fontsize{12}{15}\selectfont] at (2.3,18.95)
+      {Fourier \enspace$\cdot$\enspace EDP \enspace$\cdot$\enspace Legendre \enspace$\cdot$\enspace
+       Bessel \enspace$\cdot$\enspace Green \enspace$\cdot$\enspace Tensores};
+    \node[texto,text=white,font=\bfseries\fontsize{13}{16}\selectfont] at (2.3,2.35) {Guillermo Rubilar};
+    \node[texto,font=\fontsize{11}{14}\selectfont] at (2.3,1.75) {Departamento de Física, UdeC};
+    \node[texto,anchor=base east,font=\fontsize{11}{14}\selectfont] at (19.29,1.75) {Versión del \today};
+  \end{scope}
+\end{tikzpicture}
+\end{titlepage}
 
 
 \newpage
