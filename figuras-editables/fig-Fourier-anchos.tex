@@ -1,0 +1,30 @@
+% Ancho de la gaussiana exp(-alpha t^2) y de su transformada, para alpha = 4, 1, 1/4.
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-Fourier-anchos.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+% |f|^2 = exp(-2 a t^2) y |F f|^2 ~ exp(-w^2/2a), normalizadas a máximo 1; Dt = 1/(2 sqrt a), Dw = sqrt a
+\foreach \a/\l/\y in {4/4/0,1/1/-3,0.25/\frac{1}{4}/-6}{
+ \pgfmathsetmacro{\dt}{1/(2*sqrt(\a))}\pgfmathsetmacro{\dw}{sqrt(\a)}
+ \foreach \xs/\d/\c/\v/\n/\q in {0/\dt/fmazul/t/{$|f(t)|^2$}/{\Delta t},7.6/\dw/fmambar/\omega/{$|\tilde f(\omega)|^2$}/{\Delta\omega}}{
+ \begin{scope}[xshift=\xs cm,yshift=\y cm]
+  \fill[\c!18] (-\d,0) -- plot[domain=-\d:\d,samples=40] (\x,{1.6*exp(-\x*\x/(2*\d*\d))}) -- (\d,0) -- cycle;
+  \draw[eje] (-3.2,0) -- (3.4,0) node[below] {$\v$}; \draw[eje] (0,-0.1) -- (0,2.0);
+  \draw[\c,line width=1.1pt] plot[domain=-3:3,samples=121] (\x,{1.6*exp(-min(\x*\x/(2*\d*\d),14))});
+  \draw[\c] (0,-0.22) -- (\d,-0.22) (0,-0.14) -- (0,-0.3) (\d,-0.14) -- (\d,-0.3); \node[\c,below,inner sep=3pt] at ({\d/2},-0.28) {$\q$};
+  \ifdim\y pt=0pt \node[\c,right] at (1.7,2.0) {\n};\fi
+ \end{scope}}
+ \node[left] at (-3.3,0.6+\y) {$\alpha=\l$};}
+\end{tikzpicture}
+\end{document}

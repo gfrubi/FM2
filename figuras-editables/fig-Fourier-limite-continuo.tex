@@ -1,0 +1,52 @@
+% De la serie a la transformada de Fourier: pulso cuadrado repetido con periodo T y coeficientes T f_n,
+% que tienden a la transformada cuando T -> infinito.
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-Fourier-limite-continuo.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+% Pulso |t|<a (a=1) repetido con periodo T; T f_n = 2 sen(w_n a)/w_n
+\def\st{0.36}\def\sw{0.42}\def\h{0.75}
+\foreach \T/\y/\l in {4/0/{$T=4a$},8/-2.9/{$T=8a$},0/-5.8/{$T\to\infty$}}{
+\begin{scope}[yshift=\y cm]
+  \draw[eje] (-3.5,0) -- (3.7,0) node[below] {$t$}; \draw[eje] (0,-0.2) -- (0,1.6);
+  \node[left] at (-3.6,0.4) {\l};
+  \begin{scope}\clip (-3.4,-0.1) rectangle (3.4,1.4);
+  \ifnum\T=0
+    \draw[fmazul,line width=1.1pt] (-3.4,0) -- (-\st,0) -- (-\st,1) -- (\st,1) -- (\st,0) -- (3.4,0);
+  \else
+    \foreach \m in {-3,...,3}{\pgfmathsetmacro{\c}{\m*\T*\st}\pgfmathsetmacro{\w}{\T*\st/2}
+     \draw[fmazul,line width=1.1pt] (\c-\w,0) -- (\c-\st,0) -- (\c-\st,1) -- (\c+\st,1) -- (\c+\st,0) -- (\c+\w,0);}
+  \fi\end{scope}
+  \ifnum\T>0 \draw[<->,fmteal] (0,1.25) -- ({\T*\st},1.25) node[midway,above,inner sep=1pt] {$T$};\fi
+\end{scope}
+\begin{scope}[xshift=8.6cm,yshift=\y cm]
+  \ifnum\T=0 \fill[fmambar!18] (-3.36,0) -- plot[domain=-8:8,samples=160] ({\x*\sw},{\h*2*sin(\x r)/\x}) -- (3.36,0) -- cycle;\fi
+  \draw[eje] (-3.6,0) -- (3.8,0) node[below] {$\omega$}; \draw[eje] (0,-0.4) -- (0,1.9);
+  \ifnum\T=0
+    \draw[fmambar,line width=1.1pt] plot[domain=-8:8,samples=160] ({\x*\sw},{\h*2*sin(\x r)/\x});
+    \node[right,fmambar] at (0.75,1.3) {$\tilde f(\omega)$};
+  \else
+    \draw[guia] plot[domain=-8:8,samples=160] ({\x*\sw},{\h*2*sin(\x r)/\x});
+    \pgfmathtruncatemacro{\N}{8*\T/6.2832}
+    \foreach \n in {-\N,...,\N}{\pgfmathsetmacro{\w}{6.28319*\n/\T}
+      \pgfmathsetmacro{\v}{\n==0 ? 2*\h : \h*2*sin(\w r)/(\n==0 ? 1 : \w)}
+      \draw[fmambar,line width=1.1pt] ({\w*\sw},0) -- ({\w*\sw},\v); \fill[fmambar] ({\w*\sw},\v) circle (1.5pt);}
+    \node[right,fmambar] at (0.75,1.3) {$T f_n$};
+    \draw[fmteal] ({6.28319/\T*\sw*3},-0.42) -- ({6.28319/\T*\sw*4},-0.42);
+    \foreach \q in {3,4} \draw[fmteal] ({6.28319/\T*\sw*\q},-0.35) -- ({6.28319/\T*\sw*\q},-0.49);
+    \node[fmteal,below,inner sep=3pt] at ({6.28319/\T*\sw*3.5},-0.45) {$\Delta\omega$};
+  \fi
+\end{scope}}
+\end{tikzpicture}
+\end{document}
