@@ -365,7 +365,7 @@ se halla entonces que
 \tilde{f}(\omega) &= \int_{-\infty}^{\infty}e^{-\alpha \left( t+\frac{i\omega}{2\alpha} \right)^2-\left(\frac{\omega^2}{4\alpha}\right)}dt\notag\\
 &= e^{-\frac{\omega^2}{4\alpha}}\int_{-\infty}^{\infty}e^{-\alpha \left( t+\frac{i\omega}{2\alpha} \right)^2}dt,
 \end{align}
-pero haciendo el cambio de variables $x:=\sqrt{\alpha}(t+i\omega/4\alpha)$, entonces $dx=\sqrt{\alpha}\,dt$, luego
+pero haciendo el cambio de variables $x:=\sqrt{\alpha}(t+i\omega/2\alpha)$, entonces $dx=\sqrt{\alpha}\,dt$, luego
 \begin{align}
 \tilde{f}(\omega)=e^{-\frac{\omega^2}{4\alpha}}\int_{-\infty}^{\infty}e^{-x^2} \frac{dx}{\sqrt{\alpha}}.
 \end{align}
@@ -416,9 +416,9 @@ encontramos finalmente que
 \begin{align}
 {\cal F}[f'(t)]
  &=\int_{-\infty}^\infty f'(t) e^{-i\omega t}\,dt \\
- &=\left[ f(t) e^{-i\omega x}\right]_{-\infty}^\infty
+ &=\left[ f(t) e^{-i\omega t}\right]_{-\infty}^\infty
  -\int_{-\infty}^\infty (-i\omega) f(t) e^{-i\omega t}\,dt \\
- &=\left[ f(t) e^{-i\omega x}\right]_{-\infty}^\infty+ i\omega\int_{-\infty}^\infty f(t) e^{-i\omega t}\,dt \\
+ &=\left[ f(t) e^{-i\omega t}\right]_{-\infty}^\infty+ i\omega\int_{-\infty}^\infty f(t) e^{-i\omega t}\,dt \\
  &= i\omega{\cal F}[f(t)]+\left. f(t) e^{-i\omega t}\right|_{-\infty}^\infty.\label{eq:trans-fourier-derivada-gen}
 \end{align}
 Entonces, \textit{si la función $f(t)$ se anula en el infinito}, es decir si $\lim_{t\to\pm\infty}f(t)=0$, tendremos que
@@ -437,9 +437,9 @@ Aplicación sucesiva de esta relación, bajo las mismas condiciones, conduce a
 
 
 \subsubsection{Ejemplo: Función escalón.}
-Sea la función escalón $H(t)$ tal que
+Sea la función escalón $H(t-c)$ tal que
 \begin{equation}
-H_c(t) := 
+H(t-c) := 
 \begin{cases}
 0, &\text{si }t < c,\\
 1, &\text{si }t > c
@@ -454,15 +454,15 @@ H_c(t) :=
 \end{figure}
 con la interesante propiedad que
 \begin{equation}
-\frac{dH}{dt}(t) = \delta(t-c).
+\frac{d}{dt}H(t-c) = \delta(t-c).
 \end{equation}
 Es de relevancia mencionar que ingenuamente podríamos pasar por alto el hecho que la función escalón no satisface la hipótesis que $\lim_{t\to\pm\infty}H(t-c)=0$ y recordando \eqref{Fd} podríamos pretender calcular la transformada de Fourier simplemente usando la expresión \eqref{eq:trans-fourier-derivada-esp}, lo que nos conduciría erróneamente a que
 \begin{equation}
-\boxed{ {\cal F}[H(t-c)] =\frac{1}{i\omega} e^{-i c\omega}.}
+{\cal F}[H(t-c)] =\frac{1}{i\omega} e^{-i c\omega}.
 \end{equation}
 Sin embargo, al emplear directamente la definición de la transformada de Fourier vemos que
 \begin{align}
-{\cal F}[H](\omega)=&\int_{-\infty}^{\infty}H(t)e^{-i\omega t}dt\notag \\
+{\cal F}[H(t-c)](\omega)=&\int_{-\infty}^{\infty}H(t-c)e^{-i\omega t}dt\notag \\
 =&\int_{c}^{\infty}1\cdot e^{-i\omega t}dt\notag \\
 =&\left.\frac{e^{-i\omega t}}{-i\omega}\right|_{c}^{\infty}, \label{TFH}
 \end{align}
@@ -573,11 +573,11 @@ y, análogamente, el valor medio de $\omega$ respecto a la transformada $\tilde{
 \end{equation}
 De forma similar, la \textbf{varianza} de $t$ respecto a $f(t)$ es definida por
 \begin{equation}
-(\Delta t)^2:=\frac{\int f^{*}(t)(t-\langle t \rangle)^2 f(t)\,dt}{\int |f(t)|^2\, dt}=\frac{\int (t- \langle t \rangle)^2 |f(t)|^2 t}{\int |f(t)|^2 dt}.
+(\Delta t)^2:=\frac{\int f^{*}(t)(t-\langle t \rangle)^2 f(t)\,dt}{\int |f(t)|^2\, dt}=\frac{\int (t- \langle t \rangle)^2 |f(t)|^2 dt}{\int |f(t)|^2 dt}.
 \end{equation}
 Finalmente, la varianza de $\omega$ respecto a $\tilde{f}(\omega)$ es dada por:
 \begin{equation}
-(\Delta \omega)^2:=\frac{\int \tilde{f}^{*}(\omega)(\omega-\langle \omega \rangle)^2 \tilde{f}( \omega) d\omega}{\int |\tilde{f}(\omega)|^2 d\omega}=\frac{\int (\omega- \langle \omega \rangle)^2 |\tilde{f}(\omega)|^2 \omega}{\int |\tilde{f}(\omega)|^2 d\omega}.
+(\Delta \omega)^2:=\frac{\int \tilde{f}^{*}(\omega)(\omega-\langle \omega \rangle)^2 \tilde{f}( \omega) d\omega}{\int |\tilde{f}(\omega)|^2 d\omega}=\frac{\int (\omega- \langle \omega \rangle)^2 |\tilde{f}(\omega)|^2 d\omega}{\int |\tilde{f}(\omega)|^2 d\omega}.
 \end{equation}
 
 
@@ -588,11 +588,11 @@ Sea $f(t)$ una función tal que $\lim_{t \rightarrow \pm \infty} f(t)=0$ y $f'=d
 \end{align}
 Pero empleando el teorema de Parseval se encuentra que
 \begin{align}
-(\Delta \omega)^2 \int |\tilde{f}|^2 d\omega &= 2\pi\int |if'+\langle \omega \rangle f]|^2 dt.
+(\Delta \omega)^2 \int |\tilde{f}|^2 d\omega &= 2\pi\int |if'+\langle \omega \rangle f|^2 dt.
 \end{align}
-Recordando la desigualdad (triangular) de Schwarz, que establece que $\forall f_{1},f_{2}$ se cumple que
+Recordando la desigualdad de Schwarz, que establece que $\forall f_{1},f_{2}$ se cumple que
 \begin{align}
-\left( \int |f_{1}|^2 dt \right)\left( \int |f_{2}|^2 dt\right) \geq \left|\int f_{1}^{*}f_{2}dt\right|,
+\left( \int |f_{1}|^2 dt \right)\left( \int |f_{2}|^2 dt\right) \geq \left|\int f_{1}^{*}f_{2}dt\right|^2,
 \end{align}
 y considerando $f_{1}(t):=(t-\langle t \rangle)f(t)$ y $f_{2}(t):=if'(t)+\langle \omega \rangle f(t)$, se tiene que
 \begin{align}
@@ -611,7 +611,7 @@ Notando que
 &= \frac{1}{2}\int \left( \frac{d}{dt}[f^{*}(t-\langle t \rangle)f]-f^{*}f\right)dt\notag \\
 &= \left. \frac{1}{2} (t-\langle t \rangle)|f|^2 \right|_{-\infty}^{\infty}-\frac{1}{2}\int |f|^2 dt.
 \end{align}
-Para que $\int |f|^2 dt$ y $\langle t \rangle$ sean finitos, suponemos que $|f|^2\rightarrow 0$ y $t|f^2| \rightarrow 0$ cuando $t \rightarrow \pm \infty$. En tal caso
+Para que $\int |f|^2 dt$ y $\langle t \rangle$ sean finitos, suponemos que $|f|^2\rightarrow 0$ y $t|f|^2 \rightarrow 0$ cuando $t \rightarrow \pm \infty$. En tal caso
 \begin{align}
 {\rm Im}(I)=-\frac{1}{2}\int |f|^2 dt.
 \end{align}
@@ -655,17 +655,17 @@ La figura \ref{im:anchos} muestra que mientras más angosta es la función, más
 En $D$ dimensiones:
 \begin{equation}
 {\cal F}[f(\vec{x})]=\tilde{f}(\vec{k})
-:= \int f(\vec{x})e^{i(\vec{k}\cdot\vec{x})}d^Dx,
+:= \int f(\vec{x})e^{-i(\vec{k}\cdot\vec{x})}d^Dx,
 \end{equation}
 \begin{equation}
 f(\vec{x}) = {\cal F}^{-1}(\tilde{f})
-:= \frac{1}{(2\pi)^{D}}\int \tilde{f}(\vec{k})e^{-i(\vec{k}\cdot\vec{x})}d^Dk.
+:= \frac{1}{(2\pi)^{D}}\int \tilde{f}(\vec{k})e^{i(\vec{k}\cdot\vec{x})}d^Dk.
 \end{equation}
 
-*** cambio convención! listo hasta aquí ***
 
 
-\section{Transformada de Fourier seno y coseno}
+% Sección pendiente (sin contenido aún):
+%\section{Transformada de Fourier seno y coseno}
 
 
 
