@@ -16,12 +16,12 @@ Recordemos que las funciones $\cos(n\theta)$, con $n=0,1,2,\cdots$, y $\sin(n\th
 %Si la serie de Fourier \textit{converge uniformemente} a $f$ entonces, 
 Usando las \textbf{relaciones de ortogonalidad}, 
 \begin{equation}
-\int_{-\pi}^\pi\cos(m\theta)\cos(n\theta)\,d\theta=\int_{-\pi}^\pi\sin(m\theta)\sin(n\theta)\,d\theta=\pi\delta_{mn},\label{eq:ortogo-sin-cos}
+\int_{-\pi}^\pi\cos(m\theta)\cos(n\theta)\,d\theta=\int_{-\pi}^\pi\sin(m\theta)\sin(n\theta)\,d\theta=\pi\delta_{mn}, \qquad m,n = 1,2,\cdots,\label{eq:ortogo-sin-cos}
 \end{equation}
 \begin{equation}
 \int_{-\pi}^\pi\cos(m\theta)\sin(n\theta)\,d\theta=0, \qquad m,n = 1,2,\cdots,
 \end{equation}
-obtenemos los \textbf{coeficientes de Fourier} $a_n$ y $b_n$\footnote{Es conveniente definir $b_0:=0$, tal como se incluye en (\ref{cf2}).}:
+y que $\int_{-\pi}^\pi\cos(n\theta)\,d\theta=2\pi\delta_{n0}$, obtenemos los \textbf{coeficientes de Fourier} $a_n$ y $b_n$\footnote{Es conveniente definir $b_0:=0$, tal como se incluye en (\ref{cf2}).}:
 \begin{equation}\label{cf1}
 a_n =\frac{1}{\pi}\int_{-\pi}^\pi f(\theta)\cos(n\theta)\,d\theta, \qquad n= 0, 1, 2,\cdots .
 \end{equation}
@@ -97,6 +97,8 @@ podemos escribir
 \begin{align}
 f(\theta)=\sum_{n\text{ impar}}\frac{4}{n\pi}\sin(n\theta)=\sum_{k=0}^{\infty}\frac{4}{\pi}\frac{\sin[(2k+1)\theta]}{(2k+1)}=\sum_{k=1}^{\infty}\frac{4}{\pi}\frac{\sin[(2k-1)\theta]}{(2k-1)}.
 \end{align}
+Esta igualdad es válida salvo en los puntos de discontinuidad $\theta=0,\pm\pi$, donde la serie se anula, es decir, toma el valor promedio de los límites laterales de $f$ (ver Teorema 1 más adelante).
+
 Definiendo el $k$-ésimo término de la serie como 
 \begin{align}
 u_{k}(\theta):=\frac{4}{\pi}\frac{\sin[(2k+1)\theta]}{(2k+1)},
@@ -178,7 +180,7 @@ Si $f(\theta)$ es una función ``muy suave por tramos'' (es decir, si la funció
 \begin{equation}
 \frac{1}{2}\left[f(-\pi+0)+f(\pi-0)\right], \qquad \theta=\pm\pi .
 \end{equation}
-La convergencia es \textit{uniforme} en cada subintervalo cerrado donde $f(\theta)$ es \textit{continua}.
+La convergencia es \textit{uniforme} en cada intervalo cerrado que no contenga \textit{discontinuidades} de la extensión periódica de $f(\theta)$.
 \end{teorema*}
 
 \begin{teorema*}{2 \cite{Butkov}}
@@ -189,7 +191,7 @@ Si una función definida en un intervalo cerrado $[a,b]$ satisface las condicion
 Si la función $f(\theta)$ es \textit{cuadrado-integrable} en $(-\pi,\pi)$ ($f\in {\cal L}^2(-\pi,\pi)$, es decir, si $\int_{-\pi}^\pi|f(\theta)|^2d\theta$ es finito), entonces su serie de Fourier \textit{converge en media} a $f(\theta)$.
 \end{teorema*}
 
-\textbf{Observación:} Estos teoremas no cubren todos los casos de convergencia. Un ejemplo es $f(\theta)=\ln(\cos(\theta/2))$ (ver \cite{Butkov}, pág.~168).
+\textbf{Observación:} Los teoremas 1 y 2 no cubren todos los casos de convergencia. Un ejemplo es $f(\theta)=\ln(\cos(\theta/2))$ (ver \cite{Butkov}, pág.~168), que no es acotada en $(-\pi,\pi)$. Como esta función es cuadrado-integrable, el Teorema 3 sí asegura que su serie de Fourier converge en media.
 
 \subsection{Fenómeno de Gibbs}
 
@@ -259,7 +261,7 @@ La figura \ref{im:delta} muestra algunas de estas funciones.
 \begin{figure}[H]
 \centering
 \includegraphics[scale=0.4]{figs/fig-Fourier-serie-Dirac}
-\caption{Serie de Fourier de la delta de Dirac con periodo $T=2\pi$, truncada hasta $n=4$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-Dirac.py}{aquí}.}
+\caption{Serie de Fourier de la delta de Dirac con periodo $T=2\pi$, truncada hasta $n=3$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-serie-Dirac.py}{aquí}.}
 \label{im:delta}
 \end{figure}
 
