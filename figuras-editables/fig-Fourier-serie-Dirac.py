@@ -1,6 +1,6 @@
-# -*- coding: utf-8 -*-
 import matplotlib.pyplot as plt
 import numpy as np
+plt.style.use('bmh')
 
 def sn_delta(n,x,T):
     """
@@ -24,5 +24,5 @@ plt.yticks([-1./T,0,1./T,3./T,5/T,7/T],['$-1/T$','$0$','$1/T$','$3/T$','$5/T$','
 plt.xlabel(r'$t$',fontsize=15)
 plt.ylabel(r'$S_n(t)$',fontsize=15)
 plt.legend(loc='best',fontsize=13)
-plt.grid()
+plt.grid(True)
 fig.savefig("../figs/fig-Fourier-serie-Dirac.pdf")
