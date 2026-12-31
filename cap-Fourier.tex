@@ -305,8 +305,6 @@ f(t)=\frac{1}{2\pi}\int_{-\infty}^\infty\tilde{f}(\omega) e^{i\omega t} \,d\omeg
 \end{equation}
 \end{definicion}
 
-
-
 Observaciones:
 
 \begin{itemize}
@@ -317,6 +315,14 @@ Observaciones:
 \item Compare (\ref{TFf}) con la definición de la \textbf{transformada de Laplace}: $F(s):=\int_0^\infty f(t)e^{-st}dt$.
 \item En Física es costumbre denotar, en el caso en que se considere una función de la posición, $f(t)\to f(x)$ y usar el \textit{número de onda} $k$ en lugar de la frecuencia $\omega$, de modo que la expansión adopta la forma $f(x)=(1/{2\pi})\int_{-\infty}^\infty\tilde{f}(k) e^{ikx} \,dk.$
 \end{itemize}
+
+La figura \ref{im:limite} ilustra el límite $T\to\infty$ en el caso de un pulso cuadrado.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig-Fourier-limite-continuo.pdf}
+\caption{Pulso cuadrado de ancho $2a$ repetido con periodo $T$ (izquierda) y sus coeficientes de Fourier $f_n$, multiplicados por $T$ (derecha). En el límite $T\to\infty$ se obtiene la transformada $\tilde{f}(\omega)$. Código TikZ disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-limite-continuo.tex}{aquí}.}
+\label{im:limite}
+\end{figure}
 
 \subsection{Ejemplo: Pulso cuadrado}
 Como primer ejemplo, consideramos la función $f(x)$ definida por
@@ -637,6 +643,14 @@ Verificamos que en ambos casos los valores medios son una medida del ``valor cen
 \begin{equation}
 \Delta t\cdot \Delta\omega =\frac{1}{2}.
 \end{equation}
+La figura \ref{im:anchos} muestra que mientras más angosta es la función, más ancha es su transformada.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/fig-Fourier-anchos.pdf}
+\caption{Distribución gaussiana (izquierda) y su transformada de Fourier (derecha) para distintos valores de $\alpha$. Se grafican los módulos al cuadrado, normalizados a un máximo común. Código TikZ disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-anchos.tex}{aquí}.}
+\label{im:anchos}
+\end{figure}
+
 \section{Generalización a mayores dimensiones}
 En $D$ dimensiones:
 \begin{equation}
