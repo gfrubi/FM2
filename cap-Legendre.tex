@@ -1000,21 +1000,21 @@ Es decir, existen $2n+1$ valores permitidos de $m$ para cada $n=0,1,2,\cdots$.
 
 \subsection{Expresiones explícitas}
 \begin{align}
-P_1^{-1}(x) &= \frac{1}{2}\sqrt{1-x^2}, \\
+P_1^{-1}(x) &= -\frac{1}{2}\sqrt{1-x^2}, \\
 P_1^0(x) &= x, \\
-P_1^1(x) &= -\sqrt{1-x^2}, \\
+P_1^1(x) &= \sqrt{1-x^2}, \\
 P_2^{-2}(x) &= \frac{1}{8}(1-x^2),\\
-P_2^{-1}(x) &= \frac{1}{2}x\sqrt{1-x^2},\\
+P_2^{-1}(x) &= -\frac{1}{2}x\sqrt{1-x^2},\\
 P_2^0(x) &= \frac{1}{2}(3x^2-1),\\
-P_2^1(x) &= -3x\sqrt{1-x^2},\\
+P_2^1(x) &= 3x\sqrt{1-x^2},\\
 P_2^2(x) &= 3(1-x^2),\\
-P_3^{-3}(x) &= \frac{1}{48}(1-x^2)^{3/2},\\
+P_3^{-3}(x) &= -\frac{1}{48}(1-x^2)^{3/2},\\
 P_3^{-2}(x) &= \frac{1}{8}x(1-x^2),\\
-P_3^{-1}(x) &= \frac{1}{8}(5x^2-1)\sqrt{1-x^2},\\
+P_3^{-1}(x) &= -\frac{1}{8}(5x^2-1)\sqrt{1-x^2},\\
 P_3^0(x) &= \frac{1}{2}(5x^3-3x),\\
-P_3^1(x) &= -\frac{3}{2}(5x^2-1)\sqrt{1-x^2},\\
+P_3^1(x) &= \frac{3}{2}(5x^2-1)\sqrt{1-x^2},\\
 P_3^2(x) &= 15x(1-x^2),\\
-P_3^3(x) &= -15(1-x^2)^{3/2}.
+P_3^3(x) &= 15(1-x^2)^{3/2}.
 \end{align}
 
 \begin{figure}[H]
@@ -1046,10 +1046,48 @@ P_{n}^{m}(x)=\frac{1}{2^{n}n!}(1-x^2)^{m/2}\frac{d^{m+n}}{dx^{m+n}}(x^2-1)^{n}.
 \begin{equation}
 \frac{(2m)! \, (1-x^2)^{m/2}}{2^{m}\, m! \, (1-2tx+t^2)^{m+1/2}} = \sum_{n=0}^{\infty} P_{n+m}^{m}(x) \, t^n
 \end{equation}
-\begin{figure}[H]
-\centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_5.pdf}
-\end{figure}
+\paragraph{Demostración:}
+Sabemos que
+\begin{equation}
+g(x,t) = (1-2xt+t^2)^{-1/2} = \sum_{n=0}^\infty P_n(x)\,t^n.
+\end{equation}
+Derivando $m$ veces respecto a $x$ obtenemos
+\begin{equation}
+\frac{d^m}{dx^m}g(x,t) = \sum_{n=m}^\infty \frac{d^mP_n}{dx^m}\,t^n,
+\end{equation}
+y entonces, usando \eqref{Pnm},
+\begin{equation}\label{dmgPnm}
+(1-x^2)^{m/2}\frac{d^m}{dx^m}g(x,t) = \sum_{n=m}^\infty P_n^m(x)\,t^n.
+\end{equation}
+Por otro lado, calculando explícitamente las primeras derivadas,
+\begin{align}
+\frac{d}{dx}g &= t\cdot(1-2xt+t^2)^{-3/2}, \\
+\frac{d^2}{dx^2}g &= t^2\cdot 1\cdot 3\cdot(1-2xt+t^2)^{-5/2}, \\
+\frac{d^3}{dx^3}g &= t^3\cdot 1\cdot 3\cdot 5\cdot(1-2xt+t^2)^{-7/2} \\
+&= t^3\,\frac{1\cdot 2\cdot 3\cdot 4\cdot 5\cdot 6}{2\cdot 4\cdot 6}\,(1-2xt+t^2)^{-7/2} \\
+&= t^3\,\frac{6!}{2^3\,3!}\,(1-2xt+t^2)^{-7/2},
+\end{align}
+vemos que, en general,
+\begin{equation}
+\frac{d^m}{dx^m}g = t^m\,\frac{(2m)!}{2^m\, m!}\,(1-2xt+t^2)^{-(2m+1)/2}.
+\end{equation}
+Reemplazando en \eqref{dmgPnm} encontramos que
+\begin{equation}
+\frac{(2m)!}{2^m\, m!}\,t^m(1-x^2)^{m/2}(1-2xt+t^2)^{-(2m+1)/2} = \sum_{n=m}^\infty P_n^m(x)\,t^n,
+\end{equation}
+donde la suma comienza en $n=m$ ya que $P_n^m=0$ si $m>n$. Dividiendo por $t^m$,
+\begin{equation}
+\frac{(2m)!}{2^m\, m!}(1-x^2)^{m/2}(1-2xt+t^2)^{-(m+1/2)} = \sum_{n=m}^\infty P_n^m(x)\,t^{n-m} = \sum_{n=0}^\infty P_{n+m}^m(x)\,t^n.
+\end{equation}
+
+Es útil definir los \textit{polinomios}
+\begin{equation}
+\mathcal{P}_n^m(x) := (1-x^2)^{-m/2}P_n^m(x) = \frac{d^m}{dx^m}P_n(x),
+\end{equation}
+cuya función generadora es
+\begin{equation}
+g_m(x,t) := \frac{(2m)!}{2^m\, m!}(1-2xt+t^2)^{-(m+1/2)} = \sum_{n=0}^\infty \mathcal{P}_{n+m}^m(x)\,t^n.
+\end{equation}
 
 \subsection{Relaciones de recurrencia}
 
@@ -1064,7 +1102,7 @@ P_{n}^{m}(x)=\frac{1}{2^{n}n!}(1-x^2)^{m/2}\frac{d^{m+n}}{dx^{m+n}}(x^2-1)^{n}.
 \subsection{Paridad}
 A partir de \eqref{Pnm} y la paridad de los polinomios $P_n(x)$ encontramos que
 \begin{equation}
-P_n^m(-x)=(-1)^{m+m}P_n^m(x).
+P_n^m(-x)=(-1)^{n+m}P_n^m(x).
 \end{equation}
 Además
 \begin{equation}
@@ -1078,14 +1116,62 @@ P_n^m(\pm 1)=\left\{\begin{array}{cl}
 \begin{equation}
 \int_{-1}^{1}P_{n}^m(x)P_{n'}^m(x)\,dx=\frac{2}{2n+1}\frac{(n+m)!}{(n-m)!}\,\delta_{n,n'}.
 \end{equation}
-\begin{figure}[H]
-\centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_1.pdf}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_2.pdf}
-\end{figure}
+\paragraph{Demostración:}
+Podemos demostrar que
+\begin{equation}
+\int_{-1}^1 P_n^m(x)P_p^m(x)\,dx = 0, \qquad \text{si } n\neq p,
+\end{equation}
+de manera similar al caso de los polinomios $P_n(x)$. Las funciones asociadas de Legendre satisfacen
+\begin{equation}
+\frac{d}{dx}\left[(1-x^2)\frac{dP_n^m}{dx}\right] + \left[n(n+1)-\frac{m^2}{1-x^2}\right]P_n^m = 0.
+\end{equation}
+Multiplicando por $P_p^m$ obtenemos
+\begin{equation}
+P_p^m\frac{d}{dx}\left[(1-x^2)\frac{dP_n^m}{dx}\right] + \left[n(n+1)-\frac{m^2}{1-x^2}\right]P_n^mP_p^m = 0,
+\end{equation}
+o, equivalentemente,
+\begin{equation}
+\frac{d}{dx}\left[P_p^m(1-x^2)\frac{dP_n^m}{dx}\right] - \frac{dP_p^m}{dx}(1-x^2)\frac{dP_n^m}{dx} + \left[n(n+1)-\frac{m^2}{1-x^2}\right]P_n^mP_p^m = 0.
+\end{equation}
+Integrando en el intervalo $[-1,1]$,
+\begin{align}
+\underbrace{\left.P_p^m(1-x^2)\frac{dP_n^m}{dx}\right|_{-1}^{1}}_{=0} &- \int_{-1}^1\frac{dP_p^m}{dx}(1-x^2)\frac{dP_n^m}{dx}\,dx \nonumber \\
+&+ \int_{-1}^1\left[n(n+1)-\frac{m^2}{1-x^2}\right]P_n^mP_p^m\,dx = 0. \label{intPnmPpm}
+\end{align}
+Para verificar que el primer término se anula, vemos de \eqref{Pnm} que
+\begin{equation}
+\frac{dP_n^m}{dx} = -mx(1-x^2)^{\frac{m}{2}-1}\frac{d^m}{dx^m}P_n(x) + (1-x^2)^{m/2}\frac{d^{m+1}}{dx^{m+1}}P_n(x),
+\end{equation}
+y, por lo tanto,
+\begin{equation}
+(1-x^2)\frac{dP_n^m}{dx} = -mx(1-x^2)^{\frac{m}{2}}\frac{d^m}{dx^m}P_n(x) + (1-x^2)^{\frac{m}{2}+1}\frac{d^{m+1}}{dx^{m+1}}P_n(x).
+\end{equation}
+Entonces
+\begin{equation}
+\left.(1-x^2)\frac{dP_n^m}{dx}\right|_{x=\pm 1} = 0,
+\end{equation}
+y además $P_p^m(\pm 1)=0$ si $m\neq 0$. Intercambiando $n\leftrightarrow p$ en \eqref{intPnmPpm} y restando ambas expresiones encontramos
+\begin{equation}
+\left[n(n+1)-p(p+1)\right]\int_{-1}^1P_n^mP_p^m\,dx = 0
+\quad\Rightarrow\quad
+\int_{-1}^1P_n^mP_p^m\,dx = 0, \quad n\neq p.
+\end{equation}
+
+Si $p=n$, podemos determinar $\int_{-1}^1P_n^mP_n^m\,dx$ de manera similar a como se calculó $\int_{-1}^1P_n^2\,dx$, obteniendo (¡tarea!)
+\begin{equation}
+\int_{-1}^1P_n^mP_p^m\,dx = \frac{2}{2n+1}\frac{(n+m)!}{(n-m)!}\,\delta_{np}.
+\end{equation}
+
+También es posible probar (aunque es más difícil) que
+\begin{equation}
+\int_{-1}^1\frac{P_l^m(x)P_l^{m'}(x)}{1-x^2}\,dx =
+\begin{cases}
+0, & \text{si } |m'|\neq|m|,\\[1ex]
+\infty, & \text{si } m'=m=0,\\[1ex]
+\dfrac{(-1)^m}{m}, & \text{si } -m'=m>0,\\[2ex]
+\dfrac{1}{m}\dfrac{(l+m)!}{(l-m)!}, & \text{si } m'=m>0.
+\end{cases}
+\end{equation}
 
 
 \section{Funciones Armónicas Esféricas}
@@ -1192,33 +1278,143 @@ escribir el operador de Laplace como:
 
 \subsubsection{Teorema de adición de armónicos esféricos}
 \begin{equation}
-P_n(\cos\gamma) = \frac{4\pi}{2n+1} \sum_{m=-n}^n Y_n^m(\theta_1,\varphi_1)(Y_n^{m})^\ast(\theta_2,\varphi_2),
+P_n(\cos\gamma) = \frac{4\pi}{2n+1} \sum_{m=-n}^n Y_n^m(\theta_1,\varphi_1)(Y_n^{m})^\ast(\theta_2,\varphi_2),\label{teoadicion}
+\end{equation}
+o, equivalentemente, usando \eqref{kugel2},
+\begin{equation}
+P_n(\cos\gamma) = \frac{4\pi}{2n+1} \sum_{m=-n}^n (-1)^m\,Y_n^m(\theta_1,\varphi_1)Y_n^{-m}(\theta_2,\varphi_2),
 \end{equation}
 donde $\gamma$ es el ángulo entre las direcciones definidas por los pares $(\theta_1,\varphi_1)$ y $(\theta_2,\varphi_2)$, por lo que están relacionados por
 \begin{equation}
-\cos\gamma = \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\cos(\varphi_1-\varphi_1).
+\cos\gamma = \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\cos(\varphi_1-\varphi_2).\label{cosgamma}
 \end{equation}
 
 \begin{figure}[H]
 \centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_8.pdf}
+\includegraphics[width=0.85\textwidth]{figs/teorema-adicion.pdf}
+\caption{Izquierda: direcciones $\hat{r}_1$ y $\hat{r}_2$ en el sistema de coordenadas $K$. Derecha: las mismas direcciones en el sistema rotado $K'$, cuyo eje $z'$ apunta en la dirección de $\hat{r}_2$.}
+\label{fig-teoadicion}
 \end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_9.pdf}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_10.pdf}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[angle=0,width=0.8\textwidth]{figs/FM2-01_11.pdf}
-\end{figure}
+
+Para verificar \eqref{cosgamma}, escribimos los vectores unitarios asociados a cada dirección (ver figura \ref{fig-teoadicion}),
+\begin{align}
+\hat{r}_1 &= \sin\theta_1\cos\varphi_1\,\hat{x} + \sin\theta_1\sin\varphi_1\,\hat{y} + \cos\theta_1\,\hat{z}, \\
+\hat{r}_2 &= \sin\theta_2\cos\varphi_2\,\hat{x} + \sin\theta_2\sin\varphi_2\,\hat{y} + \cos\theta_2\,\hat{z},
+\end{align}
+de modo que
+\begin{align}
+\cos\gamma &= \hat{r}_1\cdot\hat{r}_2 \\
+&= \sin\theta_1\cos\varphi_1\sin\theta_2\cos\varphi_2 + \sin\theta_1\sin\varphi_1\sin\theta_2\sin\varphi_2 + \cos\theta_1\cos\theta_2 \\
+&= \sin\theta_1\sin\theta_2\left(\cos\varphi_1\cos\varphi_2 + \sin\varphi_1\sin\varphi_2\right) + \cos\theta_1\cos\theta_2 \\
+&= \sin\theta_1\sin\theta_2\cos(\varphi_1-\varphi_2) + \cos\theta_1\cos\theta_2.
+\end{align}
+
+El teorema de adición puede probarse de manera conveniente usando resultados de la teoría de grupos (ver Hassani \cite{Hassani}, p. 865). A continuación presentamos una demostración alternativa, más directa.
+
+\paragraph{Demostración:}
+Para probar \eqref{teoadicion} podemos usar el hecho que el operador de Laplace $\nabla^2$ es \textit{invariante bajo rotaciones}, es decir, si $\vec{x}$ y $\vec{x}'$ son coordenadas con respecto a dos sistemas de coordenadas $K$ y $K'$ relacionados por una rotación (general), entonces
+\begin{equation}
+\nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} = \nabla'^2 = \frac{\partial^2}{\partial x'^2} + \frac{\partial^2}{\partial y'^2} + \frac{\partial^2}{\partial z'^2}.
+\end{equation}
+Esta propiedad se discute en el capítulo sobre tensores cartesianos. En cada sistema de coordenadas podemos usar coordenadas esféricas, $(r,\theta,\varphi)$ y $(r',\theta',\varphi')$, y entonces
+\begin{equation}
+\nabla^2 = \frac{1}{r}\frac{\partial^2}{\partial r^2}\left(r\,\cdot\right) - \frac{1}{r^2}\hat{L}^2
+\qquad\text{y}\qquad
+\nabla'^2 = \frac{1}{r'}\frac{\partial^2}{\partial r'^2}\left(r'\,\cdot\right) - \frac{1}{r'^2}\hat{L}'^2.
+\end{equation}
+Como $r=r'$, entonces $\hat{L}^2=\hat{L}'^2$ o, explícitamente,
+\begin{equation}
+\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}
+\equiv
+\frac{1}{\sin\theta'}\frac{\partial}{\partial\theta'}\left(\sin\theta'\frac{\partial}{\partial\theta'}\right) + \frac{1}{\sin^2\theta'}\frac{\partial^2}{\partial\varphi'^2}.
+\end{equation}
+
+Para simplificar la notación, en lo que sigue escribimos $\hat{r}$ y $(\theta,\varphi)$ en lugar de $\hat{r}_1$ y $(\theta_1,\varphi_1)$. En particular, tomamos $K'$ como el sistema de coordenadas que tiene como eje $\hat{z}'$ a $\hat{r}_2$. Entonces las coordenadas de $\hat{r}$ y $\hat{r}_2$ con respecto a $K'$ son
+\begin{equation}
+\hat{r}' = \left(\sin\theta'\cos\varphi',\,\sin\theta'\sin\varphi',\,\cos\theta'\right), \qquad \hat{r}_2' = (0,0,1), \qquad \text{con } \theta'=\gamma.
+\end{equation}
+Como $P_n(\cos\gamma) = P_n\left(\cos\theta\cos\theta_2+\sin\theta\sin\theta_2\cos(\varphi-\varphi_2)\right)$ es una función continua (y finita) en los ángulos $\theta$ y $\varphi$, podemos expandir
+\begin{equation}\label{teoad1}
+P_n(\cos\gamma) = \sum_{n'=0}^\infty\sum_{m=-n'}^{n'} C_{n'}^m(\theta_2,\varphi_2)\,Y_{n'}^m(\theta,\varphi).
+\end{equation}
+Pero, ya que $P_n(\cos\theta')\propto Y_n^0(\theta',\varphi')$,
+\begin{align}
+\hat{L}'^2P_n(\cos\gamma) &= \hat{L}'^2P_n(\cos\theta') \\
+&= n(n+1)P_n(\cos\theta') \\
+&= n(n+1)\sum_{n',m}C_{n'}^m(\theta_2,\varphi_2)\,Y_{n'}^m(\theta,\varphi). \label{teoad2}
+\end{align}
+Por otro lado, como $\hat{L}'^2=\hat{L}^2$, entonces, usando \eqref{teoad1},
+\begin{align}
+\hat{L}'^2P_n(\cos\gamma) &= \hat{L}^2P_n(\cos\gamma) \\
+&= \sum_{n',m}C_{n'}^m(\theta_2,\varphi_2)\left(\hat{L}^2Y_{n'}^m\right)(\theta,\varphi) \\
+&= \sum_{n',m}C_{n'}^m(\theta_2,\varphi_2)\,n'(n'+1)\,Y_{n'}^m(\theta,\varphi). \label{teoad3}
+\end{align}
+Comparando \eqref{teoad2} con \eqref{teoad3} encontramos que
+\begin{equation}
+\sum_{n',m}\left[n(n+1)-n'(n'+1)\right]C_{n'}^m(\theta_2,\varphi_2)\,Y_{n'}^m(\theta,\varphi) = 0.
+\end{equation}
+Como las funciones $Y_{n'}^m$ son linealmente independientes,
+\begin{equation}
+\left[n(n+1)-n'(n'+1)\right]C_{n'}^m = 0 \qquad\Rightarrow\qquad C_{n'}^m = 0, \quad\text{si } n'\neq n,
+\end{equation}
+es decir, sólo quedan los términos con $n'=n$, y entonces
+\begin{equation}\label{teoad4}
+P_n(\cos\gamma) = \sum_{m=-n}^{n}C_n^m(\theta_2,\varphi_2)\,Y_n^m(\theta,\varphi).
+\end{equation}
+
+Análogamente, podemos escribir
+\begin{equation}\label{teoad5}
+Y_n^m(\theta,\varphi) = \sum_{m'=-n}^{n}a_n^{mm'}(\theta_2,\varphi_2)\,Y_n^{m'}(\theta',\varphi'),
+\end{equation}
+donde los coeficientes dependen de $\theta_2$ y $\varphi_2$ porque la transformación de coordenadas depende de estos ángulos. En efecto, bajo el cambio de sistema de coordenadas $K\to K'$ los ángulos $(\theta,\varphi)$ son funciones de $(\theta',\varphi')$, y las funciones $Y_n^m(\theta,\varphi)$ son finitas, por lo que pueden expandirse en serie de $Y_{n'}^{m'}(\theta',\varphi')$:
+\begin{equation}
+Y_n^m(\theta,\varphi) = \sum_{n',m'}a_{nn'}^{mm'}\,Y_{n'}^{m'}(\theta',\varphi').
+\end{equation}
+Como $\hat{L}^2Y_n^m = n(n+1)Y_n^m = \hat{L}'^2Y_n^m$, entonces
+\begin{equation}
+\sum_{n',m'}a_{nn'}^{mm'}\,n(n+1)\,Y_{n'}^{m'}(\theta',\varphi') = \sum_{n',m'}a_{nn'}^{mm'}\,n'(n'+1)\,Y_{n'}^{m'}(\theta',\varphi'),
+\end{equation}
+de donde $a_{nn'}^{mm'}=0$ si $n\neq n'$. Por lo tanto, sólo contribuyen los coeficientes $a_{nn}^{mm'}=:a_n^{mm'}$.
+
+De \eqref{teoad4} y la ortonormalidad \eqref{est33}, y usando luego \eqref{teoad5}, obtenemos
+\begin{align}
+C_n^m &= \oint P_n(\cos\theta')\,(Y_n^m)^*(\theta,\varphi)\,d\Omega \\
+&= \sum_{m'=-n}^{n}\left(a_n^{mm'}\right)^*\oint P_n(\cos\theta')\,(Y_n^{m'})^*(\theta',\varphi')\,d\Omega' \\
+&= \sum_{m'=-n}^{n}\left(a_n^{mm'}\right)^*\sqrt{\frac{4\pi}{2n+1}}\oint Y_n^0(\theta',\varphi')\,(Y_n^{m'})^*(\theta',\varphi')\,d\Omega' \\
+&= \sqrt{\frac{4\pi}{2n+1}}\sum_{m'=-n}^{n}\left(a_n^{mm'}\right)^*\delta_{m',0} \\
+&= \sqrt{\frac{4\pi}{2n+1}}\left(a_n^{m0}\right)^*, \label{teoad6}
+\end{align}
+ya que $d\Omega'=d\Omega$ (puesto que $dS'=dS$ y $r'=r$ bajo rotaciones).
+
+Si $\hat{r}=\hat{r}_2$, entonces $\theta=\theta_2$, $\varphi=\varphi_2$ y $\gamma=\theta'=0$. En este caso, \eqref{teoad5} implica que
+\begin{equation}\label{teoad7}
+Y_n^m(\theta_2,\varphi_2) = \sum_{m'=-n}^{n}a_n^{mm'}(\theta_2,\varphi_2)\,Y_n^{m'}(0,\varphi').
+\end{equation}
+Además,
+\begin{equation}
+Y_n^{m'}(0,\varphi') = (-1)^{m'}\sqrt{\frac{2n+1}{4\pi}}\sqrt{\frac{(n-m')!}{(n+m')!}}\,P_n^{m'}(1)\,e^{im'\varphi'},
+\qquad
+P_n^{m'}(1) =
+\begin{cases}
+0, & m'\neq 0,\\
+1, & m'=0,
+\end{cases}
+\end{equation}
+de modo que en \eqref{teoad7} sólo contribuye el término con $m'=0$. Usando además \eqref{teoad6},
+\begin{equation}
+Y_n^m(\theta_2,\varphi_2) = \sqrt{\frac{2n+1}{4\pi}}\,a_n^{m0}
+\qquad\Rightarrow\qquad
+C_n^m(\theta_2,\varphi_2) = \frac{4\pi}{2n+1}\,(Y_n^m)^*(\theta_2,\varphi_2).
+\end{equation}
+Finalmente, reemplazando en \eqref{teoad4} encontramos
+\begin{equation}
+P_n(\cos\gamma) = \frac{4\pi}{2n+1}\sum_{m=-n}^{n}(Y_n^m)^*(\theta_2,\varphi_2)\,Y_n^m(\theta,\varphi),
+\end{equation}
+que es el resultado \eqref{teoadicion}.
 
 Un caso particular interesante de esta identidad se encuentra cuando ambas direcciones son iguales, de modo que  $\theta_1=\theta_2=\theta$ y $\varphi_1=\varphi_2=\varphi$, de modo que $\gamma=0$ y entonces
 \begin{equation}
-P_n(0) = \frac{4\pi}{2n+1} \sum_{m=-n}^n \left|Y_n^m(\theta,\varphi)\right|^2.
+P_n(1) = \frac{4\pi}{2n+1} \sum_{m=-n}^n \left|Y_n^m(\theta,\varphi)\right|^2.
 \end{equation}
 De aquí obtenemos directamente que
 \begin{equation}

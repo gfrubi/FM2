@@ -52,10 +52,12 @@ plt.savefig('../figs/fig-Legendre-Q.pdf')
 
 
 # #$P_{l}^{m}(x)$
+# Scipy incluye la fase de Condon-Shortley, (-1)^m. En el apunte esa fase está en la
+# definición de Y_l^m y no en la de P_l^m, por lo que aquí se cancela.
 for l in range(1,4):
     fig = plt.figure(figsize=(8,6))
     for m in range(-l,l+1):
-        plt.plot(x,assoc_legendre_p(l,m,x)[0],colores[m], dashes=dasheses[m], linewidth=2,label='$P^{%d}_{%d}(x)$'%(m,l))
+        plt.plot(x,(-1)**abs(m)*assoc_legendre_p(l,m,x)[0],colores[m], dashes=dasheses[m], linewidth=2,label='$P^{%d}_{%d}(x)$'%(m,l))
     #plt.title('Funciones asociadas de Legendre: $l=%d$'%l)
     plt.xlabel('$x$', fontsize=15)
     plt.ylabel('$P^{m}_{%d}(x)$'%l, fontsize=15)

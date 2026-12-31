@@ -1,0 +1,44 @@
+% Direcciones y ángulos usados en el teorema de adición de armónicos esféricos.
+% Compilar con pdflatex y copiar el resultado a ../figs/teorema-adicion.pdf
+\documentclass[border=3pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth', font=\sffamily]
+
+% Direcciones (en el plano del dibujo) de los vectores unitarios
+\pgfmathsetmacro{\angdos}{119}  % \hat{r}_2
+\pgfmathsetmacro{\anguno}{32}   % \hat{r}_1
+\pgfmathsetmacro{\lon}{2.4}     % largo de los vectores unitarios
+
+% ---- Sistema K ----
+\begin{scope}
+  \draw[->] (0,0) -- (-1.8,-1.4) node[below left] {$x$};
+  \draw[->] (0,0) -- (3,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,3) node[above] {$z$};
+  \draw[->, very thick, red]  (0,0) -- (\angdos:\lon)
+      node[left, black] {$(\theta_2,\varphi_2)\;\,\hat{r}_2$};
+  \draw[->, very thick, blue] (0,0) -- (\anguno:\lon)
+      node[right, black] {$\hat{r}_1\;\,(\theta_1,\varphi_1)$};
+  \draw[->] (90:0.75) arc (90:\anguno:0.75);
+  \node at (61:1.02) {$\theta_1$};
+  \draw (\anguno:1.45) arc (\anguno:\angdos:1.45);
+  \node at (75:1.72) {$\gamma$};
+\end{scope}
+
+% ---- Sistema K' ----
+\begin{scope}[xshift=7.6cm]
+  \draw[->] (0,0) -- (-1,-2.1) node[below left] {$x'$};
+  \draw[->] (0,0) -- (3,0.4) node[right] {$y'$};
+  \draw[->, dashed] (0,0) -- (\angdos:3.6) node[above left] {$z'$};
+  \draw[->, very thick, red]  (0,0) -- (\angdos:\lon) node[left=2pt, black] {$\hat{r}_2$};
+  \draw[->, very thick, blue] (0,0) -- (\anguno:\lon) node[above right, black] {$\hat{r}_1$};
+  \draw (\anguno:1) arc (\anguno:\angdos:1);
+  \node at (75:1.35) {$\gamma=\theta'$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
