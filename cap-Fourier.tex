@@ -278,6 +278,7 @@ La figura \ref{im:delta} muestra algunas de estas funciones.
 
 Las series de Fourier permiten representar una función \textit{periódica} como superposición de funciones seno y coseno (o exponenciales de argumento imaginario). Es posible extender el método de expansión de Fourier al caso de funciones no-periódicas, resultando las llamadas \textbf{integrales de Fourier}. Podemos entender estas integrales de Fourier como el \textit{límite continuo} de las series de Fourier.
 
+\section{Definición y ejemplos}
 Consideremos una función $f(t)$ de periodo $T$, y como intervalo fundamental a $(-T/2,T/2)$. Entonces, usando (\ref{ftpT}) y (\ref{fnpT}) podemos escribir
 \begin{equation}\label{fcont1}
 f(t) =\sum_{n = -\infty}^\infty\left[\frac{1}{T}\int_{-T/2}^{T/2} f(\xi) e^{-i\omega_n\xi}\, d\xi\right] e^{i\omega_nt}.
@@ -305,15 +306,14 @@ f(t)=\frac{1}{2\pi}\int_{-\infty}^\infty\tilde{f}(\omega) e^{i\omega t} \,d\omeg
 \end{equation}
 \end{definicion}
 
-Observaciones:
-
+\textbf{Observaciones:}
 \begin{itemize}
-\item ¡Cuidado! La derivación anterior es ``heurística'' (e.d. no rigurosa). 
+\item ¡Cuidado! La derivación anterior es ``heurística'' (es decir, no rigurosa).
 \item Otras notaciones: $\tilde{f}(\omega)=g(\omega)={\cal F}(f)(\omega)$.
-\item El factor $1/2\pi$ en la definición (\ref{TFIf}) es hasta cierto punto convencional (usado, por ejemplo, por el módulo \texttt{Sympy} de Python). Lo importante es la identidad (\ref{idfnp}). Por ejemplo, en lugar de estos factores, podría introducirse $\alpha$ en (\ref{TFf}) y $1/2\pi\alpha$ en (\ref{TFIf}), con una constante $\alpha$ arbitraria. Otras elecciones populares son $\alpha=1$ y $\alpha=1/\sqrt{2\pi}$ (Arfken \cite{Arfken}; Hassani \cite{Hassani}; Riley, Hobson \& Bence \cite{Riley}).
+\item El factor $1/(2\pi)$ en la definición (\ref{TFIf}) es hasta cierto punto convencional (usado, por ejemplo, por el módulo \texttt{Sympy} de Python). Lo importante es la identidad (\ref{idfnp}). En lugar de estos factores, podría introducirse $\alpha$ en (\ref{TFf}) y $1/(2\pi\alpha)$ en (\ref{TFIf}), con una constante $\alpha$ arbitraria. Otra elección popular es $\alpha=1/\sqrt{2\pi}$ (Arfken \cite{Arfken}; Hassani \cite{Hassani}; Riley, Hobson \& Bence \cite{Riley}).
 \item Note que en (\ref{TFIf}) la integral se extiende sobre ``frecuencias positivas y negativas''.
 \item Compare (\ref{TFf}) con la definición de la \textbf{transformada de Laplace}: $F(s):=\int_0^\infty f(t)e^{-st}dt$.
-\item En Física es costumbre denotar, en el caso en que se considere una función de la posición, $f(t)\to f(x)$ y usar el \textit{número de onda} $k$ en lugar de la frecuencia $\omega$, de modo que la expansión adopta la forma $f(x)=(1/{2\pi})\int_{-\infty}^\infty\tilde{f}(k) e^{ikx} \,dk.$
+\item En Física es costumbre denotar, en el caso en que se considere una función de la posición, $f(t)\to f(x)$ y usar el \textit{número de onda} $k$ en lugar de la frecuencia $\omega$, de modo que la expansión adopta la forma $f(x)=\frac{1}{2\pi}\int_{-\infty}^\infty\tilde{f}(k) e^{ikx} \,dk$.
 \end{itemize}
 
 La figura \ref{im:limite} ilustra el límite $T\to\infty$ en el caso de un pulso cuadrado.
@@ -324,7 +324,7 @@ La figura \ref{im:limite} ilustra el límite $T\to\infty$ en el caso de un pulso
 \label{im:limite}
 \end{figure}
 
-\subsection{Ejemplo: Pulso cuadrado}
+\subsection{Ejemplo: pulso cuadrado}
 Como primer ejemplo, consideramos la función $f(x)$ definida por
 \begin{equation}
 f(x)=\begin{cases}
@@ -332,18 +332,18 @@ f(x)=\begin{cases}
 0, & |x|>a
 \end{cases}.
 \end{equation}
-En este caso, la transformada resulta ser
+En este caso, la transformada resulta ser (ver figura \ref{im:pulsocua})
 \begin{equation}
 \tilde{f}(k)=\frac{2\sin(ka)}{k}.
 \end{equation}
 \begin{figure}[h]
 \centering
-\includegraphics[scale=0.4]{figs/fig-transformada-Fourier-pulso-cuadrado.pdf}
-\caption{Pulso cuadrado y su transformada de Fourier, con $a=5$. Código Python en \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplos-Transformada-Fourier.ipynb}{este notebook}.}
+\includegraphics[width=0.85\textwidth]{figs/fig-transformada-Fourier-pulso-cuadrado.pdf}
+\caption{Pulso cuadrado y su transformada de Fourier. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-transformada-Fourier-pulso-cuadrado.py}{aquí}. Notebook interactivo \href{https://github.com/gfrubi/FM2/blob/master/Notebooks/Ejemplos-Transformada-Fourier.ipynb}{aquí}.}
 \label{im:pulsocua}
 \end{figure}
 
-\subsection{Ejemplo: Distribución gaussiana}
+\subsection{Ejemplo: distribución gaussiana}
 Considere la \textbf{distribución gaussiana} definida por
 \begin{equation}\label{fgauss}
 f(t):= e^{-\alpha t^2}, \qquad \alpha>0,
@@ -355,10 +355,10 @@ entonces su transformada de Fourier es dada por
 \end{align}
 Notando que
 \begin{align}
--\alpha t^2-i\omega t=&-\alpha \left(t^2+\frac{i\omega}{\alpha}t\right) \notag \\
-=&-\alpha\left(t^2+\frac{i\omega}{\alpha}t+\left(\frac{i\omega}{2\alpha}\right)^2-\left(\frac{i\omega}{2\alpha}\right)^2\right) \notag \\
-=&-\alpha \left( t+\frac{i\omega}{2\alpha} \right)^2+\alpha\left(\frac{i\omega}{2\alpha}\right)^2\notag \\
-=&-\alpha \left( t+\frac{i\omega}{2\alpha} \right)^2-\left(\frac{\omega^2}{4\alpha}\right),
+-\alpha t^2-i\omega t&=-\alpha \left(t^2+\frac{i\omega}{\alpha}t\right) \notag \\
+&=-\alpha\left(t^2+\frac{i\omega}{\alpha}t+\left(\frac{i\omega}{2\alpha}\right)^2-\left(\frac{i\omega}{2\alpha}\right)^2\right) \notag \\
+&=-\alpha \left( t+\frac{i\omega}{2\alpha} \right)^2+\alpha\left(\frac{i\omega}{2\alpha}\right)^2\notag \\
+&=-\alpha \left( t+\frac{i\omega}{2\alpha} \right)^2-\left(\frac{\omega^2}{4\alpha}\right),
 \end{align}
 se halla entonces que
 \begin{align}
@@ -373,13 +373,13 @@ Además, recordando que
 \begin{align}
 \int_{-\infty}^{\infty}e^{-x^2}dx=\sqrt{\pi},
 \end{align}
-encontramos finalmente que
+encontramos finalmente que (ver figura \ref{im:gaussiana})
 \begin{equation}\label{Tfgauss}
 {\cal F}[e^{-\alpha t^2}]=\sqrt{\frac{\pi}{\alpha}}e^{-\frac{\omega^2}{4\alpha}}.
 \end{equation}
 \begin{figure}[h]
 \centering
-\includegraphics[scale=0.4]{figs/fig-transformada-Fourier-gaussiana.pdf}
+\includegraphics[width=0.85\textwidth]{figs/fig-transformada-Fourier-gaussiana.pdf}
 \caption{Distribución gaussiana y su transformada de Fourier con $\alpha=1$. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-Gaussiana.py}{aquí}.}
 \label{im:gaussiana}
 \end{figure}
@@ -389,30 +389,35 @@ encontramos finalmente que
 {\cal F}^{-1}[e^{-\frac{\omega^2}{4\alpha}}]=\sqrt{\frac{\alpha}{\pi}}e^{-\alpha t^2}.
 \end{equation}
 
-\section{Propiedades de la Transformada de Fourier} 
+\section{Propiedades de la transformada de Fourier}
 \subsection{Linealidad}
+La transformada de Fourier es una operación lineal, es decir, para constantes $\alpha$ y $\beta$ arbitrarias se cumple que
 \begin{equation}
 {\cal F}[\alpha f_1(t)+\beta f_2(t)](\omega) = \alpha{\cal F}[f_1(t)](\omega)+\beta {\cal F}[f_2(t)](\omega).
 \end{equation}
 \subsection{Complejo conjugado}
+La transformada de la función compleja conjugada satisface
 \begin{equation}
 {\cal F}[f^\ast(t)](\omega) = \left({\cal F}[f(t)](-\omega)\right)^\ast.
 \end{equation}
 
 \subsection{Delta de Dirac}
+A partir de la definición (\ref{TFf}), encontramos que la transformada de la delta de Dirac es
 \begin{align}
 {\cal F}[\delta(t-\xi)] 
  &=\int_{-\infty}^\infty\delta(t-\xi) e^{-i\omega t}\,dt 
 \\
- &=e^{-i\omega\xi} \label{Fd}
+ &=e^{-i\omega\xi}. \label{Fd}
 \end{align}
+Por lo tanto, usando la transformada inversa (\ref{TFIf}) obtenemos una representación integral de la delta de Dirac.
+\begin{resultado}[representación integral de la delta de Dirac]
 \begin{equation}
-\boxed{ 
-\delta(t-\xi) =\frac{1}{2\pi}\int_{-\infty}^\infty e^{i\omega (t-\xi)}\,d\omega. 
- }
+\delta(t-\xi) =\frac{1}{2\pi}\int_{-\infty}^\infty e^{i\omega (t-\xi)}\,d\omega.
 \end{equation}
-%
+\end{resultado}
+
 \subsection{Transformada de Fourier de la derivada de una función}
+Integrando por partes, podemos relacionar la transformada de la derivada de $f(t)$ con la de $f(t)$:
 \begin{align}
 {\cal F}[f'(t)]
  &=\int_{-\infty}^\infty f'(t) e^{-i\omega t}\,dt \\
@@ -421,23 +426,19 @@ encontramos finalmente que
  &=\left[ f(t) e^{-i\omega t}\right]_{-\infty}^\infty+ i\omega\int_{-\infty}^\infty f(t) e^{-i\omega t}\,dt \\
  &= i\omega{\cal F}[f(t)]+\left. f(t) e^{-i\omega t}\right|_{-\infty}^\infty.\label{eq:trans-fourier-derivada-gen}
 \end{align}
-Entonces, \textit{si la función $f(t)$ se anula en el infinito}, es decir si $\lim_{t\to\pm\infty}f(t)=0$, tendremos que
+\begin{resultado}[transformada de la derivada]
+\textit{Si la función $f(t)$ se anula en el infinito}, es decir si $\lim_{t\to\pm\infty}f(t)=0$, entonces
 \begin{equation}
-\boxed{ 
 {\cal F}\left[f'(t)\right] = (i\omega){\cal F}[f(t)]. \label{eq:trans-fourier-derivada-esp}
- } 
-\end{equation} 
+\end{equation}
 Aplicación sucesiva de esta relación, bajo las mismas condiciones, conduce a
 \begin{equation}
-\boxed{ 
-{\cal F}\left[f^{(n)}(t)\right] = (i\omega)^n{\cal F}[f(t)]. 
- } 
-\end{equation} 
+{\cal F}\left[f^{(n)}(t)\right] = (i\omega)^n{\cal F}[f(t)].
+\end{equation}
+\end{resultado}
 
-
-
-\subsubsection{Ejemplo: Función escalón.}
-Sea la función escalón $H(t-c)$ tal que
+\subsubsection{Ejemplo: función escalón}
+Sea la función escalón $H(t-c)$ (ver figura \ref{im:escalon}) tal que
 \begin{equation}
 H(t-c) := 
 \begin{cases}
@@ -448,32 +449,40 @@ H(t-c) :=
 
 \begin{figure}[h]
 \centering
-\includegraphics[scale=0.4]{figs/fig-funcion-escalon.pdf}
-\caption{Función escalón.}
+\includegraphics[width=0.45\textwidth]{figs/fig-funcion-escalon.pdf}
+\caption{Función escalón. Código Python disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-funcion-escalon.py}{aquí}.}
 \label{im:escalon}
 \end{figure}
 con la interesante propiedad que
 \begin{equation}
 \frac{d}{dt}H(t-c) = \delta(t-c).
 \end{equation}
-Es de relevancia mencionar que ingenuamente podríamos pasar por alto el hecho que la función escalón no satisface la hipótesis que $\lim_{t\to\pm\infty}H(t-c)=0$ y recordando \eqref{Fd} podríamos pretender calcular la transformada de Fourier simplemente usando la expresión \eqref{eq:trans-fourier-derivada-esp}, lo que nos conduciría erróneamente a que
+Como $\lim_{t\to\infty}H(t-c)=1$, la función escalón no se anula en el infinito y, por lo tanto, no satisface la hipótesis de \eqref{eq:trans-fourier-derivada-esp}. Si de todos modos usáramos esa expresión, junto con \eqref{Fd}, llegaríamos erróneamente a que
 \begin{equation}
 {\cal F}[H(t-c)] =\frac{1}{i\omega} e^{-i c\omega}.
 \end{equation}
 Sin embargo, al emplear directamente la definición de la transformada de Fourier vemos que
 \begin{align}
-{\cal F}[H(t-c)](\omega)=&\int_{-\infty}^{\infty}H(t-c)e^{-i\omega t}dt\notag \\
-=&\int_{c}^{\infty}1\cdot e^{-i\omega t}dt\notag \\
-=&\left.\frac{e^{-i\omega t}}{-i\omega}\right|_{c}^{\infty}, \label{TFH}
+{\cal F}[H(t-c)](\omega)&=\int_{-\infty}^{\infty}H(t-c)e^{-i\omega t}dt\notag \\
+&=\int_{c}^{\infty}1\cdot e^{-i\omega t}dt\notag \\
+&=\left.\frac{e^{-i\omega t}}{-i\omega}\right|_{c}^{\infty}, \label{TFH}
 \end{align}
 y debido a que
 \begin{align}
 \left.\frac{e^{-i\omega t}}{-i\omega}\right|_{\infty}=\lim_{t \rightarrow \infty}\frac{e^{-i\omega t}}{-i\omega}
 \end{align}
-no existe (el límite no tiende a un valor único), entonces se concluye que la transformada de Fourier de la función escalón tampoco. Sin embargo, la relación  completa \eqref{eq:trans-fourier-derivada-gen} sigue siendo válida y suministra una expresión equivalente a \eqref{TFH}.
+no existe (la expresión no tiende a un valor único), se concluye que la transformada de Fourier de la función escalón tampoco existe. Sin embargo, la relación  completa \eqref{eq:trans-fourier-derivada-gen} sigue siendo válida y suministra una expresión equivalente a \eqref{TFH}.
 %
-\subsection{Teorema de Convolución}
+\subsection{Teorema de convolución}
 El teorema de convolución suministra una útil relación entre la transformada de Fourier de un producto de funciones y las transformadas de Fourier de cada una de las funciones.
+\begin{teorema}[convolución]
+\begin{equation}\label{TeocovTF}
+{\cal F}[f_1(t)f_2(t)] = \tilde{f}_{1\cdot 2}(\omega)=\frac{1}{2\pi} \int_{-\infty}^\infty\tilde{f}_1(\omega-\omega')\tilde{f}_2(\omega')\,d\omega' .
+\end{equation}
+\end{teorema}
+
+\begin{demostracion}
+En efecto,
 \begin{align}
 {\cal F}[f_1(t)f_2(t)]
  &=\int_{-\infty}^\infty f_1(t)f_2(t) e^{-i\omega t}\,dt \\
@@ -483,12 +492,8 @@ El teorema de convolución suministra una útil relación entre la transformada 
  e^{-i(\omega-\omega')t}\,dt\right)\tilde{f}_2(\omega')\,d\omega' \\
  &=\frac{1}{2\pi} \int_{-\infty}^\infty\tilde{f}_1(\omega-\omega')\tilde{f}_2(\omega')\,d\omega'.
 \end{align}
-Por lo tanto, 
-\begin{teorema}[convolución]
-\begin{equation}\label{TeocovTF}
-{\cal F}[f_1(t)f_2(t)] = \tilde{f}_{1\cdot 2}(\omega)=\frac{1}{2\pi} \int_{-\infty}^\infty\tilde{f}_1(\omega-\omega')\tilde{f}_2(\omega')\,d\omega' .
-\end{equation}
-\end{teorema}   
+\end{demostracion}
+
 Análogamente, la relación entre las transformadas inversas es
 \begin{equation}
 {\cal F}^{-1}[\tilde{f}_1(\omega)\tilde{f}_2(\omega)]
@@ -496,15 +501,16 @@ Análogamente, la relación entre las transformadas inversas es
 \end{equation}
 
 
-
-\subsubsection{Ejemplo} Usando el teorema de convolución podemos encontrar la transformada de Fourier de 
+\subsubsection{Ejemplo: producto de lorentzianas}
+Usando el teorema de convolución podemos encontrar la transformada de Fourier de 
 \begin{equation}\label{ejTFconv}
- f(t) =\frac{1}{t^4 + 5 t^2 + 4} = \frac{1}{(t^2+1)(t^2+4)}.
+ f(t) =\frac{1}{t^4 + 5 t^2 + 4} = \frac{1}{(t^2+1)(t^2+4)},
 \end{equation}
 ya que
 \begin{equation}
 {\cal F}\left[\frac{c}{t^2+c^2}\right] = \pi e^{-c |\omega|},\qquad\text{ para }c > 0. 
 \end{equation}
+Entonces,
 \begin{align}
 {\cal F}[f(t)]
  &={\cal F}\left[\frac{1}{t^2+1}\frac{1}{t^2+4}\right] 
@@ -539,14 +545,13 @@ Si $\omega < 0$,
 \end{align}
 Podemos expresar los resultados para ambos signos de $\omega$ como:
 \begin{equation}
-\boxed{ 
 {\cal F}[f(t)] =\frac{\pi}{2}\left[\frac{2}{3} e^{-|\omega|} -\frac{1}{3} e^{-2|\omega|} \right].
- } 
 \end{equation} 
 Otra forma de encontrar la transformada de \eqref{ejTFconv} es expandir la función en fracciones parciales:
 \begin{equation}
 f(t) =\frac{1}{3}\frac{1}{t^2 + 1} -\frac{1}{3}\frac{1}{t^2 + 4},
 \end{equation}
+de modo que
 \begin{align}
 {\cal F}[f(t)]
 &=\frac{1}{3}{\cal F}\left[\frac{1}{t^2 + 1}\right]
@@ -560,9 +565,10 @@ f(t) =\frac{1}{3}\frac{1}{t^2 + 1} -\frac{1}{3}\frac{1}{t^2 + 4},
 \int_{-\infty}^\infty |f(t)|^2\,dt=\frac{1}{2\pi}\int_{-\infty}^\infty |\tilde{f}(\omega)|^2\,d\omega.
 \end{equation}
 \end{teorema}
-En forma análoga al caso de la relación de Parseval para una serie de Fourier, el resultado anterior puede ser encontrado como caso particular del Teorema de Convolución \eqref{TeocovTF}, eligiendo $f_1(t)=f(t)$, $f_2(t)=f^\ast(t)$ y $\omega=0$.
+En forma análoga al caso de la relación de Parseval para una serie de Fourier, el resultado anterior puede ser encontrado como caso particular del teorema de convolución \eqref{TeocovTF}, eligiendo $f_1(t)=f(t)$, $f_2(t)=f^\ast(t)$ y $\omega=0$.
 \subsection{Ancho de la función y su transformada}
 
+\begin{definicion}[valor medio]
 Definimos el \textbf{valor medio} de $t$ respecto a la función (distribución) $f(t)$ como
 \begin{equation}
 \langle t \rangle:=\frac{\int f^{*}(t) t f(t)\,dt}{\int |f(t)|^{2}\, dt}=\frac{\int t |f(t)|^2\,dt}{\int |f(t)|^2\,dt}
@@ -571,20 +577,32 @@ y, análogamente, el valor medio de $\omega$ respecto a la transformada $\tilde{
 \begin{equation}
 \langle \omega \rangle:=\frac{\int \tilde{f}^{*}(\omega) \omega \tilde{f}(\omega) d\omega}{\int |\tilde{f}(\omega)|^{2} d\omega}=\frac{\int \omega |\tilde{f}(\omega)|^2 d\omega}{\int |\tilde{f}(\omega)|^2 d\omega}.
 \end{equation}
-De forma similar, la \textbf{varianza} de $t$ respecto a $f(t)$ es definida por
+\end{definicion}
+
+\begin{definicion}[varianza]
+La \textbf{varianza} de $t$ respecto a $f(t)$ se define por
 \begin{equation}
-(\Delta t)^2:=\frac{\int f^{*}(t)(t-\langle t \rangle)^2 f(t)\,dt}{\int |f(t)|^2\, dt}=\frac{\int (t- \langle t \rangle)^2 |f(t)|^2 dt}{\int |f(t)|^2 dt}.
+(\Delta t)^2:=\frac{\int f^{*}(t)(t-\langle t \rangle)^2 f(t)\,dt}{\int |f(t)|^2\, dt}=\frac{\int (t- \langle t \rangle)^2 |f(t)|^2 dt}{\int |f(t)|^2 dt}
 \end{equation}
-Finalmente, la varianza de $\omega$ respecto a $\tilde{f}(\omega)$ es dada por:
+y, análogamente, la varianza de $\omega$ respecto a $\tilde{f}(\omega)$ por
 \begin{equation}
 (\Delta \omega)^2:=\frac{\int \tilde{f}^{*}(\omega)(\omega-\langle \omega \rangle)^2 \tilde{f}( \omega) d\omega}{\int |\tilde{f}(\omega)|^2 d\omega}=\frac{\int (\omega- \langle \omega \rangle)^2 |\tilde{f}(\omega)|^2 d\omega}{\int |\tilde{f}(\omega)|^2 d\omega}.
 \end{equation}
+\end{definicion}
 
+Estas cantidades satisfacen la siguiente desigualdad.
+\begin{resultado}[relación entre los anchos]
+Si $f(t)$ es una función tal que $\lim_{t \rightarrow \pm \infty} f(t)=0$, entonces
+\begin{equation}\label{DtDo}
+\Delta t\cdot \Delta\omega\ge\frac{1}{2}.
+\end{equation}
+\end{resultado}
 
-Sea $f(t)$ una función tal que $\lim_{t \rightarrow \pm \infty} f(t)=0$ y $f'=df/dt$, entonces $\tilde{f'}=i \omega \tilde{f}$, y podemos escribir $\omega \tilde{f}=-i \tilde{f'}$. Por lo tanto
+\begin{demostracion}
+Sea $f'=df/dt$. Como $f(t)$ se anula en el infinito, $\tilde{f'}=i \omega \tilde{f}$, y podemos escribir $\omega \tilde{f}=-i \tilde{f'}$. Por lo tanto
 \begin{align}
-(\Delta \omega)^2 \int |\tilde{f}|^2 d\omega =&\int |i\tilde{f'}+\langle \omega \rangle \tilde{f}|^2 d \omega \notag \\
-=&\int |{\cal F}[if'+\langle \omega \rangle f]|^2 d\omega.
+(\Delta \omega)^2 \int |\tilde{f}|^2 d\omega &=\int |i\tilde{f'}+\langle \omega \rangle \tilde{f}|^2 d \omega \notag \\
+&=\int |{\cal F}[if'+\langle \omega \rangle f]|^2 d\omega.
 \end{align}
 Pero empleando el teorema de Parseval se encuentra que
 \begin{align}
@@ -601,9 +619,9 @@ y considerando $f_{1}(t):=(t-\langle t \rangle)f(t)$ y $f_{2}(t):=if'(t)+\langle
 \end{align}
 Si definimos $I$ como la integral del segundo miembro de la ecuación precedente, podemos hallar que
 \begin{align}
-I=&\int \left[ i f^{*}t f'+\langle \omega \rangle f^{*} t f-\langle t \rangle i f^{*}f'-\langle t \rangle \langle \omega \rangle |f|^2\right]dt  \notag \\
-=&i\int \left(f^{*} t \frac{df}{dt}-\langle t \rangle f^{*} \frac{df}{dt} \right) dt+\langle \omega \rangle \langle t \rangle \int |f|^2 dt-\langle t \rangle \langle \omega \rangle \int |f|^2 dt\notag \\
-=&i \int f^{*}(t-\langle t\rangle)\frac{df}{dt} dt.
+I&=\int \left[ i f^{*}t f'+\langle \omega \rangle f^{*} t f-\langle t \rangle i f^{*}f'-\langle t \rangle \langle \omega \rangle |f|^2\right]dt  \notag \\
+&=i\int \left(f^{*} t \frac{df}{dt}-\langle t \rangle f^{*} \frac{df}{dt} \right) dt+\langle \omega \rangle \langle t \rangle \int |f|^2 dt-\langle t \rangle \langle \omega \rangle \int |f|^2 dt\notag \\
+&=i \int f^{*}(t-\langle t\rangle)\frac{df}{dt} dt.
 \end{align}
 Notando que
 \begin{align}
@@ -621,16 +639,12 @@ Además, como $|I|^2=[{\rm Re}(I)]^2+[{\rm Im}(I)]^2\geq [{\rm Im}(I)]^2$, podem
 \end{align}
 de donde se deduce que
 \begin{align}
-(\Delta t)^2 \cdot (\Delta\omega)^2 \geq \frac{1}{4}
+(\Delta t)^2 \cdot (\Delta\omega)^2 \geq \frac{1}{4},
 \end{align}
-o, finalmente,
-\begin{align}\label{DtDo}
-\boxed{
-\Delta t\cdot \Delta\omega\ge\frac{1}{2}.
-}
-\end{align}
+lo que es equivalente a \eqref{DtDo}.
+\end{demostracion}
 
-\subsubsection{Ejemplo}
+\subsubsection{Ejemplo: distribución gaussiana}
 Un ejemplo instructivo es el caso de la función gaussiana \eqref{fgauss}. En este caso un cálculo simple muestra que
 \begin{equation}
 \langle t\rangle=0,  \qquad \Delta t =\frac{1}{2\sqrt{\alpha}}.
@@ -644,7 +658,7 @@ Verificamos que en ambos casos los valores medios son una medida del ``valor cen
 \Delta t\cdot \Delta\omega =\frac{1}{2}.
 \end{equation}
 La figura \ref{im:anchos} muestra que mientras más angosta es la función, más ancha es su transformada.
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{figs/fig-Fourier-anchos.pdf}
 \caption{Distribución gaussiana (izquierda) y su transformada de Fourier (derecha) para distintos valores de $\alpha$. Se grafican los módulos al cuadrado, normalizados a un máximo común. Código TikZ disponible \href{https://github.com/gfrubi/FM2/blob/master/figuras-editables/fig-Fourier-anchos.tex}{aquí}.}
@@ -652,7 +666,7 @@ La figura \ref{im:anchos} muestra que mientras más angosta es la función, más
 \end{figure}
 
 \section{Generalización a mayores dimensiones}
-En $D$ dimensiones:
+En $D$ dimensiones, la transformada de Fourier y su inversa se definen por
 \begin{equation}
 {\cal F}[f(\vec{x})]=\tilde{f}(\vec{k})
 := \int f(\vec{x})e^{-i(\vec{k}\cdot\vec{x})}d^Dx,
@@ -663,16 +677,7 @@ f(\vec{x}) = {\cal F}^{-1}(\tilde{f})
 \end{equation}
 
 
-
 % Sección pendiente (sin contenido aún):
 %\section{Transformada de Fourier seno y coseno}
-
-
-
-
-
-
-
-
 
 
