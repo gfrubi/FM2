@@ -1,0 +1,32 @@
+% Relaciones entre las ecuaciones de la lista inicial del capítulo
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-EDPF-mapa.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,positioning}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+\tikzset{caja/.style={draw=#1,fill=#1!7,rounded corners=2pt,line width=0.8pt,minimum width=4.5cm,minimum height=1.6cm,align=center}}
+\node[caja=fmazul] (o) {Onda\\ $\square\Psi=0$};
+\node[caja=fmazul,right=1.3cm of o] (c) {Difusión del calor\\ $\nabla^2\Psi-\frac{1}{\alpha}\frac{\partial\Psi}{\partial t}=0$};
+\node[caja=fmazul,right=1.3cm of c] (g) {Klein-Gordon\\ $\square\Psi+\frac{m^2c^2}{\hbar^2}\Psi=0$};
+\node[caja=fmteal,below=2cm of c] (h) {Helmholtz\\ $\nabla^2\Psi+k^2\Psi=0$};
+\node[caja=fmteal,below=2cm of g] (m) {Helmholtz modificada\\ $\nabla^2\Psi-k^2\Psi=0$};
+\node[caja=fmambar,below=1.7cm of h] (l) {Laplace\\ $\nabla^2\Psi=0$};
+\node[caja=fmambar,below=1.7cm of m] (p) {Poisson\\ $\nabla^2\Psi=g(\vec x)$};
+\begin{scope}[->,line width=0.9pt]
+\draw (o.south) -- (h.north west); \draw (c) -- (h); \draw (g.south west) -- (h.north east);
+\draw (g) -- node[right] {estática} (m);
+\draw (h) -- node[right] {$k=0$} (l); \draw (p) -- node[above] {$g=0$} (l);
+\end{scope}
+\node[align=center,fmgris] at ($(o.south)+(-0.1,-2)$) {separación de\\ la variable $t$};
+\end{tikzpicture}
+\end{document}

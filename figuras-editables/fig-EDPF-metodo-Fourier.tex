@@ -1,0 +1,27 @@
+% Esquema de la solución de la ecuación del calor con la transformada de Fourier espacial
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-EDPF-metodo-Fourier.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,positioning}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+\tikzset{caja/.style={draw=#1,fill=#1!7,rounded corners=2pt,line width=0.8pt,minimum width=4cm,minimum height=1.3cm,align=center}}
+\node[caja=fmazul] (a) {$\phi(x)=\psi(x,0)$};
+\node[caja=fmambar,right=4.2cm of a] (b) {$\tilde\phi(k)$};
+\node[caja=fmambar,below=2.2cm of b] (c) {$\tilde\psi(k,t)=\tilde\phi(k)\,e^{-\alpha k^2t}$};
+\node[caja=fmazul,below=2.2cm of a] (d) {$\psi(x,t)$};
+\draw[->,line width=1pt] (a) -- node[above] {${\cal F}_x$} (b);
+\draw[->,line width=1pt] (b) -- node[right,align=left] {EDO en $t$:\\[2pt] $\frac{\partial\tilde\psi}{\partial t}=-\alpha k^2\tilde\psi$} (c);
+\draw[->,line width=1pt] (c) -- node[above] {${\cal F}_x^{-1}$} (d);
+\draw[->,dashed,fmgris,line width=1pt] (a) -- node[left,align=right] {EDP:\\[2pt] $\frac{\partial\psi}{\partial t}=\alpha\frac{\partial^2\psi}{\partial x^2}$} (d);
+\end{tikzpicture}
+\end{document}

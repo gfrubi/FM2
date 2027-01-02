@@ -1,0 +1,39 @@
+% Fronteras cerradas y abiertas para EDP elípticas, hiperbólicas y parabólicas
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-EDPF-fronteras.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,positioning}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+\tikzset{dato/.style={line width=2.2pt}}
+\begin{scope}
+  \draw[dato,fmazul,fill=fmazul!10] plot[smooth cycle,tension=0.8] coordinates {(0.3,0.9) (1.5,0.35) (3.1,0.7) (3.5,2) (2.3,2.9) (0.8,2.5)};
+  \node at (1.9,1.65) {$\nabla^2\Psi=g$};
+  \draw[eje] (0,0) -- (4,0) node[below] {$x$}; \draw[eje] (0,0) -- (0,3.4) node[left] {$y$};
+  \node at (1.9,4) {Elíptica}; \node[fmazul,align=center,anchor=north] at (1.9,-0.6) {$\Psi$ o $\frac{\partial\Psi}{\partial n}$\\ frontera cerrada};
+\end{scope}
+\begin{scope}[xshift=6cm]
+  \shade[bottom color=fmambar!25,top color=white] (0.2,0) rectangle (3.6,3);
+  \draw[eje] (-0.1,0) -- (4.3,0) node[below] {$x$}; \draw[eje] (1.9,0) -- (1.9,3.4) node[left] {$t$};
+  \draw[dato,fmambar] (0.2,0) -- (3.6,0); \draw[dato,fmambar,dotted] (-0.2,0) -- (0.2,0) (3.6,0) -- (4,0); \node at (2.8,1.3) {$\square\Psi=0$};
+  \foreach \x in {0.6,1.25,2.55,3.2} \draw[->,fmambar] (\x,2.1) -- (\x,2.8);
+  \node at (1.9,4) {Hiperbólica}; \node[fmambar,align=center,anchor=north] at (1.9,-0.6) {$\Psi$ y $\frac{\partial\Psi}{\partial t}$ en $t=0$\\ frontera abierta};
+\end{scope}
+\begin{scope}[xshift=12cm]
+  \shade[bottom color=fmteal!25,top color=white] (0.5,0) rectangle (3.4,3);
+  \draw[eje] (0,0) -- (4,0) node[below] {$x$}; \draw[eje] (0,0) -- (0,3.4) node[left] {$t$};
+  \draw[dato,fmteal] (0.5,3) -- (0.5,0) -- (3.4,0) -- (3.4,3); \node at (1.95,1.3) {$\nabla^2\Psi=\frac{1}{\alpha}\frac{\partial\Psi}{\partial t}$};
+  \foreach \x in {1.1,1.95,2.8} \draw[->,fmteal] (\x,2.1) -- (\x,2.8);
+  \node at (1.9,4) {Parabólica}; \node[fmteal,align=center,anchor=north] at (1.9,-0.6) {$\Psi$ en $t=0$; $\Psi$ o $\frac{\partial\Psi}{\partial n}$ en los lados\\ frontera abierta};
+\end{scope}
+\end{tikzpicture}
+\end{document}

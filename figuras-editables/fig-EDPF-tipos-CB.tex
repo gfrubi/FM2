@@ -1,0 +1,38 @@
+% Condiciones de borde de Dirichlet, Neumann y Cauchy en el borde x=0 de un dominio unidimensional
+% Compilar con pdflatex y copiar el resultado a ../figs/fig-EDPF-tipos-CB.pdf
+\documentclass[border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default,scaled=0.96]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,positioning}
+\definecolor{fmazul}{HTML}{1F4E79}
+\definecolor{fmteal}{HTML}{0F766E}
+\definecolor{fmambar}{HTML}{B45309}
+\definecolor{fmgris}{HTML}{5B6470}
+\begin{document}
+\begin{tikzpicture}[>=stealth',font=\large,line join=round,
+  eje/.style={->,fmgris}, guia/.style={dashed,fmgris!70,line width=0.4pt}]
+\foreach \xs/\t in {0/Dirichlet,5.6/Neumann,11.2/Cauchy}{
+\begin{scope}[xshift=\xs cm]
+  \fill[fmgris!15] (-0.45,0) rectangle (0,3); \draw[fmgris,line width=1pt] (0,0) -- (0,3);
+  \draw[eje] (-0.45,0) -- (4,0) node[below] {$x$}; \node[below] at (0,0) {$\partial\Omega$}; \node[below] at (2,0) {$\Omega$};
+  \node at (1.8,3.5) {\t};
+\end{scope}}
+% Dirichlet: mismo valor, distintas pendientes
+\foreach \m/\c in {0.9/fmazul,0/fmteal,-0.7/fmambar} \draw[\c,line width=1.1pt] plot[domain=0:3.5,samples=40] (\x,{1.5+\m*\x-0.27*\m*\x*\x});
+\fill (0,1.5) circle (2.6pt); \node[left] at (-0.45,1.5) {$\Psi$};
+% Neumann: misma pendiente, distintos valores
+\begin{scope}[xshift=5.6cm]
+\foreach \y/\c in {1.7/fmazul,1.0/fmteal,0.3/fmambar}{\draw[\c,line width=1.1pt] plot[domain=0:3.5,samples=40] (\x,{\y+0.7*\x-0.14*\x*\x});
+ \draw[line width=1.3pt] (-0.35,\y-0.245) -- (0.45,\y+0.315);}
+\node[left] at (-0.45,1.0) {$\frac{\partial\Psi}{\partial n}$};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\draw[fmazul,line width=1.1pt] plot[domain=0:3.5,samples=40] (\x,{1.0+0.7*\x-0.14*\x*\x});
+\draw[line width=1.3pt] (-0.35,0.755) -- (0.45,1.315); \fill (0,1.0) circle (2.6pt);
+\node[left] at (-0.45,1.0) {$\Psi,\ \frac{\partial\Psi}{\partial n}$};
+\end{scope}
+\end{tikzpicture}
+\end{document}
