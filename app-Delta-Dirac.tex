@@ -7,8 +7,8 @@ Decimos que $\delta(x)$ es una \textit{delta de Dirac}, si
 donde $a\in {\bf R}$, pero
 \begin{equation}
 \int_b^cf(x)\delta(x-a) d x = \left\{\begin{array}{ccl}
- 0 & \text{si} & x\notin (b,c) ,\\
-f(a)& \text{si} & x\in (b,c) ,
+ 0 & \text{si} & a\notin (b,c) ,\\
+f(a)& \text{si} & a\in (b,c) ,
 \end{array}\right.
 \end{equation}
 para toda función $f$ de clase $C^1$.
@@ -27,22 +27,22 @@ Por ejemplo, si definimos
 \end{equation}
 entonces es posible probar que
 \begin{equation}
-\int_{-\infty}^{\infty}D_n(x) d x =  1,
+\int_{-\infty}^{\infty}D_n(x-a) d x =  1,
 \end{equation}
 y además
 \begin{equation}
-\lim_{n\to\infty} D_n(x) =  \left\{\begin{array}{l}0 \quad \forall x\neq
+\lim_{n\to\infty} D_n(x-a) =  \left\{\begin{array}{l}0 \quad \forall x\neq
 a,\\\infty \quad \text{para }      x=a.\end{array}\right.
 \end{equation}
 \begin{equation}
-\lim_{n\to\infty}\int_b^cD_n(x)f(x)d x = \left\{\begin{array}{ccl}
- 0 & \text{si} & x\notin (b,c) ,\\
-f(a)& \text{si} & x\in (b,c) .
+\lim_{n\to\infty}\int_b^cD_n(x-a)f(x)d x = \left\{\begin{array}{ccl}
+ 0 & \text{si} & a\notin (b,c) ,\\
+f(a)& \text{si} & a\in (b,c) .
 \end{array}\right.
 \end{equation}
 Por lo tanto, escribimos
 \begin{equation}
-  \lim_{n\to\infty}D_n(x)=\delta(x-a).
+  \lim_{n\to\infty}D_n(x-a)=\delta(x-a).
  \end{equation}
  
  Una descripción matemáticamente consistente de la delta de Dirac puede ser
@@ -75,7 +75,7 @@ es decir,
 \section{Delta de Dirac evaluada en una función y cambios de variable}
 Por otro lado, de las reglas de cambio de variables, obtenemos
 \begin{equation}
-\boxed{  \delta(g(x)) = \sum_i\frac{\delta(x-x_i)}{\left|g'(x)\right|},}
+\boxed{  \delta(g(x)) = \sum_i\frac{\delta(x-x_i)}{\left|g'(x_i)\right|},}
  \end{equation}
  donde $x_i$ son las soluciones nulas (¡simples!) de $g$, e.d., que satisfacen
 $g(x)=0$.
